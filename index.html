@@ -33,7 +33,6 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b}
 </head>
 
 <body>
-
 <header>
 <h2>NSDL PAN SERVICE</h2>
 <p>INDEPENDENT PAN SERVICE PARTNER PORTAL</p>
@@ -42,43 +41,26 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b}
 <div class="container">
 
 <section id="auth">
-
 <div class="card">
 <h2>Partner Login</h2>
 
-<input id="loginEmail" type="email"
-placeholder="Email / Gmail" autocomplete="username">
-
-<input id="loginPass" type="password"
-placeholder="Password" autocomplete="current-password">
+<input id="loginEmail" type="email" placeholder="Email / Gmail">
+<input id="loginPass" type="password" placeholder="Password">
 
 <button id="loginBtn" onclick="login()">Login</button>
-
-<button class="secondary" onclick="showRegister()">
-New Partner Registration
-</button>
-
-<button class="secondary" onclick="resendVerification()">
-Resend Verification Email
-</button>
+<button class="secondary" onclick="showRegister()">New Partner Registration</button>
+<button class="secondary" onclick="resendVerification()">Resend Verification Email</button>
 
 <div id="message" class="message"></div>
 </div>
 
 <div class="card hidden" id="register">
-
 <h2>Create Partner Account</h2>
 
 <input id="regName" placeholder="Full Name">
-
-<input id="regMobile" type="tel" maxlength="10"
-placeholder="10 Digit Mobile Number">
-
-<input id="regEmail" type="email"
-placeholder="Email / Gmail">
-
-<input id="regPass" type="password"
-placeholder="Create Password">
+<input id="regMobile" type="tel" maxlength="10" placeholder="10 Digit Mobile Number">
+<input id="regEmail" type="email" placeholder="Email / Gmail">
+<input id="regPass" type="password" placeholder="Create Password">
 
 <select id="regPlan">
 <option value="Retailer">Retailer - ₹99</option>
@@ -87,20 +69,13 @@ placeholder="Create Password">
 </select>
 
 <p class="muted">
-Registration के बाद Email verification जरूरी हो सकती है।
-ID भुगतान सत्यापन और Admin approval के बाद ही सक्रिय होगी।
+Registration के बाद Email verification जरूरी है।
+यह पोर्टल अभी वास्तविक PAN आवेदन या भुगतान सक्रिय नहीं करता।
 </p>
 
-<button id="registerBtn" onclick="register()">
-Create Account
-</button>
-
-<button class="secondary" onclick="showLogin()">
-Back to Login
-</button>
-
+<button id="registerBtn" onclick="register()">Create Account</button>
+<button class="secondary" onclick="showLogin()">Back to Login</button>
 <div id="registerMessage" class="message"></div>
-
 </div>
 </section>
 
@@ -116,26 +91,19 @@ Back to Login
 <div id="adminPanel" class="hidden">
 <div class="card">
 <h2>Admin Dashboard</h2>
-<p>Administrator Account</p>
-
 <div class="grid">
 <div class="tile">Partner Management</div>
 <div class="tile">Registration Requests</div>
 <div class="tile">Payment Records</div>
 <div class="tile">Reports</div>
 </div>
-
-<p class="muted">
-ये Dashboard के शुरुआती सेक्शन हैं।
-इनके लिए backend functionality अलग से बनानी होगी।
-</p>
+<p class="muted">ये Dashboard के शुरुआती सेक्शन हैं। इनके लिए अलग backend functionality बनानी बाकी है।</p>
 </div>
 </div>
 
 <div id="partnerPanel" class="hidden">
 <div class="card">
 <h2>Partner Dashboard</h2>
-
 <div class="grid">
 <div class="tile">PAN Apply</div>
 <div class="tile">PAN Correction</div>
@@ -150,293 +118,212 @@ Back to Login
 <div class="tile">Application History</div>
 <div class="tile">Raise Complaint</div>
 </div>
-
-<p class="muted">
-वास्तविक PAN सेवाओं के लिए अधिकृत Provider API या
-White Label integration जरूरी है।
-</p>
+<p class="muted">वास्तविक PAN सेवाओं के लिए अधिकृत Provider API या White Label integration जरूरी है।</p>
 </div>
 </div>
 
 <div class="card">
 <h3>Partner Plans</h3>
-
 <div class="grid">
 <div class="tile">Retailer<div class="price">₹99</div></div>
 <div class="tile">Distributor<div class="price">₹199</div></div>
 <div class="tile">Super Distributor<div class="price">₹299</div></div>
 </div>
 </div>
-
 </section>
 </div>
 
 <footer>
 Independent service portal. Not an official government website.
-Not affiliated with or endorsed by Protean/NSDL, UTIITSL
-or any government authority.
+Not affiliated with or endorsed by Protean/NSDL, UTIITSL or any government authority.
 Actual PAN services require authorized provider integration.
 </footer>
 
 <script>
-const SUPABASE_URL =
-"https://ztvzgfaflahwbedgrlyn.supabase.co";
+const SUPABASE_URL = "https://ztvzgfaflahwbedgrlyn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
 
-const SUPABASE_KEY =
-"sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const EMAIL_REDIRECT_URL =
-"https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
+// GitHub Pages का सही verification return URL
+const REDIRECT_URL =
+  "https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
 
-const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-function showMessage(id,text,type="error"){
-const el=document.getElementById(id);
-el.textContent=text;
-el.className="message "+type;
+function showMessage(id, text, type="error") {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = "message " + type;
 }
 
-function showRegister(){
-document.getElementById("register").classList.remove("hidden");
-document.getElementById("registerMessage").textContent="";
+function showRegister() {
+  document.getElementById("register").classList.remove("hidden");
+  document.getElementById("registerMessage").textContent = "";
 }
 
-function showLogin(){
-document.getElementById("register").classList.add("hidden");
+function showLogin() {
+  document.getElementById("register").classList.add("hidden");
 }
 
-async function register(){
+async function register() {
+  const btn = document.getElementById("registerBtn");
 
-const btn=document.getElementById("registerBtn");
+  const name = document.getElementById("regName").value.trim();
+  const mobile = document.getElementById("regMobile").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPass").value;
+  const plan = document.getElementById("regPlan").value;
 
-const name=document.getElementById("regName").value.trim();
-const mobile=document.getElementById("regMobile").value.trim();
-const email=document.getElementById("regEmail").value.trim();
-const password=document.getElementById("regPass").value;
-const plan=document.getElementById("regPlan").value;
+  if (!name || !/^[6-9][0-9]{9}$/.test(mobile) ||
+      !email || password.length < 6) {
+    showMessage("registerMessage",
+      "सही नाम, 10 अंकों का मोबाइल, Email और कम से कम 6 अक्षर का Password भरें।");
+    return;
+  }
 
-if(!name || !/^[6-9][0-9]{9}$/.test(mobile) ||
-!email || password.length<6){
+  btn.disabled = true;
+  btn.textContent = "Creating Account...";
 
-showMessage(
-"registerMessage",
-"सही नाम, 10 अंकों का मोबाइल, Email और कम से कम 6 अक्षर का Password भरें।"
-);
-return;
+  try {
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: REDIRECT_URL,
+        data: {
+          full_name: name,
+          mobile: mobile,
+          plan: plan
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      "registerMessage",
+      "Registration सफल! Gmail खोलें और Confirm email address पर क्लिक करें। फिर वेबसाइट पर वापस आकर Login करें।",
+      "success"
+    );
+
+  } catch (error) {
+    showMessage("registerMessage", error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Create Account";
+  }
 }
 
-btn.disabled=true;
-btn.textContent="Creating Account...";
+async function resendVerification() {
+  const email = document.getElementById("loginEmail").value.trim();
 
-try{
+  if (!email) {
+    showMessage("message", "पहले Login वाले बॉक्स में अपना Email भरें।");
+    return;
+  }
 
-const {data,error}=await db.auth.signUp({
+  try {
+    const { error } = await db.auth.resend({
+      type: "signup",
+      email: email,
+      options: {
+        emailRedirectTo: REDIRECT_URL
+      }
+    });
 
-email:email,
-password:password,
+    if (error) throw error;
 
-options:{
-emailRedirectTo:EMAIL_REDIRECT_URL,
+    showMessage("message",
+      "Verification email दोबारा भेज दिया गया है। Gmail Inbox और Spam चेक करें।",
+      "success"
+    );
 
-data:{
-full_name:name,
-mobile:mobile,
-plan:plan
-}
-}
-
-});
-
-if(error) throw error;
-
-if(data.session && data.user){
-
-const success=await loadDashboard(data.user);
-
-if(success){
-showMessage(
-"registerMessage",
-"Account बन गया।",
-"success"
-);
+  } catch (error) {
+    showMessage("message", error.message);
+  }
 }
 
-}else{
+async function login() {
+  const btn = document.getElementById("loginBtn");
 
-showMessage(
-"registerMessage",
-"Registration सफल! अपने Email में verification link खोलें। उसके बाद Login करें।",
-"success"
-);
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPass").value;
 
+  if (!email || !password) {
+    showMessage("message", "Email और Password भरें।");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Please wait...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    await loadDashboard(data.user);
+
+  } catch (error) {
+    showMessage("message", error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Login";
+  }
 }
 
-}catch(error){
+async function loadDashboard(user) {
+  const { data: profile, error } = await db
+    .from("profiles")
+    .select("id, full_name, role")
+    .eq("id", user.id)
+    .maybeSingle();
 
-showMessage("registerMessage",error.message);
+  if (error) {
+    showMessage("message",
+      "Profile पढ़ने में समस्या: " + error.message);
+    return;
+  }
 
-}finally{
+  if (!profile) {
+    showMessage("message",
+      "Profile नहीं मिली। Supabase में SQL Trigger और Profile Policy जाँचें।");
+    return;
+  }
 
-btn.disabled=false;
-btn.textContent="Create Account";
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
 
-}
-}
+  document.getElementById("welcome").textContent =
+    "Welcome " + (profile.full_name || "Partner");
 
-async function resendVerification(){
+  document.getElementById("userInfo").textContent = user.email;
+  document.getElementById("accountRole").textContent =
+    "Account Role: " + profile.role;
 
-const email=document.getElementById("loginEmail").value.trim();
-
-if(!email){
-showMessage("message","पहले Login वाले बॉक्स में अपना Email लिखें।");
-return;
-}
-
-try{
-
-const {error}=await db.auth.resend({
-
-type:"signup",
-email:email,
-
-options:{
-emailRedirectTo:EMAIL_REDIRECT_URL
-}
-
-});
-
-if(error) throw error;
-
-showMessage(
-"message",
-"Verification email भेज दिया गया है। अपना Inbox चेक करें।",
-"success"
-);
-
-}catch(error){
-
-showMessage("message",error.message);
-
-}
+  if (profile.role === "admin") {
+    document.getElementById("adminPanel").classList.remove("hidden");
+    document.getElementById("partnerPanel").classList.add("hidden");
+  } else {
+    document.getElementById("partnerPanel").classList.remove("hidden");
+    document.getElementById("adminPanel").classList.add("hidden");
+  }
 }
 
-async function login(){
-
-const btn=document.getElementById("loginBtn");
-
-const email=document.getElementById("loginEmail").value.trim();
-const password=document.getElementById("loginPass").value;
-
-if(!email || !password){
-showMessage("message","Email और Password भरें।");
-return;
+async function logout() {
+  await db.auth.signOut();
+  location.reload();
 }
 
-btn.disabled=true;
-btn.textContent="Please wait...";
+(async function checkSession() {
+  const { data, error } = await db.auth.getSession();
 
-try{
-
-const {data,error}=await db.auth.signInWithPassword({
-
-email:email,
-password:password
-
-});
-
-if(error) throw error;
-
-await loadDashboard(data.user);
-
-}catch(error){
-
-showMessage("message",error.message);
-
-}finally{
-
-btn.disabled=false;
-btn.textContent="Login";
-
-}
-}
-
-async function loadDashboard(user){
-
-const {data:profile,error}=await db
-.from("profiles")
-.select("id,full_name,mobile,role")
-.eq("id",user.id)
-.maybeSingle();
-
-if(error){
-
-showMessage(
-"message",
-"Profile पढ़ने में समस्या: "+error.message
-);
-
-return false;
-}
-
-if(!profile){
-
-showMessage(
-"message",
-"Profile नहीं मिली। Supabase में signup trigger और profiles policy जाँचें।"
-);
-
-return false;
-}
-
-document.getElementById("auth").classList.add("hidden");
-
-document.getElementById("dashboard").classList.remove("hidden");
-
-document.getElementById("welcome").textContent=
-"Welcome "+(profile.full_name || "Partner");
-
-document.getElementById("userInfo").textContent=user.email;
-
-document.getElementById("accountRole").textContent=
-"Account Role: "+profile.role;
-
-if(profile.role==="admin"){
-
-document.getElementById("adminPanel").classList.remove("hidden");
-document.getElementById("partnerPanel").classList.add("hidden");
-
-}else{
-
-document.getElementById("partnerPanel").classList.remove("hidden");
-document.getElementById("adminPanel").classList.add("hidden");
-
-}
-
-return true;
-}
-
-async function logout(){
-
-await db.auth.signOut();
-location.reload();
-
-}
-
-(async function checkSession(){
-
-const {data,error}=await db.auth.getSession();
-
-if(!error && data.session){
-
-await loadDashboard(data.session.user);
-
-}
-
+  if (!error && data.session) {
+    await loadDashboard(data.session.user);
+  }
 })();
 </script>
-
 </body>
 </html>
