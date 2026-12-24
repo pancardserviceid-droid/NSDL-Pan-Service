@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSDL Pan Service</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#18243b}
+header{background:linear-gradient(120deg,#0756c9,#1688f5);color:white;padding:17px}
+header h2{margin:0;font-size:22px}
+header p{margin:6px 0 0;font-size:12px}
+nav{background:#172d65;padding:12px;display:flex;gap:9px;overflow:auto}
+nav button{white-space:nowrap;background:#fff;color:#17336e;border:0;padding:10px 14px;border-radius:8px;font-weight:bold}
+main{padding:14px;max-width:1100px;margin:auto}
+.welcome{background:linear-gradient(120deg,#102c65,#0875d8);color:white;padding:20px;border-radius:15px;margin-bottom:15px}
+.welcome h2{margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.stat{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 9px #0001}
+.stat b{font-size:22px;color:#0872db}
+h3{margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.service{background:white;border:1px solid #dce7f7;border-radius:12px;padding:15px 10px;box-shadow:0 2px 7px #0001;min-height:85px}
+.service span{font-size:23px;display:block;margin-bottom:7px}
+.service b{font-size:13px}
+.panel{background:white;border-radius:13px;padding:16px;margin:15px 0;box-shadow:0 2px 9px #0001}
+input,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd7e8;border-radius:8px;font-size:14px}
+.action{background:#0874df;color:white;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;width:100%}
+.secondary{background:#e8f1ff;color:#0756b7;border:0;padding:9px;border-radius:7px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:10px;border-bottom:1px solid #eee;text-align:left}
+.small{font-size:12px;color:#68758b}
+footer{text-align:center;padding:22px;color:#68758b;font-size:12px}
+.hidden{display:none}
+.notice{background:#fff5d8;padding:12px;border-radius:9px;font-size:12px;color:#765300}
+</style>
+</head>
+<body>
+<header>
+<h2>NSDL PAN SERVICE</h2>
+<p>PARTNER SERVICE PORTAL</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('create')">User Create</button>
+<button onclick="show('users')">User List</button>
+<button onclick="show('plans')">Plans</button>
+</nav>
+
+<main>
+<section id="dashboard">
+<div class="welcome">
+<h2>Welcome to NSDL Pan Service</h2>
+<p>आपके Partner Service Dashboard में स्वागत है।</p>
+</div>
+
+<div class="stats">
+<div class="stat">Total Users<br><b id="totalUsers">0</b></div>
+<div class="stat">Registration Plans<br><b>3</b></div>
+<div class="stat">Portal Status<br><b style="font-size:16px">Demo</b></div>
+<div class="stat">Wallet Balance<br><b>₹0</b></div>
+</div>
+
+<h3>OUR SERVICES</h3>
+<div class="grid">
+<div class="service"><span>🪪</span><b>NSDL e-KYC PAN</b></div>
+<div class="service"><span>✍️</span><b>NSDL e-Sign PAN</b></div>
+<div class="service"><span>🟣</span><b>UTI PSA Wallet Load</b></div>
+<div class="service"><span>📄</span><b>Smart NSDL PAN</b></div>
+<div class="service"><span>📑</span><b>Offline PAN UTI</b></div>
+<div class="service"><span>🪪</span><b>Smart UTI PAN</b></div>
+<div class="service"><span>🔍</span><b>Find PAN</b></div>
+<div class="service"><span>📋</span><b>PAN Details Check</b></div>
+<div class="service"><span>🚗</span><b>Vehicle Insurance</b></div>
+<div class="service"><span>💰</span><b>Add Money</b></div>
+</div>
+
+<h3>REPORTS & SUPPORT</h3>
+<div class="grid">
+<div class="service"><span>📈</span><b>My Profits</b></div>
+<div class="service"><span>📁</span><b>Application History</b></div>
+<div class="service"><span>⚠️</span><b>Objection List</b></div>
+<div class="service"><span>🎧</span><b>Raise Complaint</b></div>
+<div class="service"><span>🛠️</span><b>PAN Tools</b></div>
+<div class="service"><span>🎓</span><b>Training</b></div>
+</div>
+</section>
+
+<section id="create" class="hidden">
+<div class="panel">
+<h3>Create New User</h3>
+<p class="small">ग्राहक की सामान्य जानकारी भरें। संवेदनशील दस्तावेज़ यहाँ न भरें।</p>
+<form id="userForm">
+<label>Full Name</label>
+<input id="name" required placeholder="ग्राहक का नाम">
+<label>Mobile Number</label>
+<input id="mobile" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 अंकों का मोबाइल नंबर">
+<label>Email ID</label>
+<input id="email" type="email" placeholder="Email">
+<label>Business Name</label>
+<input id="business" placeholder="Shop / Business Name">
+<label>Account Type</label>
+<select id="plan">
+<option>Retailer</option>
+<option>Distributor</option>
+<option>Super Distributor</option>
+</select>
+<button class="action" type="submit">Create User</button>
+</form>
+<p class="small" id="message"></p>
+</div>
+</section>
+
+<section id="users" class="hidden">
+<div class="panel">
+<h3>Registered Users</h3>
+<div style="overflow:auto">
+<table>
+<thead><tr><th>Name</th><th>Mobile</th><th>Plan</th></tr></thead>
+<tbody id="userRows"></tbody>
+</table>
+</div>
+<p class="small">यह सूची इसी ब्राउज़र में सेव होती है।</p>
+</div>
+</section>
+
+<section id="plans" class="hidden">
+<h3>Registration Plans</h3>
+<div class="grid">
+<div class="service"><span>👤</span><b>Retailer</b><h2>₹99</h2></div>
+<div class="service"><span>🏪</span><b>Distributor</b><h2>₹199</h2></div>
+<div class="service"><span>🏢</span><b>Super Distributor</b><h2>₹299</h2></div>
+</div>
+<p class="notice">ये केवल प्रदर्शित प्लान कीमतें हैं। इस डेमो में कोई भुगतान नहीं लिया जाता और भुगतान से ID अपने आप सक्रिय नहीं होती।</p>
+</section>
+
+<div class="notice">
+<strong>महत्वपूर्ण सूचना:</strong> यह स्वतंत्र डेमो पोर्टल है। यह NSDL/Protean, UTIITSL या सरकारी वेबसाइट नहीं है। वास्तविक PAN सेवाओं के लिए अधिकृत प्रदाता की अनुमति और सुरक्षित API आवश्यक है।
+</div>
+</main>
+
+<footer>© 2026 NSDL PAN SERVICE · Independent Partner Portal</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='users') renderUsers();
+}
+function getUsers(){
+ try{return JSON.parse(localStorage.getItem('nsdlDemoUsers')||'[]')}
+ catch(e){return []}
+}
+function renderUsers(){
+ const users=getUsers();
+ document.getElementById('totalUsers').textContent=users.length;
+ document.getElementById('userRows').innerHTML=users.map(u=>
+ `<tr><td>${safe(u.name)}</td><td>${safe(u.mobile)}</td><td>${safe(u.plan)}</td></tr>`
+ ).join('')||'<tr><td colspan="3">अभी कोई User नहीं है।</td></tr>';
+}
+function safe(v){
+ return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('userForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const users=getUsers();
+ const mobile=document.getElementById('mobile').value.trim();
+ if(users.some(u=>u.mobile===mobile)){
+  document.getElementById('message').textContent='यह मोबाइल नंबर पहले से मौजूद है।';
+  return;
+ }
+ users.push({
+  name:document.getElementById('name').value.trim(),
+  mobile,
+  email:document.getElementById('email').value.trim(),
+  business:document.getElementById('business').value.trim(),
+  plan:document.getElementById('plan').value
+ });
+ localStorage.setItem('nsdlDemoUsers',JSON.stringify(users));
+ this.reset();
+ document.getElementById('message').textContent='Demo User सफलतापूर्वक जोड़ा गया।';
+ renderUsers();
+});
+renderUsers();
+</script>
+</body>
+  </html>
