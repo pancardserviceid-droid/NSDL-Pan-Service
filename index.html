@@ -6,9 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NSDL PAN SERVICE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5fb;color:#172b4d}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#172b4d}
 header{background:#123c78;color:white;padding:20px}
 header h2{margin:0}
 header p{margin:6px 0 0;font-size:12px}
@@ -18,17 +19,20 @@ input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5e2;borde
 button{background:#1455a0;color:white;border:0;padding:13px 18px;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px 0}
 button.secondary{background:#e7effb;color:#17457d}
 button.danger{background:#a83232}
-.hidden{display:none}
+button:disabled{opacity:.6;cursor:not-allowed}
+.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.tile{background:#eaf2ff;padding:18px;border-radius:12px;text-align:center;font-weight:bold;color:#17457d;cursor:pointer}
+.tile{background:#eaf2ff;padding:18px;border-radius:12px;text-align:center;font-weight:bold;color:#17457d}
 .price{font-size:24px;color:#1455a0;font-weight:bold}
-small,.muted{color:#66758b}
-#message{padding:10px;border-radius:8px;margin:10px 0}
+.muted{color:#66758b;font-size:13px}
+#message{padding:10px;margin:10px 0;border-radius:8px;overflow-wrap:anywhere}
+.error{background:#ffe9e9;color:#a83232}
+.success{background:#e4f8eb;color:#176b36}
 footer{text-align:center;padding:20px;font-size:12px;color:#66758b}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <h2>NSDL PAN SERVICE</h2>
 <p>INDEPENDENT PAN SERVICE PARTNER PORTAL</p>
@@ -39,9 +43,9 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b}
 <section id="auth">
 <div class="card">
 <h2>Partner Login</h2>
-<input id="loginEmail" type="email" placeholder="Email / Gmail">
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
+<input id="loginEmail" type="email" placeholder="Email / Gmail" autocomplete="username">
+<input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn" onclick="login()">Login</button>
 <button class="secondary" onclick="showRegister()">New Partner Registration</button>
 <div id="message"></div>
 </div>
@@ -57,16 +61,19 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b}
 <option value="Distributor">Distributor - ₹199</option>
 <option value="Super Distributor">Super Distributor - ₹299</option>
 </select>
-<p class="muted">Registration request account बनाएगी। भुगतान सत्यापित होने तक ID सक्रिय नहीं होगी।</p>
-<button onclick="register()">Create Account</button>
+<p class="muted">Registration के बाद Email verification की जरूरत हो सकती है। भुगतान सत्यापित होने तक ID सक्रिय नहीं होगी।</p>
+<button id="registerBtn" onclick="register()">Create Account</button>
 <button class="secondary" onclick="showLogin()">Back to Login</button>
+<div id="registerMessage"></div>
 </div>
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="card">
 <h2 id="welcome">Welcome</h2>
 <p id="userInfo"></p>
+<p id="accountRole"></p>
 <button class="danger" onclick="logout()">Logout</button>
 </div>
 
@@ -80,6 +87,7 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b}
 <div class="tile">Payment Records</div>
 <div class="tile">Reports</div>
 </div>
+<p class="muted">ये अभी Dashboard के सेक्शन हैं। इनके लिए अलग backend functionality अभी बनानी बाकी है।</p>
 </div>
 </div>
 
@@ -100,6 +108,7 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b}
 <div class="tile">Application History</div>
 <div class="tile">Raise Complaint</div>
 </div>
+<p class="muted">वास्तविक PAN सेवाओं के लिए अधिकृत Provider API या White Label integration जरूरी है।</p>
 </div>
 </div>
 
@@ -124,79 +133,155 @@ Actual PAN services require authorized provider integration.
 const SUPABASE_URL = "https://ztvzgfaflahwbedgrlyn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function msg(t){
- document.getElementById("message").textContent=t;
+function showMessage(id, text, type="error") {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = type;
 }
-function showRegister(){
- document.getElementById("register").classList.remove("hidden");
+
+function showRegister() {
+  document.getElementById("register").classList.remove("hidden");
+  document.getElementById("registerMessage").textContent = "";
 }
-function showLogin(){
- document.getElementById("register").classList.add("hidden");
+
+function showLogin() {
+  document.getElementById("register").classList.add("hidden");
 }
-async function register(){
- const name=document.getElementById("regName").value.trim();
- const mobile=document.getElementById("regMobile").value.trim();
- const email=document.getElementById("regEmail").value.trim();
- const password=document.getElementById("regPass").value;
- const plan=document.getElementById("regPlan").value;
 
- if(!name||!/^[6-9][0-9]{9}$/.test(mobile)||!email||password.length<6){
-  alert("सही नाम, मोबाइल, Email और कम से कम 6 अक्षर का Password भरें।");
-  return;
- }
+async function register() {
+  const btn = document.getElementById("registerBtn");
+  const name = document.getElementById("regName").value.trim();
+  const mobile = document.getElementById("regMobile").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPass").value;
+  const plan = document.getElementById("regPlan").value;
 
- const {data,error}=await db.auth.signUp({
-  email,password,
-  options:{data:{full_name:name,mobile:mobile,plan:plan}}
- });
+  if (!name || !/^[6-9][0-9]{9}$/.test(mobile) ||
+      !email || password.length < 6) {
+    showMessage("registerMessage",
+      "सही नाम, 10 अंकों का मोबाइल, Email और कम से कम 6 अक्षर का Password भरें।");
+    return;
+  }
 
- if(error){alert(error.message);return;}
+  btn.disabled = true;
+  btn.textContent = "Creating Account...";
 
- alert(data.session
- ? "Account बन गया। अब Login करें।"
- : "Registration request सफल। Email verification पूरा करके Login करें।");
- showLogin();
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: name,
+          mobile: mobile,
+          plan: plan
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      await loadDashboard(data.user);
+      showMessage("registerMessage", "Account बन गया।", "success");
+    } else {
+      showMessage(
+        "registerMessage",
+        "Registration सफल! अपने Email में verification link खोलें, फिर Login करें।",
+        "success"
+      );
+      showLogin();
+    }
+
+  } catch (error) {
+    showMessage("registerMessage", error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Create Account";
+  }
 }
-async function login(){
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPass").value;
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg(error.message);return;}
- await loadDashboard(data.user);
+async function login() {
+  const btn = document.getElementById("loginBtn");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPass").value;
+
+  if (!email || !password) {
+    showMessage("message", "Email और Password भरें।");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Please wait...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await loadDashboard(data.user);
+
+  } catch (error) {
+    showMessage("message", error.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Login";
+  }
 }
-async function loadDashboard(user){
- const {data:profile,error}=await db
- .from("profiles")
- .select("full_name,role,mobile")
- .eq("id",user.id)
- .single();
 
- if(error){
-  alert("Profile नहीं मिली। Admin से संपर्क करें।");
-  return;
- }
+async function loadDashboard(user) {
+  const { data: profile, error } = await db
+    .from("profiles")
+    .select("id, full_name, role")
+    .eq("id", user.id)
+    .maybeSingle();
 
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("welcome").textContent="Welcome "+(profile.full_name||"Partner");
- document.getElementById("userInfo").textContent=user.email+" | "+profile.role;
+  if (error) {
+    showMessage("message", "Profile पढ़ने में समस्या: " + error.message);
+    return;
+  }
 
- if(profile.role==="admin"){
-  document.getElementById("adminPanel").classList.remove("hidden");
- }else{
-  document.getElementById("partnerPanel").classList.remove("hidden");
- }
+  if (!profile) {
+    showMessage("message",
+      "Profile नहीं मिली। Supabase SQL Trigger और profiles की RLS Policy जाँचें।");
+    return;
+  }
+
+  document.getElementById("auth").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("welcome").textContent =
+    "Welcome " + (profile.full_name || "Partner");
+
+  document.getElementById("userInfo").textContent = user.email;
+  document.getElementById("accountRole").textContent =
+    "Account Role: " + profile.role;
+
+  if (profile.role === "admin") {
+    document.getElementById("adminPanel").classList.remove("hidden");
+    document.getElementById("partnerPanel").classList.add("hidden");
+  } else {
+    document.getElementById("partnerPanel").classList.remove("hidden");
+    document.getElementById("adminPanel").classList.add("hidden");
+  }
 }
-async function logout(){
- await db.auth.signOut();
- location.reload();
+
+async function logout() {
+  await db.auth.signOut();
+  location.reload();
 }
-(async()=>{
- const {data}=await db.auth.getSession();
- if(data.session) await loadDashboard(data.session.user);
+
+(async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (!error && data.session) {
+    await loadDashboard(data.session.user);
+  }
 })();
 </script>
 </body>
