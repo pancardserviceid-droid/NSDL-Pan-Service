@@ -29,6 +29,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .successMsg{background:#e4f8eb;color:#176b36}
 .request{border:1px solid #dce5f1;border-radius:10px;padding:14px;margin:12px 0;background:#fbfdff}
 .request p{margin:7px 0;font-size:14px}
+.request-actions{display:flex;gap:8px;flex-wrap:wrap}
+.request select{max-width:320px}
+.partner-id{font-weight:bold;color:#123c78;letter-spacing:.3px}
 .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}
 .status.approved{background:#dcf6e5;color:#176b36}
 .status.rejected{background:#ffe2e2;color:#a83232}
@@ -110,9 +113,10 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b;line-height:1
     <div id="partnerPanel" class="hidden">
       <div class="card">
         <h2>Partner Dashboard</h2>
+        <p><strong>Partner ID:</strong> <span id="partnerId" class="partner-id">Loading...</span></p>
         <p><strong>Account Type:</strong> <span id="partnerPlan">Loading...</span></p>
         <p><strong>Registration Status:</strong> <span id="partnerStatus" class="status">Checking</span></p>
-        <div class="grid">
+        <div id="partnerServicesGrid" class="grid">
           <div class="tile">PAN Apply</div>
           <div class="tile">PAN Correction</div>
           <div class="tile">PAN Status</div>
@@ -312,12 +316,13 @@ async function loadPartnerStatus(userId, metadata) {
   const planEl = document.getElementById("partnerPlan");
   const statusEl = document.getElementById("partnerStatus");
   planEl.textContent = metadata.plan || "प्लान उपलब्ध नहीं";
+  document.getElementById("partnerId").textContent = "AS" + String(metadata.mobile || "");
   statusEl.textContent = "Checking...";
   statusEl.className = "status";
 
   const { data, error } = await db
     .from("partner_requests")
-    .select("plan,status")
+    .select("plan,status,partner_id,account_status")
     .eq("user_id", userId)
     .maybeSingle();
 
@@ -331,11 +336,15 @@ async function loadPartnerStatus(userId, metadata) {
   }
 
   if (data.plan) planEl.textContent = data.plan;
+  document.getElementById("partnerId").textContent = data.partner_id || (metadata.mobile ? "AS" + metadata.mobile : "ID उपलब्ध नहीं");
+  const accountStatus = String(data.account_status || "active").toLowerCase();
   const status = String(data.status || "pending").toLowerCase();
-  statusEl.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+  const shownStatus = accountStatus === "inactive" ? "Deactivated" : status;
+  statusEl.textContent = shownStatus.charAt(0).toUpperCase() + shownStatus.slice(1);
   statusEl.className = "status";
-  if (status === "approved") statusEl.classList.add("approved");
-  if (status === "rejected") statusEl.classList.add("rejected");
+  if (accountStatus === "active" && status === "approved") statusEl.classList.add("approved");
+  if (accountStatus === "inactive" || status === "rejected") statusEl.classList.add("rejected");
+  document.getElementById("partnerServicesGrid").classList.toggle("hidden", accountStatus === "inactive" || status !== "approved");
 }
 
 async function loadAdminRequests() {
@@ -345,7 +354,7 @@ async function loadAdminRequests() {
 
   const { data, error } = await db
     .from("partner_requests")
-    .select("id,user_id,full_name,mobile,email,plan,status,created_at")
+    .select("id,user_id,partner_id,full_name,mobile,email,plan,status,account_status,created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -379,7 +388,9 @@ async function loadAdminRequests() {
     [
       "Email: " + (request.email || "-"),
       "Mobile: " + (request.mobile || "-"),
+      "Partner ID: " + (request.partner_id || (request.mobile ? "AS" + request.mobile : "-")),
       "ID Plan: " + (request.plan || "-"),
+      "Account Status: " + (request.account_status || "active"),
       "Date: " + (request.created_at ? new Date(request.created_at).toLocaleString("en-IN") : "-")
     ].forEach(value => {
       const p = document.createElement("p");
@@ -394,6 +405,32 @@ async function loadAdminRequests() {
     if (currentStatus === "approved") status.classList.add("approved");
     if (currentStatus === "rejected") status.classList.add("rejected");
     box.appendChild(status);
+    box.appendChild(document.createElement("hr"));
+
+    const planLabel = document.createElement("p");
+    planLabel.textContent = "Account Type बदलें:";
+    box.appendChild(planLabel);
+    const planSelect = document.createElement("select");
+    ["Retailer", "Distributor", "Super Distributor"].forEach(planName => {
+      const option = document.createElement("option");
+      option.value = planName;
+      option.textContent = planName;
+      option.selected = planName === request.plan;
+      planSelect.appendChild(option);
+    });
+    box.appendChild(planSelect);
+    const savePlanBtn = document.createElement("button");
+    savePlanBtn.className = "secondary";
+    savePlanBtn.textContent = "Save Account Type";
+    savePlanBtn.addEventListener("click", () => updatePartnerPlan(request.id, planSelect.value));
+    box.appendChild(savePlanBtn);
+
+    const accountState = String(request.account_status || "active").toLowerCase();
+    const toggleBtn = document.createElement("button");
+    toggleBtn.className = accountState === "active" ? "danger" : "success";
+    toggleBtn.textContent = accountState === "active" ? "Deactivate ID" : "Activate ID";
+    toggleBtn.addEventListener("click", () => updateAccountStatus(request.id, accountState === "active" ? "inactive" : "active"));
+    box.appendChild(toggleBtn);
     box.appendChild(document.createElement("hr"));
 
     const approveBtn = document.createElement("button");
@@ -413,43 +450,6 @@ async function loadAdminRequests() {
   });
 }
 
-async function updateRequestStatus(requestId, newStatus) {
-  if (!confirm("क्या आप इस Request को " + newStatus.toUpperCase() + " करना चाहते हैं?")) return;
-  const { error } = await db.from("partner_requests").update({ status: newStatus }).eq("id", requestId);
-  if (error) {
-    showMessage("adminMessage", "Status बदल नहीं पाया: " + error.message);
-    return;
-  }
-  showMessage("adminMessage", "Request Status अपडेट हो गया।", "success");
-  await loadAdminRequests();
-}
-
-async function logout() {
-  const { error } = await db.auth.signOut();
-  if (error) {
-    alert("Logout में समस्या: " + error.message);
-    return;
-  }
-  location.reload();
-}
-
-db.auth.onAuthStateChange(async (event, session) => {
-  if (event === "PASSWORD_RECOVERY") {
-    document.getElementById("loginCard").classList.add("hidden");
-    document.getElementById("registerCard").classList.add("hidden");
-    document.getElementById("resetCard").classList.remove("hidden");
-  }
-});
-
-(async function checkSession() {
-  try {
-    const { data, error } = await db.auth.getSession();
-    if (error) throw error;
-    if (data.session && data.session.user) await loadDashboard(data.session.user);
-  } catch (error) {
-    showMessage("message", error.message || "Session जाँच नहीं हो पाई।");
-  }
-})();
-</script>
-</body>
-</html>
+async function updatePartnerPlan(requestId, newPlan) {
+  if (!confirm("Account Type को " + newPlan + " करना चाहते हैं?")) return;
+  const { err
