@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Independent PAN Service Portal</title>
+<title>NSDL PAN SERVICE</title>
 <meta name="description" content="Independent PAN service partner portal">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#172b4d}
-header{background:#123c78;color:#fff;padding:18px 20px}
-header h2{margin:0;font-size:22px}
+header{background:#123c78;color:white;padding:18px 20px}
+header h2{margin:0;font-size:21px}
 header p{margin:6px 0 0;font-size:12px}
 .container{max-width:1100px;margin:auto;padding:16px}
-.card{background:#fff;padding:20px;border-radius:14px;margin:14px 0;box-shadow:0 3px 15px #0000000c}
-input,select{display:block;width:100%;padding:13px;margin:9px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:15px;background:#fff}
-button{background:#1455a0;color:white;border:0;padding:12px 17px;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px 3px 5px 0}
+.card{background:white;padding:20px;border-radius:14px;margin:14px 0;box-shadow:0 3px 15px #0000000c}
+input,select{display:block;width:100%;padding:13px;margin:9px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:15px;background:white}
+button{background:#1455a0;color:white;border:0;padding:12px 16px;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px 3px 5px 0}
 button.secondary{background:#e7effb;color:#17457d}
 button.danger{background:#a83232}
 button.success{background:#187943}
@@ -28,8 +28,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .error{background:#ffe9e9;color:#a83232}
 .successMsg{background:#e4f8eb;color:#176b36}
 .request{border:1px solid #dce5f1;border-radius:10px;padding:14px;margin:12px 0;background:#fbfdff}
-.request p{margin:7px 0;font-size:14px}
-.request-actions{display:flex;gap:8px;flex-wrap:wrap}
+.request p{margin:7px 0;font-size:14px;overflow-wrap:anywhere}
 .request select{max-width:320px}
 .partner-id{font-weight:bold;color:#123c78;letter-spacing:.3px}
 .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}
@@ -37,103 +36,123 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .status.rejected{background:#ffe2e2;color:#a83232}
 hr{border:0;border-top:1px solid #e5eaf1;margin:14px 0}
 footer{text-align:center;padding:20px;font-size:12px;color:#66758b;line-height:1.6}
-@media(max-width:480px){.card{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:15px 8px;font-size:13px}header h2{font-size:19px}}
+@media(max-width:480px){
+.card{padding:15px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{padding:15px 8px;font-size:13px}
+header h2{font-size:19px}
+}
 </style>
 </head>
 <body>
+
 <header>
-  <h2>INDEPENDENT PAN SERVICE PORTAL</h2>
+  <h2>NSDL PAN SERVICE</h2>
   <p>INDEPENDENT PARTNER SERVICES · NOT AN OFFICIAL GOVERNMENT PORTAL</p>
 </header>
 
 <div class="container">
-  <section id="auth">
-    <div class="card" id="loginCard">
-      <h2>Partner Login</h2>
-      <input id="loginEmail" type="email" placeholder="Email / Gmail" autocomplete="email">
-      <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
-      <button id="loginBtn" onclick="login()">Login</button>
-      <button class="secondary" onclick="showRegister()">New Partner Registration</button>
-      <button class="secondary" onclick="resendVerification()">Resend Verification Email</button>
-      <button class="secondary" onclick="forgotPassword()">Forgot Password</button>
-      <div id="message" class="message hidden"></div>
-    </div>
 
-    <div class="card hidden" id="registerCard">
-      <h2>Create Partner Account</h2>
-      <input id="regName" type="text" placeholder="Full Name" autocomplete="name">
-      <input id="regMobile" type="tel" maxlength="10" placeholder="10 Digit Mobile Number" inputmode="numeric">
-      <input id="regEmail" type="email" placeholder="Email / Gmail" autocomplete="email">
-      <input id="regPass" type="password" placeholder="Create Password (minimum 6 characters)" autocomplete="new-password">
-      <select id="regPlan">
-        <option value="Retailer">Retailer - ₹99</option>
-        <option value="Distributor">Distributor - ₹199</option>
-        <option value="Super Distributor">Super Distributor - ₹299</option>
-      </select>
-      <p class="muted">Registration के बाद Email verification जरूरी है। अभी इस वेबसाइट पर वास्तविक PAN आवेदन या भुगतान सक्रिय नहीं है। Aadhaar, PAN, OTP या दस्तावेज़ यहाँ न भरें।</p>
-      <button id="registerBtn" onclick="register()">Create Account</button>
-      <button class="secondary" onclick="showLogin()">Back to Login</button>
-      <div id="registerMessage" class="message hidden"></div>
-    </div>
+<section id="auth">
+  <div class="card" id="loginCard">
+    <h2>Partner Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email / Gmail" autocomplete="email">
+    <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+    <button id="loginBtn" onclick="login()">Login</button>
+    <button class="secondary" onclick="showRegister()">New Partner Registration</button>
+    <button class="secondary" onclick="resendVerification()">Resend Verification Email</button>
+    <button class="secondary" onclick="forgotPassword()">Forgot Password</button>
+    <div id="message" class="message hidden"></div>
+  </div>
 
-    <div class="card hidden" id="resetCard">
-      <h2>Set New Password</h2>
-      <input id="newPassword" type="password" placeholder="New password (minimum 6 characters)" autocomplete="new-password">
-      <button id="resetBtn" onclick="saveNewPassword()">Update Password</button>
-      <div id="resetMessage" class="message hidden"></div>
-    </div>
-  </section>
+  <div class="card hidden" id="registerCard">
+    <h2>Create Partner Account</h2>
+    <input id="regName" type="text" placeholder="Full Name" autocomplete="name">
+    <input id="regMobile" type="tel" maxlength="10" placeholder="10 Digit Mobile Number" inputmode="numeric">
+    <input id="regEmail" type="email" placeholder="Email / Gmail" autocomplete="email">
+    <input id="regPass" type="password" placeholder="Create Password (minimum 6 characters)" autocomplete="new-password">
+    <select id="regPlan">
+      <option value="Retailer">Retailer - ₹99</option>
+      <option value="Distributor">Distributor - ₹199</option>
+      <option value="Super Distributor">Super Distributor - ₹299</option>
+    </select>
+    <p class="muted">
+      Registration के बाद Email verification जरूरी है।
+      इस वेबसाइट पर अभी वास्तविक PAN आवेदन या भुगतान सक्रिय नहीं है।
+      Aadhaar, PAN, OTP या दस्तावेज़ यहाँ न भरें।
+    </p>
+    <button id="registerBtn" onclick="register()">Create Account</button>
+    <button class="secondary" onclick="showLogin()">Back to Login</button>
+    <div id="registerMessage" class="message hidden"></div>
+  </div>
 
-  <section id="dashboard" class="hidden">
+  <div class="card hidden" id="resetCard">
+    <h2>Set New Password</h2>
+    <input id="newPassword" type="password" placeholder="New Password (minimum 6 characters)">
+    <button id="resetBtn" onclick="saveNewPassword()">Update Password</button>
+    <div id="resetMessage" class="message hidden"></div>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="card">
+    <h2 id="welcome">Welcome</h2>
+    <p id="userInfo"></p>
+    <p id="accountRole"></p>
+    <button class="danger" onclick="logout()">Logout</button>
+  </div>
+
+  <div id="adminPanel" class="hidden">
     <div class="card">
-      <h2 id="welcome">Welcome</h2>
-      <p id="userInfo"></p>
-      <p id="accountRole"></p>
-      <button class="danger" onclick="logout()">Logout</button>
+      <h2>Admin Dashboard</h2>
+      <div class="grid">
+        <div class="tile">Total Requests<h2 id="totalRequests">0</h2></div>
+        <div class="tile">Pending<h2 id="pendingRequests">0</h2></div>
+        <div class="tile">Approved<h2 id="approvedRequests">0</h2></div>
+        <div class="tile">Rejected<h2 id="rejectedRequests">0</h2></div>
+      </div>
+      <button onclick="loadAdminRequests()">Refresh Requests</button>
+      <div id="adminMessage" class="message hidden"></div>
     </div>
 
-    <div id="adminPanel" class="hidden">
-      <div class="card">
-        <h2>Admin Dashboard</h2>
-        <div class="grid">
-          <div class="tile">Total Requests<h2 id="totalRequests">0</h2></div>
-          <div class="tile">Pending<h2 id="pendingRequests">0</h2></div>
-          <div class="tile">Approved<h2 id="approvedRequests">0</h2></div>
-          <div class="tile">Rejected<h2 id="rejectedRequests">0</h2></div>
-        </div>
-        <button onclick="loadAdminRequests()">Refresh Requests</button>
-        <div id="adminMessage" class="message hidden"></div>
-      </div>
-      <div class="card">
-        <h2>Partner Registration Requests</h2>
-        <div id="requestsList"><p class="muted">Requests लोड हो रही हैं...</p></div>
+    <div class="card">
+      <h2>Partner Registration Details</h2>
+      <div id="requestsList">
+        <p class="muted">Requests लोड हो रही हैं...</p>
       </div>
     </div>
+  </div>
 
-    <div id="partnerPanel" class="hidden">
-      <div class="card">
-        <h2>Partner Dashboard</h2>
-        <p><strong>Partner ID:</strong> <span id="partnerId" class="partner-id">Loading...</span></p>
-        <p><strong>Account Type:</strong> <span id="partnerPlan">Loading...</span></p>
-        <p><strong>Registration Status:</strong> <span id="partnerStatus" class="status">Checking</span></p>
-        <div id="partnerServicesGrid" class="grid">
-          <div class="tile">PAN Apply</div>
-          <div class="tile">PAN Correction</div>
-          <div class="tile">PAN Status</div>
-          <div class="tile">e-KYC PAN</div>
-          <div class="tile">e-Sign PAN</div>
-          <div class="tile">UTI PAN</div>
-          <div class="tile">Find PAN</div>
-          <div class="tile">Wallet / Add Money</div>
-          <div class="tile">Commission</div>
-          <div class="tile">Reports</div>
-          <div class="tile">Application History</div>
-          <div class="tile">Raise Complaint</div>
-        </div>
-        <p class="muted">ये अभी Dashboard के शुरुआती सेक्शन हैं। वास्तविक PAN सेवाओं, भुगतान और Wallet के लिए अधिकृत Provider API / White Label integration तथा सुरक्षित backend जरूरी है।</p>
+  <div id="partnerPanel" class="hidden">
+    <div class="card">
+      <h2>Partner Dashboard</h2>
+      <p><strong>Partner ID:</strong> <span id="partnerId" class="partner-id">Loading...</span></p>
+      <p><strong>Account Type:</strong> <span id="partnerPlan">Loading...</span></p>
+      <p><strong>Registration Status:</strong> <span id="partnerStatus" class="status">Checking</span></p>
+
+      <div id="partnerServicesGrid" class="grid">
+        <div class="tile">PAN Apply</div>
+        <div class="tile">PAN Correction</div>
+        <div class="tile">PAN Status</div>
+        <div class="tile">e-KYC PAN</div>
+        <div class="tile">e-Sign PAN</div>
+        <div class="tile">UTI PAN</div>
+        <div class="tile">Find PAN</div>
+        <div class="tile">Wallet / Add Money</div>
+        <div class="tile">Commission</div>
+        <div class="tile">Reports</div>
+        <div class="tile">Application History</div>
+        <div class="tile">Raise Complaint</div>
       </div>
+
+      <p class="muted">
+        ये Dashboard के शुरुआती सेक्शन हैं। वास्तविक PAN सेवाओं,
+        भुगतान और Wallet के लिए अधिकृत Provider API / White Label
+        integration तथा सुरक्षित backend जरूरी है।
+      </p>
     </div>
-  </section>
+  </div>
+</section>
 </div>
 
 <footer>
@@ -148,30 +167,37 @@ footer{text-align:center;padding:20px;font-size:12px;color:#66758b;line-height:1
 const SUPABASE_URL = "https://ztvzgfaflahwbedgrlyn.supabase.co";
 const SUPABASE_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
 const REDIRECT_URL = "https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
+
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function showMessage(id, text, type = "error") {
+function showMessage(id, text, type="error") {
   const el = document.getElementById(id);
   el.textContent = text;
-  el.classList.remove("hidden", "error", "successMsg");
+  el.classList.remove("hidden","error","successMsg");
   el.classList.add(type === "success" ? "successMsg" : "error");
 }
+
 function hideMessage(id) {
   const el = document.getElementById(id);
   el.textContent = "";
   el.classList.add("hidden");
 }
+
 function showRegister() {
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("resetCard").classList.add("hidden");
   document.getElementById("registerCard").classList.remove("hidden");
   hideMessage("registerMessage");
 }
+
 function showLogin() {
   document.getElementById("registerCard").classList.add("hidden");
   document.getElementById("resetCard").classList.add("hidden");
+  document.getElementById("loginCard").classList.remove("hidden");
   hideMessage("registerMessage");
   hideMessage("resetMessage");
-  document.getElementById("loginCard").classList.remove("hidden");
 }
+
 function validEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
@@ -184,31 +210,40 @@ async function register() {
   const password = document.getElementById("regPass").value;
   const plan = document.getElementById("regPlan").value;
 
-  if (!name) return showMessage("registerMessage", "अपना पूरा नाम भरें।");
-  if (!/^[6-9][0-9]{9}$/.test(mobile)) return showMessage("registerMessage", "सही 10 अंकों का मोबाइल नंबर भरें।");
-  if (!validEmail(email)) return showMessage("registerMessage", "सही Email / Gmail भरें।");
-  if (password.length < 6) return showMessage("registerMessage", "Password कम से कम 6 अक्षर का होना चाहिए।");
+  if (!name) return showMessage("registerMessage","अपना पूरा नाम भरें।");
+  if (!/^[6-9][0-9]{9}$/.test(mobile))
+    return showMessage("registerMessage","सही 10 अंकों का मोबाइल नंबर भरें।");
+  if (!validEmail(email))
+    return showMessage("registerMessage","सही Email / Gmail भरें।");
+  if (password.length < 6)
+    return showMessage("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");
 
   btn.disabled = true;
   btn.textContent = "Creating Account...";
+
   try {
-    const { data, error } = await db.auth.signUp({
+    const {data,error} = await db.auth.signUp({
       email,
       password,
       options: {
         emailRedirectTo: REDIRECT_URL,
-        data: { full_name: name, mobile, plan }
+        data: {
+          full_name: name,
+          mobile: mobile,
+          plan: plan
+        }
       }
     });
+
     if (error) throw error;
 
     showMessage(
       "registerMessage",
-      "Registration अनुरोध सफलतापूर्वक भेजा गया। Gmail Inbox/Spam में जाकर Confirm Email लिंक खोलें। Email confirm होने के बाद Login करें। Admin Dashboard में आपकी चुनी हुई ID का प्लान दिखाई देगा।",
+      "Registration अनुरोध भेज दिया गया है। Gmail Inbox/Spam में Verification Email खोलकर Confirm करें। उसके बाद Login करें।",
       "success"
     );
-  } catch (error) {
-    showMessage("registerMessage", error.message || "Registration नहीं हो पाया।");
+  } catch(error) {
+    showMessage("registerMessage",error.message || "Registration नहीं हो पाया।");
   } finally {
     btn.disabled = false;
     btn.textContent = "Create Account";
@@ -217,42 +252,60 @@ async function register() {
 
 async function resendVerification() {
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-  if (!validEmail(email)) return showMessage("message", "पहले Login वाले बॉक्स में सही Email भरें।");
+
+  if (!validEmail(email))
+    return showMessage("message","पहले Login वाले बॉक्स में सही Email भरें।");
+
   try {
-    const { error } = await db.auth.resend({
-      type: "signup", email,
-      options: { emailRedirectTo: REDIRECT_URL }
+    const {error} = await db.auth.resend({
+      type:"signup",
+      email,
+      options:{emailRedirectTo:REDIRECT_URL}
     });
+
     if (error) throw error;
-    showMessage("message", "Verification email भेजने का अनुरोध किया गया है। Gmail Inbox और Spam चेक करें।", "success");
-  } catch (error) {
-    showMessage("message", error.message || "Email नहीं भेजा जा सका।");
+
+    showMessage("message","Verification Email भेजने का अनुरोध किया गया है। Gmail Inbox और Spam चेक करें।","success");
+  } catch(error) {
+    showMessage("message",error.message || "Email नहीं भेजा जा सका।");
   }
 }
 
 async function forgotPassword() {
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-  if (!validEmail(email)) return showMessage("message", "पहले Login वाले बॉक्स में सही Email भरें।");
+
+  if (!validEmail(email))
+    return showMessage("message","पहले Login वाले बॉक्स में सही Email भरें।");
+
   try {
-    const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT_URL });
+    const {error} = await db.auth.resetPasswordForEmail(email,{
+      redirectTo:REDIRECT_URL
+    });
+
     if (error) throw error;
-    showMessage("message", "यदि इस Email का Account मौजूद है, तो Password Reset Email भेजा जाएगा। Gmail और Spam चेक करें।", "success");
-  } catch (error) {
-    showMessage("message", error.message || "Reset Email नहीं भेजा जा सका।");
+
+    showMessage("message","यदि इस Email का Account मौजूद है, तो Password Reset Email भेजा जाएगा। Gmail और Spam चेक करें।","success");
+  } catch(error) {
+    showMessage("message",error.message || "Reset Email नहीं भेजा जा सका।");
   }
 }
 
 async function saveNewPassword() {
   const btn = document.getElementById("resetBtn");
   const password = document.getElementById("newPassword").value;
-  if (password.length < 6) return showMessage("resetMessage", "Password कम से कम 6 अक्षर का होना चाहिए।");
+
+  if (password.length < 6)
+    return showMessage("resetMessage","Password कम से कम 6 अक्षर का होना चाहिए।");
+
   btn.disabled = true;
+
   try {
-    const { error } = await db.auth.updateUser({ password });
+    const {error} = await db.auth.updateUser({password});
     if (error) throw error;
-    showMessage("resetMessage", "Password सफलतापूर्वक बदल गया। अब Login कर सकते हैं।", "success");
-  } catch (error) {
-    showMessage("resetMessage", error.message || "Password अपडेट नहीं हुआ।");
+
+    showMessage("resetMessage","Password सफलतापूर्वक बदल गया। अब Login कर सकते हैं।","success");
+  } catch(error) {
+    showMessage("resetMessage",error.message || "Password अपडेट नहीं हुआ।");
   } finally {
     btn.disabled = false;
   }
@@ -262,15 +315,19 @@ async function login() {
   const btn = document.getElementById("loginBtn");
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
   const password = document.getElementById("loginPass").value;
-  if (!validEmail(email) || !password) return showMessage("message", "सही Email और Password भरें।");
+
+  if (!validEmail(email) || !password)
+    return showMessage("message","सही Email और Password भरें।");
+
   btn.disabled = true;
   btn.textContent = "Please wait...";
+
   try {
-    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    const {data,error} = await db.auth.signInWithPassword({email,password});
     if (error) throw error;
     await loadDashboard(data.user);
-  } catch (error) {
-    showMessage("message", error.message || "Login नहीं हो पाया।");
+  } catch(error) {
+    showMessage("message",error.message || "Login नहीं हो पाया।");
   } finally {
     btn.disabled = false;
     btn.textContent = "Login";
@@ -278,18 +335,19 @@ async function login() {
 }
 
 async function loadDashboard(user) {
-  const { data: profile, error } = await db
+  const {data:profile,error} = await db
     .from("profiles")
-    .select("id, full_name, role")
-    .eq("id", user.id)
+    .select("id,full_name,mobile,role")
+    .eq("id",user.id)
     .maybeSingle();
 
   if (error) {
-    showMessage("message", "Profile पढ़ने में समस्या: " + error.message);
+    showMessage("message","Profile पढ़ने में समस्या: " + error.message);
     return;
   }
+
   if (!profile) {
-    showMessage("message", "Profile नहीं मिली। Supabase SQL setup और Auth trigger जाँचें।");
+    showMessage("message","Profile नहीं मिली। Supabase SQL setup और Auth trigger जाँचें।");
     return;
   }
 
@@ -299,7 +357,9 @@ async function loadDashboard(user) {
   document.getElementById("userInfo").textContent = user.email || "";
 
   const isAdmin = profile.role === "admin";
-  document.getElementById("accountRole").textContent = isAdmin ? "Account Type: Administrator" : "";
+
+  document.getElementById("accountRole").textContent =
+    isAdmin ? "Account Type: Administrator" : "";
 
   if (isAdmin) {
     document.getElementById("adminPanel").classList.remove("hidden");
@@ -308,43 +368,64 @@ async function loadDashboard(user) {
   } else {
     document.getElementById("partnerPanel").classList.remove("hidden");
     document.getElementById("adminPanel").classList.add("hidden");
-    await loadPartnerStatus(user.id, user.user_metadata || {});
+    await loadPartnerStatus(user.id);
   }
 }
 
-async function loadPartnerStatus(userId, metadata) {
+async function loadPartnerStatus(userId) {
   const planEl = document.getElementById("partnerPlan");
   const statusEl = document.getElementById("partnerStatus");
-  planEl.textContent = metadata.plan || "प्लान उपलब्ध नहीं";
-  document.getElementById("partnerId").textContent = "AS" + String(metadata.mobile || "");
+
+  planEl.textContent = "Loading...";
   statusEl.textContent = "Checking...";
   statusEl.className = "status";
 
-  const { data, error } = await db
+  const {data,error} = await db
     .from("partner_requests")
-    .select("plan,status,partner_id,account_status")
-    .eq("user_id", userId)
+    .select("plan,status,partner_id,mobile,account_status")
+    .eq("user_id",userId)
     .maybeSingle();
 
   if (error) {
     statusEl.textContent = "Status unavailable";
+    showMessage("message",error.message);
     return;
   }
+
   if (!data) {
     statusEl.textContent = "Request not found";
     return;
   }
 
-  if (data.plan) planEl.textContent = data.plan;
-  document.getElementById("partnerId").textContent = data.partner_id || (metadata.mobile ? "AS" + metadata.mobile : "ID उपलब्ध नहीं");
-  const accountStatus = String(data.account_status || "active").toLowerCase();
+  planEl.textContent = data.plan || "प्लान उपलब्ध नहीं";
+
+  document.getElementById("partnerId").textContent =
+    data.partner_id || (data.mobile ? "AS" + data.mobile : "ID उपलब्ध नहीं");
+
+  const accountStatus = String(data.account_status || "inactive").toLowerCase();
   const status = String(data.status || "pending").toLowerCase();
-  const shownStatus = accountStatus === "inactive" ? "Deactivated" : status;
-  statusEl.textContent = shownStatus.charAt(0).toUpperCase() + shownStatus.slice(1);
-  statusEl.className = "status";
-  if (accountStatus === "active" && status === "approved") statusEl.classList.add("approved");
-  if (accountStatus === "inactive" || status === "rejected") statusEl.classList.add("rejected");
-  document.getElementById("partnerServicesGrid").classList.toggle("hidden", accountStatus === "inactive" || status !== "approved");
+
+  let shownStatus = status;
+
+  if (status === "approved" && accountStatus === "active") {
+    shownStatus = "Active";
+    statusEl.classList.add("approved");
+  } else if (accountStatus === "inactive" && status === "approved") {
+    shownStatus = "Deactivated";
+    statusEl.classList.add("rejected");
+  } else if (status === "rejected") {
+    shownStatus = "Rejected";
+    statusEl.classList.add("rejected");
+  } else {
+    shownStatus = "Pending Approval";
+  }
+
+  statusEl.textContent = shownStatus;
+
+  document.getElementById("partnerServicesGrid").classList.toggle(
+    "hidden",
+    !(status === "approved" && accountStatus === "active")
+  );
 }
 
 async function loadAdminRequests() {
@@ -352,22 +433,27 @@ async function loadAdminRequests() {
   list.textContent = "Requests लोड हो रही हैं...";
   hideMessage("adminMessage");
 
-  const { data, error } = await db
+  const {data,error} = await db
     .from("partner_requests")
     .select("id,user_id,partner_id,full_name,mobile,email,plan,status,account_status,created_at")
-    .order("created_at", { ascending: false });
+    .order("created_at",{ascending:false});
 
   if (error) {
     list.textContent = "Requests लोड नहीं हुईं: " + error.message;
-    showMessage("adminMessage", error.message);
+    showMessage("adminMessage",error.message);
     return;
   }
 
   const requests = data || [];
+
   document.getElementById("totalRequests").textContent = requests.length;
-  document.getElementById("pendingRequests").textContent = requests.filter(r => r.status === "pending").length;
-  document.getElementById("approvedRequests").textContent = requests.filter(r => r.status === "approved").length;
-  document.getElementById("rejectedRequests").textContent = requests.filter(r => r.status === "rejected").length;
+  document.getElementById("pendingRequests").textContent =
+    requests.filter(r => r.status === "pending").length;
+  document.getElementById("approvedRequests").textContent =
+    requests.filter(r => r.status === "approved").length;
+  document.getElementById("rejectedRequests").textContent =
+    requests.filter(r => r.status === "rejected").length;
+
   list.replaceChildren();
 
   if (!requests.length) {
@@ -381,75 +467,100 @@ async function loadAdminRequests() {
   requests.forEach(request => {
     const box = document.createElement("div");
     box.className = "request";
+
     const heading = document.createElement("h3");
     heading.textContent = request.full_name || "New User";
     box.appendChild(heading);
 
-    [
+    const details = [
       "Email: " + (request.email || "-"),
       "Mobile: " + (request.mobile || "-"),
       "Partner ID: " + (request.partner_id || (request.mobile ? "AS" + request.mobile : "-")),
-      "ID Plan: " + (request.plan || "-"),
-      "Account Status: " + (request.account_status || "active"),
-      "Date: " + (request.created_at ? new Date(request.created_at).toLocaleString("en-IN") : "-")
-    ].forEach(value => {
+      "Account Type: " + (request.plan || "-"),
+      "Registration Status: " + (request.status || "pending"),
+      "Account Status: " + (request.account_status || "inactive"),
+      "Registration Date: " + (request.created_at ? new Date(request.created_at).toLocaleString("en-IN") : "-")
+    ];
+
+    details.forEach(value => {
       const p = document.createElement("p");
       p.textContent = value;
       box.appendChild(p);
     });
 
-    const currentStatus = String(request.status || "pending").toLowerCase();
-    const status = document.createElement("span");
-    status.className = "status";
-    status.textContent = currentStatus.toUpperCase();
-    if (currentStatus === "approved") status.classList.add("approved");
-    if (currentStatus === "rejected") status.classList.add("rejected");
-    box.appendChild(status);
     box.appendChild(document.createElement("hr"));
 
     const planLabel = document.createElement("p");
     planLabel.textContent = "Account Type बदलें:";
     box.appendChild(planLabel);
+
     const planSelect = document.createElement("select");
-    ["Retailer", "Distributor", "Super Distributor"].forEach(planName => {
+
+    ["Retailer","Distributor","Super Distributor"].forEach(planName => {
       const option = document.createElement("option");
       option.value = planName;
       option.textContent = planName;
       option.selected = planName === request.plan;
       planSelect.appendChild(option);
     });
+
     box.appendChild(planSelect);
+
     const savePlanBtn = document.createElement("button");
     savePlanBtn.className = "secondary";
     savePlanBtn.textContent = "Save Account Type";
-    savePlanBtn.addEventListener("click", () => updatePartnerPlan(request.id, planSelect.value));
+    savePlanBtn.addEventListener("click",() =>
+      updatePartnerPlan(request.id,planSelect.value)
+    );
     box.appendChild(savePlanBtn);
 
-    const accountState = String(request.account_status || "active").toLowerCase();
+    box.appendChild(document.createElement("hr"));
+
+    const accountState = String(request.account_status || "inactive").toLowerCase();
+
     const toggleBtn = document.createElement("button");
     toggleBtn.className = accountState === "active" ? "danger" : "success";
     toggleBtn.textContent = accountState === "active" ? "Deactivate ID" : "Activate ID";
-    toggleBtn.addEventListener("click", () => updateAccountStatus(request.id, accountState === "active" ? "inactive" : "active"));
+
+    toggleBtn.addEventListener("click",() =>
+      updateAccountStatus(
+        request.id,
+        accountState === "active" ? "inactive" : "active",
+        request.status
+      )
+    );
+
     box.appendChild(toggleBtn);
-    box.appendChild(document.createElement("hr"));
 
     const approveBtn = document.createElement("button");
     approveBtn.className = "success";
     approveBtn.textContent = "Approve";
-    approveBtn.disabled = currentStatus === "approved";
-    approveBtn.addEventListener("click", () => updateRequestStatus(request.id, "approved"));
+    approveBtn.disabled = request.status === "approved";
+    approveBtn.addEventListener("click",() =>
+      updateRequestStatus(request.id,"approved")
+    );
     box.appendChild(approveBtn);
 
     const rejectBtn = document.createElement("button");
     rejectBtn.className = "danger";
     rejectBtn.textContent = "Reject";
-    rejectBtn.disabled = currentStatus === "rejected";
-    rejectBtn.addEventListener("click", () => updateRequestStatus(request.id, "rejected"));
+    rejectBtn.disabled = request.status === "rejected";
+    rejectBtn.addEventListener("click",() =>
+      updateRequestStatus(request.id,"rejected")
+    );
     box.appendChild(rejectBtn);
+
     list.appendChild(box);
   });
 }
 
-async function updatePartnerPlan(requestId, newPlan) {
+async function updatePartnerPlan(requestId,newPlan) {
   if (!confirm("Account Type को " + newPlan + " करना चाहते हैं?")) return;
-  const { err
+
+  const {error} = await db
+    .from("partner_requests")
+    .update({plan:newPlan})
+    .eq("id",requestId);
+
+  if (error) {
+    showMessage("adminMessage","Plan बदलने में समस्या: " + error.messag
