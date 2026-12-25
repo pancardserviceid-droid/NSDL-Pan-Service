@@ -117,6 +117,12 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
  </div>
  <div class="panel hidden" id="adminPanel"><div class="row"><h2>Admin Panel</h2><button class="secondary" id="refreshAdmin" type="button">Refresh</button></div>
   <div class="statgrid"><div class="stat">Total Requests<b id="totalRequests">0</b></div><div class="stat">Pending<b id="pendingRequests">0</b></div><div class="stat">Approved<b id="approvedRequests">0</b></div></div><div id="requestsList"><p class="muted">Requests लोड हो रही हैं...</p></div>
+<div class="panel">
+  <h3>💳 Payment Requests</h3>
+  <div id="paymentsList">
+    Payment requests यहाँ दिखाई देंगी।
+  </div>
+</div>
  </div>
 </section>
 <section id="about" class="panel"><h2>About ASMitra</h2><p class="muted">ASMitra एक स्वतंत्र partner support portal है। यह NSDL/Protean, UTIITSL या किसी सरकारी विभाग की official website नहीं है।</p></section>
@@ -189,8 +195,53 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
       <p class="muted">Mobile: ${safe(r.mobile)} | Email: ${safe(r.email)}<br>Plan: ${safe(r.plan)} | Partner ID: ${safe(r.partner_id||"Pending")}</p>
       <div class="actions"><button type="button" data-action="approve" data-id="${safe(r.id)}">Approve / Activate</button><button class="danger" type="button" data-action="reject" data-id="${safe(r.id)}">Reject</button></div></div>`;
     }).join("");
+ async function loadAdminPayments(){
+  const box=$("paymentsList");
+
+  box.textContent="Payment Requests लोड हो रही हैं...";
+
+  const {data,error}=await db
+    .from("payment_requests")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    box.textContent="Payment Error: "+error.message;
+    return;
+  }
+
+  if(!data || data.length===0){
+    box.textContent="अभी कोई Payment Request नहीं है।";
+    return;
+  }
+
+  box.innerHTML=data.map(p=>`
+    <div class="request">
+      <b>Plan: ${safe(p.plan)}</b>
+      <p>Amount: ₹${safe(p.amount)}</p>
+      <p>UTR Number: ${safe(p.upi_transaction_id)}</p>
+      <p>Payment Status: ${safe(p.payment_status)}</p>
+
+      <div class="actions">
+        <button
+          data-payment-action="verify"
+          data-id="${safe(p.id)}">
+          Verify Payment
+        </button>
+
+        <button
+          class="secondary"
+          data-payment-action="reject"
+          data-id="${safe(p.id)}">
+          Reject
+        </button>
+      </div>
+    </div>
+  `).join("");
+ }
   }
   async function updateRequest(id,action){
+    
     try{
       let update;
       if(action==="approve"){
