@@ -148,7 +148,324 @@ footer{
  button{padding:12px;font-size:12px}
  header h2{font-size:20px}
 }
+/* ===== NSDL PAN PORTAL PREMIUM DESIGN ===== */
 
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#fff5ed;
+  color:#352317;
+}
+
+/* HEADER */
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 4%;
+  background:#fff;
+  border-bottom:1px solid #f0e3d7;
+  box-shadow:0 3px 18px #00000008;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.brand{
+  font-size:21px;
+  font-weight:900;
+  color:#402716;
+  white-space:nowrap;
+}
+
+.topbar nav{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.topbar nav a{
+  text-decoration:none;
+  color:#352317;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.topbar nav a:hover{
+  color:#f47716;
+}
+
+.top-actions{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.top-actions button{
+  border-radius:30px;
+  padding:12px 20px;
+}
+
+.top-actions .login-nav{
+  background:white;
+  color:#352317;
+  border:1px solid #eaded3;
+}
+
+/* CONTAINER */
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+/* HEADINGS */
+
+.plans-heading{
+  text-align:center;
+  padding:35px 10px 20px;
+}
+
+.plans-heading h1{
+  font-size:30px;
+  font-weight:900;
+  margin:0 0 10px;
+  color:#352317;
+}
+
+.plans-heading p{
+  color:#817166;
+  font-size:14px;
+}
+
+/* PLANS GRID */
+
+.plans-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+
+/* PLAN CARD */
+
+.plan-card{
+  background:#fff;
+  border:1px solid #f0e3d7;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 12px 35px #70401a0b;
+  transition:transform .2s,box-shadow .2s;
+}
+
+.plan-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 40px #70401a18;
+}
+
+.plan-top{
+  padding:25px 22px;
+  min-height:165px;
+}
+
+.plan-top h3{
+  margin:12px 0;
+  font-size:16px;
+  font-weight:800;
+}
+
+.plan-price{
+  font-size:32px;
+  font-weight:900;
+  color:#352317;
+}
+
+.plan-price small{
+  font-size:15px;
+}
+
+.plan-top p{
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+  color:#a85a20;
+  margin-top:10px;
+}
+
+/* FEATURES */
+
+.plan-features{
+  padding:15px 22px;
+  margin:0;
+  list-style:none;
+  line-height:2.3;
+  font-size:13px;
+  color:#55483f;
+}
+
+.plan-features li:before{
+  content:"✓";
+  color:#c46b2b;
+  font-weight:bold;
+  margin-right:9px;
+}
+
+/* PLAN BUTTON */
+
+.plan-card button{
+  display:block;
+  width:calc(100% - 44px);
+  margin:10px 22px 22px;
+  border-radius:30px;
+  padding:13px;
+  background:#fff;
+  color:#352317;
+  border:1px solid #eaded3;
+  font-size:13px;
+}
+
+.plan-card button:hover{
+  background:#f47716;
+  color:white;
+}
+
+/* POPULAR PLAN */
+
+.plan-card.popular{
+  border:1px solid #d58a37;
+  box-shadow:0 15px 35px #70401a20;
+}
+
+.plan-card.popular .plan-top{
+  background:linear-gradient(135deg,#542500,#291000);
+  color:white;
+}
+
+.plan-card.popular .plan-price{
+  color:white;
+}
+
+.plan-card.popular .plan-top p{
+  color:#ffbd68;
+}
+
+.popular-tag{
+  background:#ff9d00;
+  color:#351500;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+  float:right;
+}
+
+.plan-card.popular button{
+  background:#ff9d00;
+  color:#351500;
+  border:0;
+  font-weight:bold;
+}
+
+.plan-card.popular button:hover{
+  background:#f47716;
+  color:white;
+}
+
+/* LOGIN AND DASHBOARD CARDS */
+
+.card{
+  background:#fff;
+  padding:25px;
+  border:1px solid #f0e3d7;
+  border-radius:20px;
+  margin:18px 0;
+  box-shadow:0 12px 35px #70401a0b;
+}
+
+.card h2{
+  color:#402716;
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width:700px){
+
+  .topbar{
+    flex-wrap:wrap;
+    padding:12px;
+  }
+
+  .brand{
+    font-size:17px;
+  }
+
+  .topbar nav{
+    order:3;
+    width:100%;
+    overflow-x:auto;
+    gap:18px;
+    padding:10px 0;
+  }
+
+  .topbar nav a{
+    white-space:nowrap;
+  }
+
+  .top-actions button{
+    padding:10px 13px;
+    font-size:12px;
+  }
+
+  .plans-heading{
+    padding:25px 10px 15px;
+  }
+
+  .plans-heading h1{
+    font-size:24px;
+  }
+
+  .plans-grid{
+    grid-template-columns:1fr;
+    max-width:380px;
+    margin:auto;
+  }
+
+  .plan-top{
+    min-height:150px;
+  }
+
+  .container{
+    padding:12px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:380px){
+
+  .brand{
+    font-size:15px;
+  }
+
+  .top-actions button{
+    padding:9px 10px;
+  }
+
+  .plans-heading h1{
+    font-size:21px;
+  }
+}
 </style>
 </head>
 
