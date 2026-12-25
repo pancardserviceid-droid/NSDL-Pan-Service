@@ -276,7 +276,48 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
     }catch(e){message(e.message||"Reset link नहीं भेजा जा सका।","error");}
     finally{busy("sendResetBtn",false);}
   }
+function updatePaymentAmount(){
+  const plan=$("paymentPlan").value;
+  $("paymentAmount").value="₹"+prices[plan];
+}
 
+async function startUpiPayment(){
+  if(!currentUser){
+    message("पहले Login करें।","error");
+    return;
+  }
+  const plan=$("paymentPlan").value;
+  const amount=prices[plan];
+  const upi="upi://pay?pa=vishal749@nyes&pn=VISHAL&am="+amount+"&cu=INR&tn="+encodeURIComponent("ASMitra Registration "+plan);
+  window.location.href=upi;
+}
+
+async function submitPaymentDetails(){
+  if(!currentUser){
+    message("पहले Login करें।","error");
+    return;
+  }
+  const utr=$("paymentUtr").value.trim();
+  if(utr.length<6){
+    message("सही UTR नंबर डालें।","error");
+    return;
+  }
+  try{
+    const plan=$("paymentPlan").value;
+    const {error}=await db.from("payment_requests").insert({
+      user_id:currentUser.id,
+      plan:plan,
+      amount:prices[plan],
+      upi_transaction_id:utr,
+      payment_status:"Pending"
+    });
+    if(error)throw error;
+    $("paymentUtr").value="";
+    message("Payment details जमा हो गई हैं। Admin पैसे जाँचकर ID Active करेगा।","success");
+  }catch(e){
+    message("Payment जमा नहीं हुआ: "+e.message,"error");
+  }
+}
   $("year").textContent=new Date().getFullYear();
   $("navLogin").addEventListener("click",()=>openAuth("login"));
   $("heroLogin").addEventListener("click",()=>openAuth("login"));
@@ -296,6 +337,10 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
   $("forgotBtn").addEventListener("click",()=>openAuth("reset"));
   $("backLogin").addEventListener("click",()=>openAuth("login"));
   $("sendResetBtn").addEventListener("click",sendReset);
+  $("paymentPlan").addEventListener("change",updatePaymentAmount);
+$("payNowBtn").addEventListener("click",startUpiPayment);
+$("submitPaymentBtn").addEventListener("click",submitPaymentDetails);
+updatePaymentAmount();
   $("logoutBtn").addEventListener("click",async()=>{
     if(!db)return;const {error}=await db.auth.signOut();
     if(error){alert("Logout error: "+error.message);return;}
