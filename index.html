@@ -10,41 +10,145 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#172b4d}
-header{background:#123c78;color:white;padding:18px}
-header h2{margin:0;font-size:21px}
-header p{font-size:11px;margin:6px 0 0}
-.container{max-width:1100px;margin:auto;padding:14px}
-.card{background:white;padding:19px;border-radius:13px;margin:14px 0;box-shadow:0 3px 15px #0001}
-input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5e2;border-radius:8px;font-size:15px;background:white;color:#172b4d}
-button{background:#1455a0;color:white;border:0;padding:12px 15px;border-radius:7px;font-weight:bold;margin:4px 2px;cursor:pointer}
-button.secondary{background:#e7effb;color:#17457d}
-button.danger{background:#a83232}
+:root{
+ --orange:#f47716;
+ --cream:#fff7ef;
+ --ink:#352317;
+ --muted:#817166;
+ --line:#f0e3d7;
+}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--cream);
+ color:var(--ink);
+}
+header{
+ background:#fff;
+ color:var(--ink);
+ padding:20px;
+ border-bottom:1px solid var(--line);
+ box-shadow:0 3px 18px #00000008;
+}
+header h2{
+ margin:0;
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:.5px;
+ color:#3d2617;
+}
+header p{display:none}
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+.card{
+ background:#fff;
+ padding:25px;
+ border:1px solid var(--line);
+ border-radius:20px;
+ margin:18px 0;
+ box-shadow:0 12px 35px #70401a0b;
+}
+.card h2{color:#402716}
+input,select{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ border:1px solid #eaded3;
+ border-radius:11px;
+ font-size:15px;
+ background:#fffdfb;
+ color:var(--ink);
+ outline:none;
+}
+input:focus,select:focus{
+ border-color:var(--orange);
+ box-shadow:0 0 0 3px #f4771618;
+}
+button{
+ background:var(--orange);
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:10px;
+ font-weight:bold;
+ margin:5px 3px;
+ cursor:pointer;
+}
+button.secondary{
+ background:#fff0e3;
+ color:#b9540c;
+}
+button.danger{background:#b83232}
 button.success{background:#187943}
-button:disabled{opacity:.5;cursor:not-allowed}
+button:disabled{opacity:.5}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.tile{background:#eaf2ff;padding:17px 8px;border-radius:10px;text-align:center;color:#17457d;font-weight:bold}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:13px;
+}
+.tile{
+ background:#fff7ef;
+ border:1px solid #f4e5d7;
+ padding:20px 10px;
+ border-radius:15px;
+ text-align:center;
+ color:#a34b10;
+ font-weight:bold;
+}
 .tile h2{margin:9px 0}
-.message{padding:12px;margin:10px 0;border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+.message{
+ padding:13px;
+ margin:12px 0;
+ border-radius:10px;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
 .error{background:#ffe9e9;color:#a83232}
 .successMsg{background:#e4f8eb;color:#176b36}
-.request{border:1px solid #dce5f1;border-radius:10px;padding:14px;margin:12px 0;background:#fbfdff;overflow-wrap:anywhere}
-.request p{font-size:14px;margin:8px 0}
-.partner-id{font-weight:bold;color:#123c78}
-.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}
+.request{
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:17px;
+ margin:12px 0;
+ background:#fffaf6;
+ overflow-wrap:anywhere;
+}
+.request p{font-size:14px}
+.partner-id{font-weight:bold;color:#d76512}
+.status{
+ display:inline-block;
+ padding:6px 12px;
+ border-radius:30px;
+ background:#fff0c2;
+ color:#805500;
+ font-size:12px;
+ font-weight:bold;
+}
 .status.approved{background:#dcf6e5;color:#176b36}
 .status.rejected{background:#ffe2e2;color:#a83232}
-.muted{font-size:12px;color:#66758b;line-height:1.6}
-footer{text-align:center;padding:20px;color:#66758b;font-size:11px;line-height:1.6}
-@media(max-width:480px){
- .card{padding:14px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tile{font-size:12px;padding:13px 5px}
- button{padding:11px 10px;font-size:12px}
- header h2{font-size:19px}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
+footer{
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
 }
+@media(max-width:480px){
+ .container{padding:12px}
+ .card{padding:18px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tile{font-size:12px;padding:15px 5px}
+ button{padding:12px;font-size:12px}
+ header h2{font-size:20px}
+}
+
 </style>
 </head>
 
