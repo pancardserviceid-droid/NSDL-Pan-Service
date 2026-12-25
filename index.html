@@ -31,7 +31,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
 </head>
 <body>
 <header>
- <div class="brand">🔵 ASMitra<span>.in</span><small>NSDL PAN SERVICE</small></div>
+  <div class="brand">🔵 ASMitra<span>.in</span><small>NSDL PAN SERVICE</small></div>
  <nav><a href="#home">Home</a><a href="#plans">Plans</a><a href="#about">About</a></nav>
  <div class="actions"><button class="secondary" id="navLogin" type="button">Login</button><button id="navRegister" type="button">Register</button></div>
 </header>
@@ -101,7 +101,8 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
 <script>
 "use strict";
 (() => {
-  const SUPABASE_URL = "https://ztvzgfaflahwbedgrlyn.supabase.co";
+  const SUPABASE_URL =
+   "https://ztvzgfaflahwbedgrlyn.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
   const SITE_URL = "https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
   const $ = id => document.getElementById(id);
@@ -189,7 +190,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
     $("accountRole").textContent=admin?"Admin":"Partner";
     if(admin){$("adminPanel").classList.remove("hidden");await loadAdminRequests();return;}
     try{await ensurePartnerRequest(user);}catch(e){$("approvalInfo").textContent=e.message;return;}
-    const {data:req,error}=await db.from("partner_requests").select("plan,status,account_status,partner_id,mobile,full_name").eq("user_id",user.id).maybeSingle();
+   const {data:req,error}=await db.from("partner_requests").select("plan,status,account_status,partner_id,mobile,full_name").eq("user_id",user.id).maybeSingle();
     if(error){$("approvalInfo").textContent="Account details load नहीं हुए: "+error.message;return;}
     if(!req){$("approvalInfo").textContent="Partner request नहीं मिली। Supabase table/policy जाँचें।";return;}
     $("partnerPlan").textContent=req.plan||"Retailer";
@@ -208,4 +209,95 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
       message("कृपया नाम, सही 10 अंकों का मोबाइल, email, कम से कम 6 अक्षर का password, State और 6 अंकों का PIN भरें।","error");return;
     }
     if(!$("acceptTerms").checked){message("आगे बढ़ने के लिए Terms स्वीकार करें।","error");return;}
-    busy("registerBtn",true,"Account बनाया जा रहा है..."
+    busy("registerBtn",true,"Account बनाया जा रहा है...");
+    try{
+      const {data,error}=await db.auth.signUp({
+        email,password,options:{emailRedirectTo:SITE_URL,data:{
+          full_name:name,mobile,plan,business_name:$("regBusiness").value.trim(),
+          state:$("regState").value,address:$("regAddress").value.trim(),pin_code:$("regPin").value
+        }}
+      });
+      if(error)throw error;
+      if(data.session&&data.user){
+        await ensurePartnerRequest(data.user);
+        message("Registration सफल! आपका account approval की प्रतीक्षा में है।","success");
+        await loadDashboard(data.user);
+      }else{
+        message("Registration शुरू हो गया। अपने Gmail में verification link खोलें। फिर Login करें; login के बाद partner request बनेगी।","success");
+        openAuth("login");
+      }
+    }catch(e){message(e.message||"Registration नहीं हो पाया।","error");}
+    finally{busy("registerBtn",false);}
+  }
+  async function login(){
+    if(!db){message("Supabase library load नहीं हुई। Internet जाँचें।","error");return;}
+    const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+    if(!email||!password){message("Email और password भरें।","error");return;}
+    busy("loginBtn",true,"Login हो रहा है...");
+    try{
+      const {data,error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      await loadDashboard(data.user);
+    }catch(e){message(e.message||"Login नहीं हो पाया।","error");}
+    finally{busy("loginBtn",false);}
+  }
+  async function sendReset(){
+    const email=$("resetEmail").value.trim();
+    if(!email){message("अपना registered email भरें।","error");return;}
+    busy("sendResetBtn",true,"Link भेजा जा रहा है...");
+    try{
+      const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL});
+      if(error)throw error;
+      message("Password reset link आपके email पर भेज दिया गया है।","success");
+    }catch(e){message(e.message||"Reset link नहीं भेजा जा सका।","error");}
+    finally{busy("sendResetBtn",false);}
+  }
+
+  $("year").textContent=new Date().getFullYear();
+  $("navLogin").addEventListener("click",()=>openAuth("login"));
+  $("heroLogin").addEventListener("click",()=>openAuth("login"));
+  $("navRegister").addEventListener("click",()=>openRegistration());
+  $("heroRegister").addEventListener("click",()=>openRegistration());
+  $("closeAuth").addEventListener("click",()=>$("auth").classList.add("hidden"));
+  document.querySelectorAll(".choosePlan").forEach(b=>b.addEventListener("click",()=>openRegistration(b.dataset.plan)));
+  $("regPlan").addEventListener("change",updateCharges);
+  $("regMobile").addEventListener("input",()=>{
+    const mobile=$("regMobile").value.replace(/\D/g,"").slice(0,10);
+    $("regMobile").value=mobile;$("regUserId").value=mobile?"AS"+mobile:"";
+  });
+  $("registerBtn").addEventListener("click",register);
+  $("loginBtn").addEventListener("click",login);
+  $("toLogin").addEventListener("click",e=>{e.preventDefault();openAuth("login");});
+  $("toRegister").addEventListener("click",e=>{e.preventDefault();openRegistration();});
+  $("forgotBtn").addEventListener("click",()=>openAuth("reset"));
+  $("backLogin").addEventListener("click",()=>openAuth("login"));
+  $("sendResetBtn").addEventListener("click",sendReset);
+  $("logoutBtn").addEventListener("click",async()=>{
+    if(!db)return;const {error}=await db.auth.signOut();
+    if(error){alert("Logout error: "+error.message);return;}
+    currentUser=null;$("dashboard").classList.add("hidden");openAuth("login");
+  });
+  $("refreshAdmin").addEventListener("click",loadAdminRequests);
+  $("requestsList").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-action]");
+    if(b)updateRequest(b.dataset.id,b.dataset.action);
+  });
+  $("regPlan").value="Retailer";updateCharges();
+
+  if(!db){
+    console.error("Supabase client unavailable. Check CDN/network.");
+    message("Supabase library load नहीं हुई। Internet connection जाँचें।","error");
+  }else{
+    db.auth.getSession().then(({data,error})=>{
+      if(error){console.error(error);return;}
+      if(data.session?.user)loadDashboard(data.session.user).catch(e=>console.error(e));
+    });
+    db.auth.onAuthStateChange((event,session)=>{
+      if(event==="PASSWORD_RECOVERY"){openAuth("reset");return;}
+      if(event==="SIGNED_OUT"){currentUser=null;$("dashboard").classList.add("hidden");}
+    });
+  }
+})();
+</script>
+</body>
+</html>
