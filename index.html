@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -6,1167 +5,536 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NSDL PAN PORTAL</title>
 <meta name="description" content="Independent PAN service partner portal">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-
+:root{--orange:#f47716;--cream:#fff7ef;--ink:#352317;--muted:#817166;--line:#f0e3d7;--green:#187943}
 *{box-sizing:border-box}
-:root{
- --orange:#f47716;
- --cream:#fff7ef;
- --ink:#352317;
- --muted:#817166;
- --line:#f0e3d7;
-}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--cream);
- color:var(--ink);
-}
-header{
- background:#fff;
- color:var(--ink);
- padding:20px;
- border-bottom:1px solid var(--line);
- box-shadow:0 3px 18px #00000008;
-}
-header h2{
- margin:0;
- font-size:23px;
- font-weight:900;
- letter-spacing:.5px;
- color:#3d2617;
-}
-header p{display:none}
-.container{
- max-width:1100px;
- margin:auto;
- padding:20px;
-}
-.card{
- background:#fff;
- padding:25px;
- border:1px solid var(--line);
- border-radius:20px;
- margin:18px 0;
- box-shadow:0 12px 35px #70401a0b;
-}
-.card h2{color:#402716}
-input,select{
- width:100%;
- padding:15px;
- margin:9px 0;
- border:1px solid #eaded3;
- border-radius:11px;
- font-size:15px;
- background:#fffdfb;
- color:var(--ink);
- outline:none;
-}
-input:focus,select:focus{
- border-color:var(--orange);
- box-shadow:0 0 0 3px #f4771618;
-}
-button{
- background:var(--orange);
- color:white;
- border:0;
- padding:13px 20px;
- border-radius:10px;
- font-weight:bold;
- margin:5px 3px;
- cursor:pointer;
-}
-button.secondary{
- background:#fff0e3;
- color:#b9540c;
-}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+button,input,select{font:inherit}
+button{background:var(--orange);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:700;margin:5px 3px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.secondary{background:#fff0e3;color:#b9540c}
 button.danger{background:#b83232}
-button.success{background:#187943}
-button:disabled{opacity:.5}
+button.success{background:var(--green)}
 .hidden{display:none!important}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:13px;
-}
-.tile{
- background:#fff7ef;
- border:1px solid #f4e5d7;
- padding:20px 10px;
- border-radius:15px;
- text-align:center;
- color:#a34b10;
- font-weight:bold;
-}
-.tile h2{margin:9px 0}
-.message{
- padding:13px;
- margin:12px 0;
- border-radius:10px;
- font-size:14px;
- overflow-wrap:anywhere;
-}
+.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 18px #00000008}
+.brand{font-size:21px;font-weight:900;color:#402716;white-space:nowrap}
+.topbar nav{display:flex;align-items:center;gap:20px}
+.topbar nav a{text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+.topbar nav a:hover{color:var(--orange)}
+.top-actions{display:flex;align-items:center;gap:5px}
+.top-actions button{border-radius:30px;padding:11px 17px}
+.top-actions .login-nav{background:#fff;color:var(--ink);border:1px solid #eaded3}
+.container{max-width:1100px;margin:auto;padding:20px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;padding:45px 30px;background:linear-gradient(135deg,#fff 0%,#fff0e2 100%);border:1px solid var(--line);border-radius:24px;margin:20px 0 30px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 14px;color:#402716}
+.hero p{color:var(--muted);line-height:1.8;font-size:15px}
+.hero-art{background:linear-gradient(145deg,#542500,#a94d0c);color:#fff;border-radius:22px;padding:30px;text-align:center;box-shadow:0 16px 35px #70401a22}
+.hero-art strong{display:block;font-size:25px;margin-bottom:8px}
+.section-heading{text-align:center;padding:28px 10px 16px}
+.section-heading h2{font-size:28px;margin:0 0 8px;color:#402716}
+.section-heading p{font-size:14px;color:var(--muted);line-height:1.7}
+.card{background:#fff;padding:25px;border:1px solid var(--line);border-radius:20px;margin:18px 0;box-shadow:0 12px 35px #70401a0b}
+.card h2{color:#402716;margin-top:0}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #eaded3;border-radius:11px;font-size:15px;background:#fffdfb;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f4771618}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.tile{background:#fff7ef;border:1px solid #f4e5d7;padding:20px 10px;border-radius:15px;text-align:center;color:#a34b10;font-weight:700;line-height:1.5}
+.tile .tile-icon{font-size:25px;display:block;margin-bottom:7px}
+.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 35px #70401a0b;transition:transform .2s}
+.plan-card:hover{transform:translateY(-4px)}
+.plan-top{padding:24px 22px;min-height:155px}
+.plan-top h3{margin:10px 0;font-size:17px}
+.plan-price{font-size:32px;font-weight:900}
+.plan-price small{font-size:14px}
+.plan-top p{font-size:10px;letter-spacing:2px;font-weight:700;color:#a85a20}
+.plan-features{padding:12px 22px 18px;margin:0;list-style:none;line-height:2.2;font-size:13px;color:#55483f}
+.plan-features li:before{content:"✓";color:#c46b2b;font-weight:bold;margin-right:9px}
+.plan-card>button{display:block;width:calc(100% - 44px);margin:8px 22px 22px;border-radius:30px;background:#fff;color:var(--ink);border:1px solid #eaded3}
+.plan-card.popular{border:1px solid #d58a37;box-shadow:0 15px 35px #70401a20}
+.plan-card.popular .plan-top{background:linear-gradient(135deg,#542500,#291000);color:#fff}
+.plan-card.popular .plan-price{color:#fff}
+.plan-card.popular .plan-top p{color:#ffbd68}
+.plan-card.popular>button{background:#ff9d00;color:#351500;border:0}
+.popular-tag{float:right;background:#ff9d00;color:#351500;padding:6px 11px;border-radius:20px;font-size:10px;font-weight:bold}
+.message{padding:13px;margin:12px 0;border-radius:10px;font-size:14px;overflow-wrap:anywhere}
 .error{background:#ffe9e9;color:#a83232}
 .successMsg{background:#e4f8eb;color:#176b36}
-.request{
- border:1px solid var(--line);
- border-radius:14px;
- padding:17px;
- margin:12px 0;
- background:#fffaf6;
- overflow-wrap:anywhere;
-}
-.request p{font-size:14px}
+.request{border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0;background:#fffaf6;overflow-wrap:anywhere}
+.request p{font-size:14px;line-height:1.5}
 .partner-id{font-weight:bold;color:#d76512}
-.status{
- display:inline-block;
- padding:6px 12px;
- border-radius:30px;
- background:#fff0c2;
- color:#805500;
- font-size:12px;
- font-weight:bold;
-}
+.status{display:inline-block;padding:6px 12px;border-radius:30px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}
 .status.approved{background:#dcf6e5;color:#176b36}
 .status.rejected{background:#ffe2e2;color:#a83232}
 .muted{font-size:12px;color:var(--muted);line-height:1.7}
-footer{
- text-align:center;
- padding:25px;
- color:var(--muted);
- font-size:11px;
- line-height:1.7;
+.info-strip{background:#fff0e3;border:1px solid #f4ddc8;border-radius:14px;padding:14px;color:#75401b;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:760px){
+ .topbar{flex-wrap:wrap;padding:12px}
+ .brand{font-size:17px}
+ .topbar nav{order:3;width:100%;overflow-x:auto;gap:18px;padding:8px 0}
+ .top-actions button{padding:9px 12px;font-size:12px}
+ .hero{grid-template-columns:1fr;padding:28px 20px}
+ .plans-grid{grid-template-columns:1fr;max-width:390px;margin:auto}
+ .container{padding:12px}
+ .section-heading h2{font-size:24px}
 }
 @media(max-width:480px){
- .container{padding:12px}
  .card{padding:18px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tile{font-size:12px;padding:15px 5px}
  button{padding:12px;font-size:12px}
- header h2{font-size:20px}
-}
-/* ===== NSDL PAN PORTAL PREMIUM DESIGN ===== */
-
-*{
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#fff5ed;
-  color:#352317;
-}
-
-/* HEADER */
-
-.topbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  padding:15px 4%;
-  background:#fff;
-  border-bottom:1px solid #f0e3d7;
-  box-shadow:0 3px 18px #00000008;
-  position:sticky;
-  top:0;
-  z-index:100;
-}
-
-.brand{
-  font-size:21px;
-  font-weight:900;
-  color:#402716;
-  white-space:nowrap;
-}
-
-.topbar nav{
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-
-.topbar nav a{
-  text-decoration:none;
-  color:#352317;
-  font-size:13px;
-  font-weight:bold;
-}
-
-.topbar nav a:hover{
-  color:#f47716;
-}
-
-.top-actions{
-  display:flex;
-  align-items:center;
-  gap:5px;
-}
-
-.top-actions button{
-  border-radius:30px;
-  padding:12px 20px;
-}
-
-.top-actions .login-nav{
-  background:white;
-  color:#352317;
-  border:1px solid #eaded3;
-}
-
-/* CONTAINER */
-
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:20px;
-}
-
-/* HEADINGS */
-
-.plans-heading{
-  text-align:center;
-  padding:35px 10px 20px;
-}
-
-.plans-heading h1{
-  font-size:30px;
-  font-weight:900;
-  margin:0 0 10px;
-  color:#352317;
-}
-
-.plans-heading p{
-  color:#817166;
-  font-size:14px;
-}
-
-/* PLANS GRID */
-
-.plans-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:22px;
-  align-items:stretch;
-}
-
-/* PLAN CARD */
-
-.plan-card{
-  background:#fff;
-  border:1px solid #f0e3d7;
-  border-radius:22px;
-  overflow:hidden;
-  box-shadow:0 12px 35px #70401a0b;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.plan-card:hover{
-  transform:translateY(-5px);
-  box-shadow:0 18px 40px #70401a18;
-}
-
-.plan-top{
-  padding:25px 22px;
-  min-height:165px;
-}
-
-.plan-top h3{
-  margin:12px 0;
-  font-size:16px;
-  font-weight:800;
-}
-
-.plan-price{
-  font-size:32px;
-  font-weight:900;
-  color:#352317;
-}
-
-.plan-price small{
-  font-size:15px;
-}
-
-.plan-top p{
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:bold;
-  color:#a85a20;
-  margin-top:10px;
-}
-
-/* FEATURES */
-
-.plan-features{
-  padding:15px 22px;
-  margin:0;
-  list-style:none;
-  line-height:2.3;
-  font-size:13px;
-  color:#55483f;
-}
-
-.plan-features li:before{
-  content:"✓";
-  color:#c46b2b;
-  font-weight:bold;
-  margin-right:9px;
-}
-
-/* PLAN BUTTON */
-
-.plan-card button{
-  display:block;
-  width:calc(100% - 44px);
-  margin:10px 22px 22px;
-  border-radius:30px;
-  padding:13px;
-  background:#fff;
-  color:#352317;
-  border:1px solid #eaded3;
-  font-size:13px;
-}
-
-.plan-card button:hover{
-  background:#f47716;
-  color:white;
-}
-
-/* POPULAR PLAN */
-
-.plan-card.popular{
-  border:1px solid #d58a37;
-  box-shadow:0 15px 35px #70401a20;
-}
-
-.plan-card.popular .plan-top{
-  background:linear-gradient(135deg,#542500,#291000);
-  color:white;
-}
-
-.plan-card.popular .plan-price{
-  color:white;
-}
-
-.plan-card.popular .plan-top p{
-  color:#ffbd68;
-}
-
-.popular-tag{
-  background:#ff9d00;
-  color:#351500;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:bold;
-  float:right;
-}
-
-.plan-card.popular button{
-  background:#ff9d00;
-  color:#351500;
-  border:0;
-  font-weight:bold;
-}
-
-.plan-card.popular button:hover{
-  background:#f47716;
-  color:white;
-}
-
-/* LOGIN AND DASHBOARD CARDS */
-
-.card{
-  background:#fff;
-  padding:25px;
-  border:1px solid #f0e3d7;
-  border-radius:20px;
-  margin:18px 0;
-  box-shadow:0 12px 35px #70401a0b;
-}
-
-.card h2{
-  color:#402716;
-}
-
-/* MOBILE DESIGN */
-
-@media(max-width:700px){
-
-  .topbar{
-    flex-wrap:wrap;
-    padding:12px;
-  }
-
-  .brand{
-    font-size:17px;
-  }
-
-  .topbar nav{
-    order:3;
-    width:100%;
-    overflow-x:auto;
-    gap:18px;
-    padding:10px 0;
-  }
-
-  .topbar nav a{
-    white-space:nowrap;
-  }
-
-  .top-actions button{
-    padding:10px 13px;
-    font-size:12px;
-  }
-
-  .plans-heading{
-    padding:25px 10px 15px;
-  }
-
-  .plans-heading h1{
-    font-size:24px;
-  }
-
-  .plans-grid{
-    grid-template-columns:1fr;
-    max-width:380px;
-    margin:auto;
-  }
-
-  .plan-top{
-    min-height:150px;
-  }
-
-  .container{
-    padding:12px;
-  }
-}
-
-/* SMALL MOBILE */
-
-@media(max-width:380px){
-
-  .brand{
-    font-size:15px;
-  }
-
-  .top-actions button{
-    padding:9px 10px;
-  }
-
-  .plans-heading h1{
-    font-size:21px;
-  }
 }
 </style>
 </head>
-
 <body>
-
 <header class="topbar">
   <div class="brand">NSDL PAN PORTAL</div>
   <nav>
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#plans">Plans</a>
-    <a href="#how">How it Works</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#plans">Plans</a>
+    <a href="#how">How it Works</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <div class="top-actions">
-    <button class="login-nav" id="navLogin">Login</button>
-    <button id="navRegister">Register</button>
+    <button class="login-nav" id="navLogin" type="button">Login</button>
+    <button id="navRegister" type="button">Register</button>
   </div>
 </header>
 
-<div class="container">
+<main class="container">
+<section id="home" class="hero">
+  <div>
+    <h1>Welcome to NSDL PAN PORTAL</h1>
+    <p>Partner registration और PAN service support के लिए एक सरल portal। Account बनाने के बाद email verify करें और approval status देखें।</p>
+    <button id="heroRegister" type="button">Become a Partner</button>
+    <button id="heroLogin" class="secondary" type="button">Partner Login</button>
+  </div>
+  <div class="hero-art"><strong>PARTNER PORTAL</strong><span>Simple • Secure • Support</span></div>
+</section>
 
-<!-- AUTH SECTION -->
+<section id="services">
+  <div class="section-heading"><h2>Our Services</h2><p>Partner dashboard में उपलब्ध service sections</p></div>
+  <div class="grid">
+    <div class="tile"><span class="tile-icon">📝</span>PAN Apply</div>
+    <div class="tile"><span class="tile-icon">✏️</span>PAN Correction</div>
+    <div class="tile"><span class="tile-icon">🔎</span>PAN Status</div>
+    <div class="tile"><span class="tile-icon">🪪</span>e-KYC PAN</div>
+    <div class="tile"><span class="tile-icon">✍️</span>e-Sign PAN</div>
+    <div class="tile"><span class="tile-icon">🏢</span>UTI PAN</div>
+    <div class="tile"><span class="tile-icon">🔍</span>Find PAN</div>
+    <div class="tile"><span class="tile-icon">💳</span>Wallet / Add Money</div>
+    <div class="tile"><span class="tile-icon">💰</span>Commission</div>
+    <div class="tile"><span class="tile-icon">📊</span>Reports</div>
+    <div class="tile"><span class="tile-icon">📁</span>Application History</div>
+    <div class="tile"><span class="tile-icon">🎧</span>Raise Complaint</div>
+  </div>
+  <p class="muted">ये service tiles अभी display sections हैं। वास्तविक PAN application, e-KYC, e-Sign, wallet, payment और commission चलाने के लिए अधिकृत provider API और secure backend integration जरूरी है।</p>
+</section>
+
+<section id="plans">
+  <div class="section-heading"><h2>Choose Your Partner Plan</h2><p>Registration के समय अपना account type चुनें</p></div>
+  <div class="plans-grid">
+    <article class="plan-card">
+      <div class="plan-top"><p>STARTER PLAN</p><h3>Retailer</h3><div class="plan-price">₹99 <small>/ Lifetime</small></div></div>
+      <ul class="plan-features"><li>Partner account registration</li><li>Partner dashboard</li><li>Service section access after approval</li></ul>
+      <button type="button" data-plan="Retailer">Choose Retailer</button>
+    </article>
+    <article class="plan-card popular">
+      <div class="plan-top"><span class="popular-tag">POPULAR</span><p>BUSINESS PLAN</p><h3>Distributor</h3><div class="plan-price">₹199 <small>/ Lifetime</small></div></div>
+      <ul class="plan-features"><li>Partner account registration</li><li>Partner dashboard</li><li>Service section access after approval</li></ul>
+      <button type="button" data-plan="Distributor">Choose Distributor</button>
+    </article>
+    <article class="plan-card">
+      <div class="plan-top"><p>ADVANCED PLAN</p><h3>Super Distributor</h3><div class="plan-price">₹299 <small>/ Lifetime</small></div></div>
+      <ul class="plan-features"><li>Partner account registration</li><li>Partner dashboard</li><li>Service section access after approval</li></ul>
+      <button type="button" data-plan="Super Distributor">Choose Super Distributor</button>
+    </article>
+  </div>
+  <p class="muted">दिखाई गई plan fees केवल आपके portal पर लिखे plan labels हैं। Payment gateway जुड़ा नहीं है; इस page से कोई payment collect नहीं होती।</p>
+</section>
+
+<section id="how">
+  <div class="section-heading"><h2>How it Works</h2></div>
+  <div class="grid">
+    <div class="tile"><span class="tile-icon">1️⃣</span>Register with your details</div>
+    <div class="tile"><span class="tile-icon">2️⃣</span>Verify your email</div>
+    <div class="tile"><span class="tile-icon">3️⃣</span>Wait for admin approval</div>
+    <div class="tile"><span class="tile-icon">4️⃣</span>Login to partner dashboard</div>
+  </div>
+</section>
+
 <section id="auth">
+  <div class="card" id="loginCard">
+    <h2>Partner Login</h2>
+    <input id="loginEmail" type="email" autocomplete="username" placeholder="Email / Gmail">
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="loginBtn" type="button">Login</button>
+    <button id="showRegisterBtn" class="secondary" type="button">New Partner Registration</button>
+    <button id="resendBtn" class="secondary" type="button">Resend Verification Email</button>
+    <button id="forgotBtn" class="secondary" type="button">Forgot Password</button>
+    <div id="message" class="message hidden"></div>
+  </div>
 
-<div class="card" id="loginCard">
-<h2>Partner Login</h2>
+  <div class="card hidden" id="registerCard">
+    <h2>Create Partner Account</h2>
+    <input id="regName" type="text" autocomplete="name" placeholder="Full Name">
+    <input id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 Digit Mobile Number">
+    <input id="regEmail" type="email" autocomplete="email" placeholder="Email / Gmail">
+    <input id="regPass" type="password" autocomplete="new-password" placeholder="Create Password (minimum 6 characters)">
+    <select id="regPlan">
+      <option value="Retailer">Retailer - ₹99 Lifetime</option>
+      <option value="Distributor">Distributor - ₹199 Lifetime</option>
+      <option value="Super Distributor">Super Distributor - ₹299 Lifetime</option>
+    </select>
+    <p class="muted">Registration के बाद Email Verification जरूरी है। यह independent service portal है। वास्तविक PAN सेवाओं के लिए अधिकृत Provider Integration आवश्यक है। यहाँ Aadhaar, PAN या OTP न भरें।</p>
+    <button id="registerBtn" type="button">Create Account</button>
+    <button id="backLoginBtn" class="secondary" type="button">Back to Login</button>
+    <div id="registerMessage" class="message hidden"></div>
+  </div>
 
-<input id="loginEmail" type="email" placeholder="Email / Gmail">
-<input id="loginPass" type="password" placeholder="Password">
-
-<button id="loginBtn">Login</button>
-<button id="showRegisterBtn" class="secondary">New Partner Registration</button>
-<button id="resendBtn" class="secondary">Resend Verification Email</button>
-<button id="forgotBtn" class="secondary">Forgot Password</button>
-
-<div id="message" class="message hidden"></div>
-</div>
-
-<div class="card hidden" id="registerCard">
-<h2>Create Partner Account</h2>
-
-<input id="regName" type="text" placeholder="Full Name">
-<input id="regMobile" type="tel" maxlength="10" placeholder="10 Digit Mobile Number">
-<input id="regEmail" type="email" placeholder="Email / Gmail">
-<input id="regPass" type="password" placeholder="Create Password (minimum 6 characters)">
-
-<select id="regPlan">
-<option value="Retailer">Retailer - ₹99 Lifetime</option>
-<option value="Distributor">Distributor - ₹199 Lifetime</option>
-<option value="Super Distributor">Super Distributor - ₹299 Lifetime</option>
-</select>
-
-<p class="muted">
-Registration के बाद Email Verification जरूरी है।
-यह Independent Service Portal है। वास्तविक PAN सेवाओं के लिए अधिकृत Provider Integration आवश्यक है। यहाँ Aadhaar, PAN या OTP न भरें।
-</p>
-
-<button id="registerBtn">Create Account</button>
-<button id="backLoginBtn" class="secondary">Back to Login</button>
-
-<div id="registerMessage" class="message hidden"></div>
-</div>
-
-<div class="card hidden" id="resetCard">
-<h2>Set New Password</h2>
-<input id="newPassword" type="password" placeholder="New Password">
-<button id="resetBtn">Update Password</button>
-<button id="resetBackBtn" class="secondary">Back to Login</button>
-<div id="resetMessage" class="message hidden"></div>
-</div>
-
+  <div class="card hidden" id="resetCard">
+    <h2>Set New Password</h2>
+    <input id="newPassword" type="password" autocomplete="new-password" placeholder="New Password">
+    <button id="resetBtn" type="button">Update Password</button>
+    <button id="resetBackBtn" class="secondary" type="button">Back to Login</button>
+    <div id="resetMessage" class="message hidden"></div>
+  </div>
 </section>
 
-<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
+  <div class="card">
+    <h2 id="welcome">Welcome</h2><p id="userInfo"></p><p id="accountRole"></p>
+    <button id="logoutBtn" class="danger" type="button">Logout</button>
+  </div>
 
-<div class="card">
-<h2 id="welcome">Welcome</h2>
-<p id="userInfo"></p>
-<p id="accountRole"></p>
-<button id="logoutBtn" class="danger">Logout</button>
-</div>
+  <div id="adminPanel" class="hidden">
+    <div class="card">
+      <h2>Registration Overview</h2>
+      <div class="grid">
+        <div class="tile">Total Requests<h2 id="totalRequests">0</h2></div>
+        <div class="tile">Pending<h2 id="pendingRequests">0</h2></div>
+        <div class="tile">Approved<h2 id="approvedRequests">0</h2></div>
+        <div class="tile">Rejected<h2 id="rejectedRequests">0</h2></div>
+      </div>
+      <button id="refreshBtn" type="button">Refresh Requests</button>
+      <div id="adminMessage" class="message hidden"></div>
+    </div>
+    <div class="card"><h2>Partner Registration Details</h2><div id="requestsList">Loading...</div></div>
+  </div>
 
-<!-- ADMIN -->
-<div id="adminPanel" class="hidden">
-
-<div class="card">
-<h2>Admin Dashboard</h2>
-
-<div class="grid">
-<div class="tile">Total Requests<h2 id="totalRequests">0</h2></div>
-<div class="tile">Pending<h2 id="pendingRequests">0</h2></div>
-<div class="tile">Approved<h2 id="approvedRequests">0</h2></div>
-<div class="tile">Rejected<h2 id="rejectedRequests">0</h2></div>
-</div>
-
-<button id="refreshBtn">Refresh Requests</button>
-<div id="adminMessage" class="message hidden"></div>
-</div>
-
-<div class="card">
-<h2>Partner Registration Details</h2>
-<div id="requestsList">Loading...</div>
-</div>
-
-</div>
-
-<!-- PARTNER -->
-<div id="partnerPanel" class="hidden">
-
-<div class="card">
-<h2>Partner Dashboard</h2>
-
-<p><b>Partner ID:</b> <span id="partnerId" class="partner-id">Loading...</span></p>
-<p><b>Account Type:</b> <span id="partnerPlan">Loading...</span></p>
-<p><b>Registration Status:</b> <span id="partnerStatus" class="status">Checking</span></p>
-
-<div id="partnerServicesGrid" class="grid hidden">
-
-<div class="tile">PAN Apply</div>
-<div class="tile">PAN Correction</div>
-<div class="tile">PAN Status</div>
-<div class="tile">e-KYC PAN</div>
-<div class="tile">e-Sign PAN</div>
-<div class="tile">UTI PAN</div>
-<div class="tile">Find PAN</div>
-<div class="tile">Wallet / Add Money</div>
-<div class="tile">Commission</div>
-<div class="tile">Reports</div>
-<div class="tile">Application History</div>
-<div class="tile">Raise Complaint</div>
-
-</div>
-
-<p class="muted">
-ये शुरुआती Dashboard सेक्शन हैं। वास्तविक PAN आवेदन, Wallet, Payment और Commission के लिए अधिकृत Provider API तथा सुरक्षित Backend जरूरी है।
-</p>
-
-</div>
-</div>
-
+  <div id="partnerPanel" class="hidden">
+    <div class="card">
+      <h2>Partner Dashboard</h2>
+      <p><b>Partner ID:</b> <span id="partnerId" class="partner-id">Loading...</span></p>
+      <p><b>Account Type:</b> <span id="partnerPlan">Loading...</span></p>
+      <p><b>Registration Status:</b> <span id="partnerStatus" class="status">Checking</span></p>
+      <div id="partnerServicesGrid" class="grid hidden">
+        <div class="tile">PAN Apply</div><div class="tile">PAN Correction</div><div class="tile">PAN Status</div>
+        <div class="tile">e-KYC PAN</div><div class="tile">e-Sign PAN</div><div class="tile">UTI PAN</div>
+        <div class="tile">Find PAN</div><div class="tile">Wallet / Add Money</div><div class="tile">Commission</div>
+        <div class="tile">Reports</div><div class="tile">Application History</div><div class="tile">Raise Complaint</div>
+      </div>
+      <p class="muted">ये शुरुआती dashboard sections हैं। वास्तविक PAN आवेदन, Wallet, Payment और Commission के लिए अधिकृत Provider API तथा सुरक्षित Backend जरूरी है।</p>
+    </div>
+  </div>
 </section>
-</div>
 
-<footer>
-Independent service portal. Not an official government website.
-Not affiliated with Protean/NSDL, UTIITSL or any government authority.
-</footer>
+<section id="about">
+  <div class="section-heading"><h2>About Portal</h2><p>यह independent partner portal है। यह कोई सरकारी website नहीं है और Protean/NSDL, UTIITSL या किसी सरकारी authority से affiliated होने का दावा नहीं करता।</p></div>
+</section>
+<section id="contact">
+  <div class="info-strip"><b>Support:</b> कृपया portal owner द्वारा दिया गया आधिकारिक support contact यहाँ जोड़ें। अभी कोई contact number/email प्रकाशित नहीं किया गया है।</div>
+</section>
+</main>
+
+<footer>Independent service portal. Not an official government website.<br>Not affiliated with Protean/NSDL, UTIITSL or any government authority.</footer>
 
 <script>
 "use strict";
 
-/* SUPABASE SETTINGS */
+/* Supabase project settings */
 const SUPABASE_URL = "https://ztvzgfaflahwbedgrlyn.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
-
 const REDIRECT_URL = "https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
 
 let db = null;
 const $ = id => document.getElementById(id);
 
-/* MESSAGE */
 function msg(id,text,type="error"){
- const el=$(id);
- el.textContent=text;
- el.classList.remove("hidden","error","successMsg");
- el.classList.add(type==="success"?"successMsg":"error");
+  const el=$(id);
+  if(!el)return;
+  el.textContent=text;
+  el.classList.remove("hidden","error","successMsg");
+  el.classList.add(type==="success"?"successMsg":"error");
 }
-
 function hideMsg(id){
- $(id).textContent="";
- $(id).classList.add("hidden");
+  const el=$(id);
+  if(el){el.textContent="";el.classList.add("hidden");}
 }
-
-function validEmail(v){
- return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-}
-
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 function busy(id,on,label){
- const el=$(id);
- el.disabled=on;
- if(on) el.textContent=label;
- else{
-  const names={
-   loginBtn:"Login",
-   registerBtn:"Create Account",
-   resetBtn:"Update Password"
-  };
-  el.textContent=names[id]||"Submit";
- }
+  const el=$(id); if(!el)return;
+  el.disabled=on;
+  if(on)el.textContent=label;
+  else{
+    const labels={loginBtn:"Login",registerBtn:"Create Account",resetBtn:"Update Password"};
+    el.textContent=labels[id]||"Submit";
+  }
 }
-
-/* SHOW FORMS */
 function showRegister(){
- $("loginCard").classList.add("hidden");
- $("resetCard").classList.add("hidden");
- $("registerCard").classList.remove("hidden");
- hideMsg("registerMessage");
+  $("loginCard").classList.add("hidden");
+  $("resetCard").classList.add("hidden");
+  $("registerCard").classList.remove("hidden");
+  hideMsg("registerMessage");
+  $("auth").scrollIntoView({behavior:"smooth"});
 }
-
 function showLogin(){
- $("registerCard").classList.add("hidden");
- $("resetCard").classList.add("hidden");
- $("loginCard").classList.remove("hidden");
+  $("registerCard").classList.add("hidden");
+  $("resetCard").classList.add("hidden");
+  $("loginCard").classList.remove("hidden");
+  $("auth").scrollIntoView({behavior:"smooth"});
 }
 
-/* REGISTER */
+/* Registration: database trigger creates profiles + partner_requests rows */
 async function register(){
+  const name=$("regName").value.trim();
+  const mobile=$("regMobile").value.trim();
+  const email=$("regEmail").value.trim().toLowerCase();
+  const password=$("regPass").value;
+  const plan=$("regPlan").value;
+  hideMsg("registerMessage");
 
- const name=$("regName").value.trim();
- const mobile=$("regMobile").value.trim();
- const email=$("regEmail").value.trim().toLowerCase();
- const password=$("regPass").value;
- const plan=$("regPlan").value;
+  if(!name)return msg("registerMessage","पूरा नाम भरें।");
+  if(!/^[6-9][0-9]{9}$/.test(mobile))return msg("registerMessage","सही 10 अंकों का मोबाइल नंबर भरें।");
+  if(!validEmail(email))return msg("registerMessage","सही Email भरें।");
+  if(password.length<6)return msg("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");
 
- hideMsg("registerMessage");
-
- if(!name) return msg("registerMessage","पूरा नाम भरें।");
- if(!/^[6-9][0-9]{9}$/.test(mobile)) return msg("registerMessage","सही 10 अंकों का मोबाइल नंबर भरें।");
- if(!validEmail(email)) return msg("registerMessage","सही Email भरें।");
- if(password.length<6) return msg("registerMessage","Password कम से कम 6 अक्षर का होना चाहिए।");
-
- busy("registerBtn",true,"Creating Account...");
-
- try{
-
-  const {data,error}=await db.auth.signUp({
-   email:email,
-   password:password,
-   options:{
-    emailRedirectTo:REDIRECT_URL,
-    data:{
-     full_name:name,
-     mobile:mobile,
-     plan:plan
+  busy("registerBtn",true,"Creating Account...");
+  try{
+    const {data,error}=await db.auth.signUp({
+      email,password,
+      options:{
+        emailRedirectTo:REDIRECT_URL,
+        data:{full_name:name,mobile,plan}
+      }
+    });
+    if(error)throw error;
+    if(data.user){
+      msg("registerMessage","Registration सफलतापूर्वक भेज दिया गया है। Database trigger आपकी partner request बनाएगा। Gmail Inbox/Spam में verification email खोलें, फिर login करें।","success");
+    }else{
+      msg("registerMessage","Registration request भेजी गई। Email verify करके login करें।","success");
     }
-   }
-  });
-
-  if(error) throw error;
-
-  if(data.session){
-   msg("registerMessage","Account बन गया है। Admin Approval का इंतजार करें।","success");
-  }else{
-   msg("registerMessage","Registration अनुरोध भेज दिया गया है। Gmail Inbox या Spam में Verification Email खोलें। Verification के बाद Login करें।","success");
-  }
-
- }catch(e){
-  msg("registerMessage",e.message||"Registration नहीं हुआ।");
- }finally{
-  busy("registerBtn",false);
- }
+  }catch(e){msg("registerMessage",e.message||"Registration नहीं हुआ।");}
+  finally{busy("registerBtn",false);}
 }
 
-/* LOGIN */
+/* Login */
 async function login(){
-
- const email=$("loginEmail").value.trim().toLowerCase();
- const password=$("loginPass").value;
-
- hideMsg("message");
-
- if(!validEmail(email)||!password){
-  return msg("message","Email और Password सही भरें।");
- }
-
- busy("loginBtn",true,"Please wait...");
-
- try{
-
-  const {data,error}=await db.auth.signInWithPassword({
-   email,password
-  });
-
-  if(error) throw error;
-
-  await loadDashboard(data.user);
-
- }catch(e){
-  msg("message",e.message||"Login नहीं हुआ।");
- }finally{
-  busy("loginBtn",false);
- }
+  const email=$("loginEmail").value.trim().toLowerCase();
+  const password=$("loginPass").value;
+  hideMsg("message");
+  if(!validEmail(email)||!password)return msg("message","Email और Password सही भरें।");
+  busy("loginBtn",true,"Please wait...");
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if(error)throw error;
+    await loadDashboard(data.user);
+  }catch(e){msg("message",e.message||"Login नहीं हुआ।");}
+  finally{busy("loginBtn",false);}
 }
-
-/* RESEND EMAIL */
 async function resendVerification(){
-
- const email=$("loginEmail").value.trim().toLowerCase();
-
- if(!validEmail(email)){
-  return msg("message","पहले Email भरें।");
- }
-
- try{
-
-  const {error}=await db.auth.resend({
-   type:"signup",
-   email:email,
-   options:{emailRedirectTo:REDIRECT_URL}
-  });
-
-  if(error) throw error;
-
-  msg("message","Verification Email भेजने का अनुरोध किया गया है। Inbox और Spam चेक करें।","success");
-
- }catch(e){
-  msg("message",e.message);
- }
+  const email=$("loginEmail").value.trim().toLowerCase();
+  if(!validEmail(email))return msg("message","पहले सही Email भरें।");
+  try{
+    const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:REDIRECT_URL}});
+    if(error)throw error;
+    msg("message","Verification email भेजने का अनुरोध किया गया है। Inbox और Spam चेक करें।","success");
+  }catch(e){msg("message",e.message);}
 }
-
-/* FORGOT PASSWORD */
 async function forgotPassword(){
-
- const email=$("loginEmail").value.trim().toLowerCase();
-
- if(!validEmail(email)){
-  return msg("message","पहले सही Email भरें।");
- }
-
- try{
-
-  const {error}=await db.auth.resetPasswordForEmail(email,{
-   redirectTo:REDIRECT_URL
-  });
-
-  if(error) throw error;
-
-  msg("message","Password Reset Email भेजने का अनुरोध किया गया है। Gmail चेक करें।","success");
-
- }catch(e){
-  msg("message",e.message);
- }
+  const email=$("loginEmail").value.trim().toLowerCase();
+  if(!validEmail(email))return msg("message","पहले सही Email भरें।");
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:REDIRECT_URL});
+    if(error)throw error;
+    msg("message","Password reset email भेजने का अनुरोध किया गया है। Gmail चेक करें।","success");
+  }catch(e){msg("message",e.message);}
 }
-
-/* RESET PASSWORD */
 async function savePassword(){
-
- const password=$("newPassword").value;
-
- if(password.length<6){
-  return msg("resetMessage","कम से कम 6 अक्षर का Password भरें।");
- }
-
- busy("resetBtn",true,"Updating...");
-
- try{
-
-  const {error}=await db.auth.updateUser({password});
-
-  if(error) throw error;
-
-  msg("resetMessage","Password सफलतापूर्वक बदल गया।","success");
-
- }catch(e){
-  msg("resetMessage",e.message);
- }finally{
-  busy("resetBtn",false);
- }
+  const password=$("newPassword").value;
+  if(password.length<6)return msg("resetMessage","कम से कम 6 अक्षर का Password भरें।");
+  busy("resetBtn",true,"Updating...");
+  try{
+    const {error}=await db.auth.updateUser({password});
+    if(error)throw error;
+    msg("resetMessage","Password सफलतापूर्वक बदल गया। अब login कर सकते हैं।","success");
+  }catch(e){msg("resetMessage",e.message);}
+  finally{busy("resetBtn",false);}
 }
 
-/* LOAD DASHBOARD */
+/* Load user profile and route to the correct dashboard */
 async function loadDashboard(user){
+  const {data:profile,error}=await db.from("profiles")
+    .select("id,full_name,mobile,role").eq("id",user.id).maybeSingle();
+  if(error){msg("message","Profile Error: "+error.message);return;}
+  if(!profile){msg("message","Profile नहीं मिली। Supabase setup SQL/trigger चलाएँ।");return;}
 
- const {data:profile,error}=await db
-  .from("profiles")
-  .select("id,full_name,mobile,role")
-  .eq("id",user.id)
-  .maybeSingle();
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("welcome").textContent="Welcome "+(profile.full_name||"Partner");
+  $("userInfo").textContent=user.email||"";
+  const isAdmin=profile.role==="admin";
+  $("accountRole").textContent=isAdmin?"Administrator account":"Partner account";
+  $("adminPanel").classList.toggle("hidden",!isAdmin);
+  $("partnerPanel").classList.toggle("hidden",isAdmin);
 
- if(error){
-  msg("message","Profile Error: "+error.message);
-  return;
- }
-
- if(!profile){
-  msg("message","Profile नहीं मिली। Database Trigger चेक करें।");
-  return;
- }
-
- $("auth").classList.add("hidden");
- $("dashboard").classList.remove("hidden");
-
- $("welcome").textContent="Welcome "+(profile.full_name||"User");
- $("userInfo").textContent=user.email||"";
-
- const isAdmin=profile.role==="admin";
-
- $("accountRole").textContent=isAdmin?"Account Type: Administrator":"Account Type: Partner";
-
- $("adminPanel").classList.toggle("hidden",!isAdmin);
- $("partnerPanel").classList.toggle("hidden",isAdmin);
-
- if(isAdmin){
-  await loadAdminRequests();
- }else{
-  await loadPartnerStatus(user.id,profile,user.user_metadata||{});
- }
+  if(isAdmin)await loadAdminRequests();
+  else await loadPartnerStatus(user.id,profile,user.user_metadata||{});
+  $("dashboard").scrollIntoView({behavior:"smooth"});
 }
-
-/* PARTNER STATUS */
 async function loadPartnerStatus(userId,profile,metadata){
-
- const {data,error}=await db
-  .from("partner_requests")
-  .select("plan,status,partner_id,mobile,account_status")
-  .eq("user_id",userId)
-  .maybeSingle();
-
- if(error){
-  $("partnerStatus").textContent="Status unavailable";
-  msg("message","Partner Error: "+error.message);
-  return;
- }
-
- if(!data){
-  $("partnerId").textContent="AS"+(profile.mobile||metadata.mobile||"");
-  $("partnerPlan").textContent=metadata.plan||"-";
-  $("partnerStatus").textContent="Request Not Found";
-  return;
- }
-
- $("partnerId").textContent=data.partner_id||("AS"+(data.mobile||profile.mobile||""));
- $("partnerPlan").textContent=data.plan||metadata.plan||"-";
-
- const s=String(data.status||"pending").toLowerCase();
- const a=String(data.account_status||"inactive").toLowerCase();
-
- const status=$("partnerStatus");
- status.className="status";
-
- if(s==="approved"&&a==="active"){
-  status.textContent="Active";
-  status.classList.add("approved");
- }else if(s==="rejected"){
-  status.textContent="Rejected";
-  status.classList.add("rejected");
- }else if(s==="approved"){
-  status.textContent="Deactivated";
-  status.classList.add("rejected");
- }else{
-  status.textContent="Pending Approval";
- }
-
- $("partnerServicesGrid").classList.toggle("hidden",!(s==="approved"&&a==="active"));
+  const {data,error}=await db.from("partner_requests")
+    .select("plan,status,partner_id,mobile,account_status")
+    .eq("user_id",userId).maybeSingle();
+  if(error){$("partnerStatus").textContent="Status unavailable";msg("message","Partner Error: "+error.message);return;}
+  if(!data){
+    $("partnerId").textContent="Pending";
+    $("partnerPlan").textContent=metadata.plan||"-";
+    $("partnerStatus").textContent="Request Not Found";
+    return;
+  }
+  $("partnerId").textContent=data.partner_id||("NS"+userId.replaceAll("-","").slice(0,8).toUpperCase());
+  $("partnerPlan").textContent=data.plan||metadata.plan||"-";
+  const s=String(data.status||"pending").toLowerCase();
+  const a=String(data.account_status||"inactive").toLowerCase();
+  const status=$("partnerStatus");status.className="status";
+  if(s==="approved"&&a==="active"){status.textContent="Active";status.classList.add("approved");}
+  else if(s==="rejected"){status.textContent="Rejected";status.classList.add("rejected");}
+  else if(s==="approved"){status.textContent="Deactivated";status.classList.add("rejected");}
+  else status.textContent="Pending Approval";
+  $("partnerServicesGrid").classList.toggle("hidden",!(s==="approved"&&a==="active"));
 }
 
-/* ADMIN REQUESTS */
+/* Admin-only requests: Supabase RLS must enforce admin permissions */
 async function loadAdminRequests(){
+  const list=$("requestsList");list.textContent="Loading Requests...";hideMsg("adminMessage");
+  const {data,error}=await db.from("partner_requests")
+    .select("id,user_id,partner_id,full_name,mobile,email,plan,status,account_status,created_at")
+    .order("created_at",{ascending:false});
+  if(error){list.textContent="Requests Error: "+error.message;msg("adminMessage",error.message);return;}
+  const rows=data||[];
+  $("totalRequests").textContent=rows.length;
+  $("pendingRequests").textContent=rows.filter(x=>x.status==="pending").length;
+  $("approvedRequests").textContent=rows.filter(x=>x.status==="approved").length;
+  $("rejectedRequests").textContent=rows.filter(x=>x.status==="rejected").length;
+  list.replaceChildren();
+  if(!rows.length){list.textContent="अभी कोई Registration Request नहीं है।";return;}
 
- const list=$("requestsList");
- list.textContent="Loading Requests...";
- hideMsg("adminMessage");
+  rows.forEach(r=>{
+    const box=document.createElement("div");box.className="request";
+    const h=document.createElement("h3");h.textContent=r.full_name||"Partner";box.appendChild(h);
+    [
+      "Email: "+(r.email||"-"),"Mobile: "+(r.mobile||"-"),
+      "Partner ID: "+(r.partner_id||"-"),"Account Type: "+(r.plan||"-"),
+      "Registration Status: "+(r.status||"pending"),
+      "Account Status: "+(r.account_status||"inactive"),
+      "Date: "+(r.created_at?new Date(r.created_at).toLocaleString("en-IN"):"-")
+    ].forEach(t=>{const p=document.createElement("p");p.textContent=t;box.appendChild(p);});
 
- const {data,error}=await db
-  .from("partner_requests")
-  .select("id,user_id,partner_id,full_name,mobile,email,plan,status,account_status,created_at")
-  .order("created_at",{ascending:false});
+    const planSelect=document.createElement("select");
+    ["Retailer","Distributor","Super Distributor"].forEach(v=>{
+      const o=document.createElement("option");o.value=v;o.textContent=v;o.selected=v===r.plan;planSelect.appendChild(o);
+    });
+    box.appendChild(planSelect);
+    const save=document.createElement("button");save.className="secondary";save.textContent="Save Account Type";
+    save.onclick=()=>updatePlan(r.id,planSelect.value);box.appendChild(save);
 
- if(error){
-  list.textContent="Requests Error: "+error.message;
-  msg("adminMessage",error.message);
-  return;
- }
-
- const rows=data||[];
-
- $("totalRequests").textContent=rows.length;
- $("pendingRequests").textContent=rows.filter(x=>x.status==="pending").length;
- $("approvedRequests").textContent=rows.filter(x=>x.status==="approved").length;
- $("rejectedRequests").textContent=rows.filter(x=>x.status==="rejected").length;
-
- list.replaceChildren();
-
- if(!rows.length){
-  list.textContent="अभी कोई Registration Request नहीं है।";
-  return;
- }
-
- rows.forEach(r=>{
-
-  const box=document.createElement("div");
-  box.className="request";
-
-  const h=document.createElement("h3");
-  h.textContent=r.full_name||"Partner";
-  box.appendChild(h);
-
-  const details=[
-   "Email: "+(r.email||"-"),
-   "Mobile: "+(r.mobile||"-"),
-   "Partner ID: "+(r.partner_id||"-"),
-   "Account Type: "+(r.plan||"-"),
-   "Registration Status: "+(r.status||"pending"),
-   "Account Status: "+(r.account_status||"inactive"),
-   "Date: "+(r.created_at?new Date(r.created_at).toLocaleString("en-IN"):"-")
-  ];
-
-  details.forEach(t=>{
-   const p=document.createElement("p");
-   p.textContent=t;
-   box.appendChild(p);
-  });
-
-  const select=document.createElement("select");
-
-  ["Retailer","Distributor","Super Distributor"].forEach(v=>{
-   const o=document.createElement("option");
-   o.value=v;
-   o.textContent=v;
-   o.selected=v===r.plan;
-   select.appendChild(o);
-  });
-
-  box.appendChild(select);
-
-  const save=document.createElement("button");
-  save.className="secondary";
-  save.textContent="Save Account Type";
-  save.onclick=()=>updatePlan(r.id,select.value);
-  box.appendChild(save);
-
-  const s=String(r.status||"pending").toLowerCase();
-  const a=String(r.account_status||"inactive").toLowerCase();
-
-  if(s==="approved"){
-
-   const toggle=document.createElement("button");
-   toggle.className=a==="active"?"danger":"success";
-   toggle.textContent=a==="active"?"Deactivate ID":"Activate ID";
-   toggle.onclick=()=>updateAccount(r.id,a==="active"?"inactive":"active");
-   box.appendChild(toggle);
-  }
-
-  const approve=document.createElement("button");
-  approve.className="success";
-  approve.textContent="Approve";
-  approve.disabled=s==="approved";
-  approve.onclick=()=>updateRequest(r.id,"approved");
-  box.appendChild(approve);
-
-  const reject=document.createElement("button");
-  reject.className="danger";
-  reject.textContent="Reject";
-  reject.disabled=s==="rejected";
-  reject.onclick=()=>updateRequest(r.id,"rejected");
-  box.appendChild(reject);
-
-  list.appendChild(box);
- });
-}
-
-/* DATABASE UPDATE */
-async function checkedUpdate(values,id){
-
- const {data,error}=await db
-  .from("partner_requests")
-  .update(values)
-  .eq("id",id)
-  .select("id")
-  .maybeSingle();
-
- if(error) throw error;
-
- if(!data){
-  throw new Error("कोई रिकॉर्ड अपडेट नहीं हुआ। Supabase RLS Policies और Admin Role चेक करें।");
- }
-}
-
-/* SAVE PLAN */
-async function updatePlan(id,plan){
-
- if(!confirm("Account Type "+plan+" करना चाहते हैं?"))return;
-
- try{
-  await checkedUpdate({plan},id);
-  msg("adminMessage","Account Type सफलतापूर्वक बदल गया।","success");
-  await loadAdminRequests();
- }catch(e){
-  msg("adminMessage",e.message);
- }
-}
-
-/* ACTIVATE / DEACTIVATE */
-async function updateAccount(id,status){
-
- if(!confirm("ID Status "+status+" करना चाहते हैं?"))return;
-
- try{
-  await checkedUpdate({account_status:status},id);
-  msg("adminMessage","ID Status अपडेट हो गया।","success");
-  await loadAdminRequests();
- }catch(e){
-  msg("adminMessage",e.message);
- }
-}
-
-/* APPROVE / REJECT */
-async function updateRequest(id,status){
-
- if(!["approved","rejected"].includes(status))return;
-
- if(!confirm("Request "+status+" करना चाहते हैं?"))return;
-
- const values=status==="approved"
-  ?{status:"approved",account_status:"active"}
-  :{status:"rejected",account_status:"inactive"};
-
- try{
-  await checkedUpdate(values,id);
-  msg("adminMessage","Request सफलतापूर्वक "+status+" हो गई।","success");
-  await loadAdminRequests();
- }catch(e){
-  msg("adminMessage",e.message);
- }
-}
-
-/* LOGOUT */
-async function logout(){
-
- const {error}=await db.auth.signOut();
-
- if(error){
-  msg("message",error.message);
-  return;
- }
-
- $("dashboard").classList.add("hidden");
- $("adminPanel").classList.add("hidden");
- $("partnerPanel").classList.add("hidden");
- $("auth").classList.remove("hidden");
-
- showLogin();
-}
-
-/* INITIALIZE */
-async function init(){
-
- try{
-
-  if(!window.supabase||!window.supabase.createClient){
-   msg("message","Supabase library लोड नहीं हुई। Internet चेक करें।");
-   return;
-  }
-
-  db=window.supabase.createClient(
-   SUPABASE_URL,
-   SUPABASE_KEY,
-   {
-    auth:{
-     persistSession:true,
-     autoRefreshToken:true,
-     detectSessionInUrl:true
+    const s=String(r.status||"pending").toLowerCase();
+    const a=String(r.account_status||"inactive").toLowerCase();
+    if(s==="approved"){
+      const toggle=document.createElement("button");
+      toggle.className=a==="active"?"danger":"success";
+      toggle.textContent=a==="active"?"Deactivate ID":"Activate ID";
+      toggle.onclick=()=>updateAccount(r.id,a==="active"?"inactive":"active");box.appendChild(toggle);
     }
-   }
-  );
-
-  $("loginBtn").addEventListener("click",login);
-  $("registerBtn").addEventListener("click",register);
-  $("showRegisterBtn").addEventListener("click",showRegister);
-  $("backLoginBtn").addEventListener("click",showLogin);
-  $("resendBtn").addEventListener("click",resendVerification);
-  $("forgotBtn").addEventListener("click",forgotPassword);
-  $("resetBtn").addEventListener("click",savePassword);
-  $("resetBackBtn").addEventListener("click",showLogin);
-  $("logoutBtn").addEventListener("click",logout);
-  $("refreshBtn").addEventListener("click",loadAdminRequests);
-
-  $("loginPass").addEventListener("keydown",e=>{
-   if(e.key==="Enter")login();
+    const approve=document.createElement("button");approve.className="success";approve.textContent="Approve";approve.disabled=s==="approved";
+    approve.onclick=()=>updateRequest(r.id,"approved");box.appendChild(approve);
+    const reject=document.createElement("button");reject.className="danger";reject.textContent="Reject";reject.disabled=s==="rejected";
+    reject.onclick=()=>updateRequest(r.id,"rejected");box.appendChild(reject);
+    list.appendChild(box);
   });
-
-  db.auth.onAuthStateChange(event=>{
-   if(event==="PASSWORD_RECOVERY"){
-    $("auth").classList.remove("hidden");
-    $("dashboard").classList.add("hidden");
-    $("loginCard").classList.add("hidden");
-    $("registerCard").classList.add("hidden");
-    $("resetCard").classList.remove("hidden");
-   }
-  });
-
-  const {data,error}=await db.auth.getSession();
-
+}
+async function checkedUpdate(values,id){
+  const {data,error}=await db.from("partner_requests").update(values).eq("id",id).select("id").maybeSingle();
   if(error)throw error;
-
-  if(data.session){
-   await loadDashboard(data.session.user);
-  }
-
- }catch(e){
-  console.error(e);
-  msg("message","Website Error: "+e.message);
- }
+  if(!data)throw new Error("Record update नहीं हुआ। Supabase Admin RLS policy चेक करें।");
+}
+async function updatePlan(id,plan){
+  if(!confirm("Account Type "+plan+" करना चाहते हैं?"))return;
+  try{await checkedUpdate({plan},id);msg("adminMessage","Account Type बदल गया।","success");await loadAdminRequests();}
+  catch(e){msg("adminMessage",e.message);}
+}
+async function updateAccount(id,status){
+  if(!confirm("ID Status "+status+" करना चाहते हैं?"))return;
+  try{await checkedUpdate({account_status:status},id);msg("adminMessage","ID Status अपडेट हो गया।","success");await loadAdminRequests();}
+  catch(e){msg("adminMessage",e.message);}
+}
+async function updateRequest(id,status){
+  if(!["approved","rejected"].includes(status))return;
+  if(!confirm("Request "+status+" करना चाहते हैं?"))return;
+  const values=status==="approved"?{status:"approved",account_status:"active"}:{status:"rejected",account_status:"inactive"};
+  try{await checkedUpdate(values,id);msg("adminMessage","Request "+status+" हो गई।","success");await loadAdminRequests();}
+  catch(e){msg("adminMessage",e.message);}
+}
+async function logout(){
+  const {error}=await db.auth.signOut();
+  if(error){msg("message",error.message);return;}
+  $("dashboard").classList.add("hidden");$("adminPanel").classList.add("hidden");$("partnerPanel").classList.add("hidden");
+  $("auth").classList.remove("hidden");showLogin();
 }
 
+async function init(){
+  try{
+    if(!window.supabase||!window.supabase.createClient){msg("message","Supabase library लोड नहीं हुई। Internet connection चेक करें।");return;}
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+    });
+    $("loginBtn").addEventListener("click",login);
+    $("registerBtn").addEventListener("click",register);
+    $("showRegisterBtn").addEventListener("click",showRegister);
+    $("backLoginBtn").addEventListener("click",showLogin);
+    $("resendBtn").addEventListener("click",resendVerification);
+    $("forgotBtn").addEventListener("click",forgotPassword);
+    $("resetBtn").addEventListener("click",savePassword);
+    $("resetBackBtn").addEventListener("click",showLogin);
+    $("logoutBtn").addEventListener("click",logout);
+    $("refreshBtn").addEventListener("click",loadAdminRequests);
+    $("navLogin").addEventListener("click",showLogin);
+    $("heroLogin").addEventListener("click",showLogin);
+    $("navRegister").addEventListener("click",showRegister);
+    $("heroRegister").addEventListener("click",showRegister);
+    document.querySelectorAll("[data-plan]").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        $("regPlan").value=btn.dataset.plan;
+        showRegister();
+      });
+    });
+    $("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+    db.auth.onAuthStateChange((event)=>{
+      if(event==="PASSWORD_RECOVERY"){
+        $("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");
+        $("loginCard").classList.add("hidden");$("registerCard").classList.add("hidden");
+        $("resetCard").classList.remove("hidden");
+        $("auth").scrollIntoView({behavior:"smooth"});
+      }
+    });
+    const {data,error}=await db.auth.getSession();
+    if(error)throw error;
+    if(data.session)await loadDashboard(data.session.user);
+  }catch(e){console.error(e);msg("message","Website Error: "+e.message);}
+}
 document.addEventListener("DOMContentLoaded",init);
-
 </script>
 </body>
 </html>
