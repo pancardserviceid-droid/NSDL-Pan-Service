@@ -31,23 +31,23 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #e8d9cb;borde
 <header>
  <div class="brand">🔵 ASMitra<span>.in</span><small>NSDL PAN SERVICE</small></div>
  <nav><a href="#home">Home</a><a href="#plans">Plans</a><a href="#about">About</a></nav>
- <div><button class="secondary" id="navLogin" type="button">Login</button> <button id="navRegister" type="button">Register</button></div>
+ <div><button class="secondary" id="navLogin" type="button">Login</button> <button id="navRegister" type="button" onclick="openRegistration('Retailer')">Register</button></div>
 </header>
 
 <main class="wrap">
 <section id="home" class="hero">
  <h1>Welcome to ASMitra Partner Portal</h1>
  <p class="muted">Partner registration और PAN service support के लिए स्वतंत्र पोर्टल।</p>
- <button id="heroRegister" type="button">Become a Partner</button>
+ <button id="heroRegister" type="button" onclick="openRegistration('Retailer')">Become a Partner</button>
  <button class="secondary" id="heroLogin" type="button">Partner Login</button>
 </section>
 
 <section id="plans">
  <h2 class="heading">Choose Your Partner Plan</h2>
  <div class="plans">
-  <article class="plan"><div class="planHead"><h3>Retailer ID</h3><div class="price">₹99</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>PAN Apply Request</li><li>PAN Correction Request</li><li>PAN Status Support</li><li>e-PAN Download Support</li><li>Application History</li></ul><button class="choosePlan" data-plan="Retailer" type="button">Register as Retailer</button></div></article>
-  <article class="plan popular"><div class="planHead"><h3>Distributor ID</h3><div class="price">₹199</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>All Retailer features</li><li>Distributor Dashboard</li><li>PAN Apply & Correction Requests</li><li>Reports & Support</li></ul><button class="choosePlan" data-plan="Distributor" type="button">Register as Distributor</button></div></article>
-  <article class="plan"><div class="planHead"><h3>Super Distributor ID</h3><div class="price">₹299</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>All Distributor features</li><li>Super Distributor Dashboard</li><li>Retailer Management (when configured)</li><li>Reports & Support</li></ul><button class="choosePlan" data-plan="Super Distributor" type="button">Register as Super Distributor</button></div></article>
+  <article class="plan"><div class="planHead"><h3>Retailer ID</h3><div class="price">₹99</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>PAN Apply Request</li><li>PAN Correction Request</li><li>PAN Status Support</li><li>e-PAN Download Support</li><li>Application History</li></ul><button class="choosePlan" data-plan="Retailer" type="button" onclick="openRegistration('Retailer')">Register as Retailer</button></div></article>
+  <article class="plan popular"><div class="planHead"><h3>Distributor ID</h3><div class="price">₹199</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>All Retailer features</li><li>Distributor Dashboard</li><li>PAN Apply & Correction Requests</li><li>Reports & Support</li></ul><button class="choosePlan" data-plan="Distributor" type="button" onclick="openRegistration('Distributor')">Register as Distributor</button></div></article>
+  <article class="plan"><div class="planHead"><h3>Super Distributor ID</h3><div class="price">₹299</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>All Distributor features</li><li>Super Distributor Dashboard</li><li>Retailer Management (when configured)</li><li>Reports & Support</li></ul><button class="choosePlan" data-plan="Super Distributor" type="button" onclick="openRegistration('Super Distributor')">Register as Super Distributor</button></div></article>
  </div>
  <p class="muted">महत्वपूर्ण: यह स्वतंत्र पोर्टल है, सरकारी वेबसाइट नहीं। दिखाई गई कीमतें registration plan की हैं; वेबसाइट पर payment अभी सक्रिय नहीं है। वास्तविक PAN सेवाओं के लिए अधिकृत provider की लिखित अनुमति और API/white-label integration जरूरी है।</p>
 </section>
@@ -118,7 +118,8 @@ function showMessage(message,type="info"){const el=$("authMessage");el.className
 function clearMessage(){$("authMessage").textContent="";$("authMessage").className="";}
 function authMode(mode){["loginCard","registerCard","resetCard"].forEach(id=>$(id).classList.add("hidden"));$(mode+"Card").classList.remove("hidden");$("authHeading").textContent=mode==="login"?"Partner Login":mode==="register"?"Partner Registration":"Reset Password";clearMessage();}
 function openAuth(mode="login"){$("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");authMode(mode);$("auth").scrollIntoView({behavior:"smooth",block:"start"});}
-function openRegistration(plan="Retailer"){openAuth("register");$("regPlan").value=plan;updateCharges();$("regUserId").value="";}
+function openRegistration(plan="Retailer"){ $("auth").classList.remove("hidden"); $("dashboard").classList.add("hidden"); authMode("register"); $("regPlan").value=plan; updateCharges(); $("regUserId").value=""; setTimeout(()=>$("auth").scrollIntoView({behavior:"smooth",block:"start"}),50); }
+window.openRegistration=openRegistration;
 function updateCharges(){const prices={Retailer:99,Distributor:199,"Super Distributor":299};$("regCharges").value="₹"+prices[$("regPlan").value];}
 function busy(button,on,working,normal){button.disabled=on;button.textContent=on?working:normal;}
 function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -181,10 +182,4 @@ async function loadAdminRequests(){
   const id=r.partner_id||("AS"+(r.mobile||""));
   return `<div class="request"><b>${safe(r.full_name)}</b> <span class="status">${safe(state)}</span><p class="small">Mobile: ${safe(r.mobile)} | Email: ${safe(r.email)}<br>Plan: ${safe(r.plan)} | Partner ID: ${safe(id)}<br>Request: ${safe(r.created_at||"")}</p><button type="button" data-approve="${safe(r.id)}">Approve / Activate</button><button type="button" class="danger" data-reject="${safe(r.id)}">Reject</button></div>`;
  }).join("");
- $("requestsList").querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>updateRequest(b.dataset.approve,"Active")));
- $("requestsList").querySelectorAll("[data-reject]").forEach(b=>b.addEventListener("click",()=>updateRequest(b.dataset.reject,"Rejected")));
-}
-async function updateRequest(id,status){
- const row=(await db.from("partner_requests").select("mobile").eq("id",id).maybeSingle()).data;
- const partnerId=status==="Active"&&row?.mobile?"AS"+row.mobile:null;
- const {error}=await db.from("partner_requests").upda
+ $("requestsList").querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>updateRequest(b.dataset.approve,"Act
