@@ -240,6 +240,65 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
   `).join("");
  }
   }
+async function updatePayment(id,action){
+  try{
+    const {data:p,error}=await db
+      .from("payment_requests")
+      .select("user_id,plan")
+      .eq("id",id)
+      .single();
+
+    if(error) throw error;
+
+    if(action==="verify"){
+      if(!confirm("क्या PhonePe में पैसा प्राप्त हो गया है?")) return;
+
+      const {data:r,error:re}=await db
+        .from("partner_requests")
+        .select("mobile")
+        .eq("user_id",p.user_id)
+        .eq("plan",p.plan)
+        .maybeSingle();
+
+      if(re) throw re;
+      if(!r) throw new Error("Partner request नहीं मिली");
+
+      const {error:pe}=await db
+        .from("payment_requests")
+        .update({payment_status:"Verified"})
+        .eq("id",id);
+
+      if(pe) throw pe;
+
+      const {error:ae}=await db
+        .from("partner_requests")
+        .update({
+          status:"Approved",
+          account_status:"Active",
+          partner_id:"AS"+r.mobile
+        })
+        .eq("user_id",p.user_id)
+        .eq("plan",p.plan);
+
+      if(ae) throw ae;
+
+    }else{
+      const {error}=await db
+        .from("payment_requests")
+        .update({payment_status:"Rejected"})
+        .eq("id",id);
+
+      if(error) throw error;
+    }
+
+    await loadAdminPayments();
+    await loadAdminRequests();
+    alert("Payment status update हो गया।");
+
+  }catch(e){
+    alert("Error: "+e.message);
+  }
+}
   async function updateRequest(id,action){
     
     try{
@@ -402,6 +461,11 @@ updatePaymentAmount();
     const b=e.target.closest("button[data-action]");
     if(b)updateRequest(b.dataset.id,b.dataset.action);
   });
+  $("paymentsList").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-payment-action]");
+  if(!b)return;
+  updatePayment(b.dataset.id,b.dataset.paymentAction);
+});
   $("regPlan").value="Retailer";updateCharges();
 
   if(!db){
