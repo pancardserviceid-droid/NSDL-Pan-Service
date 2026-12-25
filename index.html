@@ -1,502 +1,65 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f47716">
-<title>ASMitra.in | NSDL PAN SERVICE</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f47716"><title>ASMitra.in | NSDL PAN SERVICE</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--orange:#f47716;--dark:#352317;--cream:#fff8f1;--line:#f0e2d5;--muted:#806f62}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,sans-serif}
-button,input,select{font:inherit}button{border:0;border-radius:10px;background:var(--orange);color:#fff;padding:13px 17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#fff0e3;color:#99460d;border:1px solid var(--line)}.danger{background:#b83232}
-.hidden{display:none!important}header{position:sticky;top:0;background:#fff;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);z-index:5}
-.brand{font-weight:bold;font-size:20px;line-height:1.2}.brand span{color:var(--orange)}.brand small{display:block;color:#806f62;font-size:11px;letter-spacing:1.2px;margin-top:5px}
-nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:var(--dark);text-decoration:none;font-size:13px}.wrap{max-width:1100px;margin:auto;padding:18px}
-.hero{background:linear-gradient(135deg,#fff,#ffedda);padding:35px 22px;border:1px solid var(--line);border-radius:18px;margin:15px 0 25px}.hero h1{font-size:clamp(27px,5vw,40px);margin:0 0 10px}
-p{line-height:1.7}.muted{color:var(--muted);font-size:13px}.heading{text-align:center;margin:28px 0 15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile,.panel,.plan{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.tile{text-align:center;font-weight:bold;color:#99460d}.tile span{display:block;font-size:25px;margin-bottom:7px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{padding:0;overflow:hidden;display:flex;flex-direction:column}.planHead{padding:20px;border-bottom:1px solid var(--line)}.planBody{padding:18px;display:flex;flex-direction:column;flex:1}
-.plan h3{margin:0 0 10px}.price{font-size:34px;font-weight:bold}.plan ul{padding-left:20px;line-height:1.9;font-size:13px;flex:1}.plan button{width:100%;margin-top:8px}.popular .planHead{background:#4a230b;color:#fff}
-.panel{margin:18px 0;padding:20px}.panel h2{margin-top:0}input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #e8d9cb;border-radius:9px;background:#fff}
-label{display:block;font-weight:bold;font-size:13px;margin-top:12px}.formInput{background:#f4f5ff;border:1px solid #d8dced}.formTitle{font-size:27px;margin-bottom:5px}
-.message{padding:12px;border-radius:9px;margin:10px 0;font-size:14px}.ok{background:#e4f8eb;color:#176b36}.err{background:#ffe9e9;color:#a83232}.info{background:#fff1df;color:#784319}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#fff7ef;border:1px solid var(--line);padding:14px;border-radius:12px}.stat b{display:block;font-size:20px;margin-top:6px;overflow-wrap:anywhere}
-.request{padding:14px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#fff0c2;color:#805500;font-size:12px}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:700px){.plans{grid-template-columns:1fr;max-width:420px;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}.statgrid{grid-template-columns:1fr 1fr}header{position:static}}
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">🔵 ASMitra<span>.in</span><small>NSDL PAN SERVICE</small></div>
- <nav><a href="#home">Home</a><a href="#plans">Plans</a><a href="#about">About</a></nav>
- <div class="actions"><button class="secondary" id="navLogin" type="button">Login</button><button id="navRegister" type="button">Register</button></div>
-</header>
+:root{--o:#f47716;--d:#352317;--bg:#fff8f1;--line:#f0e2d5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--d);font:16px Arial}header,.panel,.hero,.plan{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}.brand{font-size:21px;font-weight:bold}.brand span{color:var(--o)}small,.muted{color:#806f62;font-size:13px}button{background:var(--o);color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;cursor:pointer;margin:5px 0}.secondary{background:#fff0e3;color:#99460d}.danger{background:#b83232}input,select{display:block;width:100%;padding:12px;border:1px solid #e8d9cb;border-radius:8px;margin:6px 0 12px}label{font-weight:bold;font-size:13px}.wrap{max-width:1000px;margin:auto;padding:10px}.plans,.grid,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.plan{margin:0}.price{font-size:32px;font-weight:bold}.hidden{display:none!important}.message{padding:12px;border-radius:8px;margin:10px 0;background:#fff1df}.ok{background:#e4f8eb;color:#176b36}.err{background:#ffe9e9;color:#a83232}.row,.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.tile,.stat,.request{background:#fff7ef;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.tile{text-align:center}.tile span{display:block;font-size:24px}.status{background:#fff0c2;padding:5px 9px;border-radius:20px;font-size:12px}@media(max-width:650px){.plans,.grid,.stats{grid-template-columns:1fr 1fr}header{position:static}}
+</style></head><body>
+<header><div class="brand">🔵 ASMitra<span>.in</span><small style="display:block">NSDL PAN SERVICE</small></div><div><button class="secondary" id="navLogin">Login</button><button id="navRegister">Register</button></div></header>
 <main class="wrap">
-<section id="home" class="hero">
- <h1>Welcome to ASMitra Partner Portal</h1>
- <p class="muted">Partner registration और PAN service support के लिए स्वतंत्र पोर्टल।</p>
- <div class="actions"><button id="heroRegister" type="button">Become a Partner</button><button class="secondary" id="heroLogin" type="button">Partner Login</button></div>
-</section>
-<section id="plans">
- <h2 class="heading">Choose Your Partner Plan</h2>
- <div class="plans">
-  <article class="plan"><div class="planHead"><h3>Retailer ID</h3><div class="price">₹99</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>PAN Apply Request</li><li>PAN Correction Request</li><li>PAN Status Support</li><li>e-PAN Download Support</li><li>Application History</li></ul><button class="choosePlan" data-plan="Retailer" type="button">Register as Retailer</button></div></article>
-  <article class="plan popular"><div class="planHead"><h3>Distributor ID</h3><div class="price">₹199</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>All Retailer features</li><li>Distributor Dashboard</li><li>PAN Apply & Correction Requests</li><li>Reports & Support</li></ul><button class="choosePlan" data-plan="Distributor" type="button">Register as Distributor</button></div></article>
-  <article class="plan"><div class="planHead"><h3>Super Distributor ID</h3><div class="price">₹299</div><small>REGISTRATION PLAN</small></div><div class="planBody"><ul><li>All Distributor features</li><li>Super Distributor Dashboard</li><li>Retailer Management (when configured)</li><li>Reports & Support</li></ul><button class="choosePlan" data-plan="Super Distributor" type="button">Register as Super Distributor</button></div></article>
- </div>
- <p class="muted">महत्वपूर्ण: यह स्वतंत्र पोर्टल है, सरकारी वेबसाइट नहीं। ये केवल प्रदर्शित registration plan हैं। भुगतान इस वेबसाइट पर सक्रिय नहीं है। वास्तविक PAN सेवाओं के लिए अधिकृत provider की लिखित अनुमति और API/white-label integration जरूरी है।</p>
-</section>
-<section id="auth" class="panel hidden">
- <div class="row"><h2 id="authHeading">Partner Login</h2><button class="secondary" id="closeAuth" type="button">Close</button></div>
- <div id="registerCard" class="hidden">
-  <h2 class="formTitle">Create your account 🚀</h2><p class="muted">सही जानकारी भरें। Gmail verification के बाद Login करें।</p>
-  <label>Name</label><input id="regName" class="formInput" placeholder="Full Name" autocomplete="name">
-  <label>Login User ID</label><input id="regUserId" class="formInput" placeholder="Mobile डालने पर AS + Mobile बनेगा" readonly>
-  <label>Business Name</label><input id="regBusiness" class="formInput" placeholder="Business Name">
-  <label>Mobile Number</label><input id="regMobile" class="formInput" type="tel" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
-  <label>Email ID</label><input id="regEmail" class="formInput" type="email" placeholder="Email address" autocomplete="email">
-  <label>Password</label><input id="regPassword" class="formInput" type="password" minlength="6" placeholder="Minimum 6 characters" autocomplete="new-password">
-  <label>State</label><select id="regState" class="formInput"><option value="">Select State</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>Maharashtra</option><option>Gujarat</option><option>Delhi</option><option>Bihar</option><option>Other</option></select>
-  <label>Address</label><input id="regAddress" class="formInput" placeholder="Address">
-  <label>Pin Code</label><input id="regPin" class="formInput" maxlength="6" inputmode="numeric" placeholder="6 digit PIN code">
-  <label>User Type / Plan</label><select id="regPlan" class="formInput"><option value="Retailer">Retailer</option><option value="Distributor">Distributor</option><option value="Super Distributor">Super Distributor</option></select>
-  <label>Registration Charges</label><input id="regCharges" class="formInput" value="₹99" readonly>
-  <div class="message info">यह form केवल partner account/request बनाता है। PAN/Aadhaar नंबर या OTP यहाँ न भरें। Payment और PAN processing अभी सक्रिय नहीं हैं।</div>
-  <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="acceptTerms" style="width:auto;margin:0"> I accept Terms and Conditions</label>
-  <button id="registerBtn" type="button" style="width:100%;margin-top:18px">Register & Continue</button>
-  <p class="muted">पहले से account है? <a href="#" id="toLogin">Login करें</a></p>
- </div>
- <div id="loginCard" class="hidden">
-  <h2>Partner Login</h2><label>Gmail Address</label><input id="loginEmail" type="email" placeholder="Registered email" autocomplete="username">
-  <label>Password</label><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-  <button id="loginBtn" type="button">Login</button><p class="muted">नया account? <a href="#" id="toRegister">Register करें</a></p>
-  <button class="secondary" id="forgotBtn" type="button">Forgot Password?</button>
- </div>
- <div id="resetCard" class="hidden"><h2>Reset Password</h2><label>Registered Email</label><input id="resetEmail" type="email" placeholder="Registered Gmail"><button id="sendResetBtn" type="button">Send Reset Link</button><button class="secondary" id="backLogin" type="button">Back to Login</button></div>
- <div id="authMessage" aria-live="polite"></div>
-</section>
+<section class="hero" id="home"><h1>Welcome to ASMitra Partner Portal</h1><p class="muted">स्वतंत्र partner support portal — सरकारी वेबसाइट नहीं।</p><button id="heroRegister">Become a Partner</button> <button class="secondary" id="heroLogin">Partner Login</button></section>
+<section id="plans"><h2>Choose Your Partner Plan</h2><div class="plans">
+<div class="plan"><h3>Retailer ID</h3><div class="price">₹99</div><button class="choose" data-plan="Retailer">Register as Retailer</button></div>
+<div class="plan"><h3>Distributor ID</h3><div class="price">₹199</div><button class="choose" data-plan="Distributor">Register as Distributor</button></div>
+<div class="plan"><h3>Super Distributor ID</h3><div class="price">₹299</div><button class="choose" data-plan="Super Distributor">Register as Super Distributor</button></div></div>
+<p class="muted">PAN सेवाओं के लिए अधिकृत provider की अनुमति और API integration आवश्यक है।</p></section>
+<section id="auth" class="panel hidden"><div class="row"><h2 id="authHeading">Partner Login</h2><button class="secondary" id="closeAuth">Close</button></div>
+<div id="registerCard" class="hidden"><h2>Create your account</h2>
+<label>पूरा नाम</label><input id="regName" placeholder="Full Name">
+<label>Login User ID</label><input id="regUserId" readonly placeholder="AS + Mobile">
+<label>Business Name</label><input id="regBusiness" placeholder="Business Name">
+<label>Mobile Number</label><input id="regMobile" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
+<label>Email ID</label><input id="regEmail" type="email" placeholder="Gmail address">
+<label>Password</label><input id="regPassword" type="password" minlength="6" placeholder="Minimum 6 characters">
+<label>State</label><select id="regState"><option value="">Select State</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>Maharashtra</option><option>Gujarat</option><option>Delhi</option><option>Bihar</option><option>Other</option></select>
+<label>Address</label><input id="regAddress" placeholder="Address"><label>PIN Code</label><input id="regPin" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
+<label>Plan</label><select id="regPlan"><option>Retailer</option><option>Distributor</option><option>Super Distributor</option></select>
+<label>Registration Charges</label><input id="regCharges" value="₹99" readonly>
+<p class="message">PAN/Aadhaar नंबर या OTP यहाँ न भरें। UPI भुगतान के बाद Admin वास्तविक प्राप्ति जाँचकर ID Active करेगा।</p>
+<label><input id="acceptTerms" type="checkbox" style="display:inline;width:auto"> Terms स्वीकार हैं</label><button id="registerBtn" style="width:100%">Register & Continue to Payment</button>
+<p class="muted">पहले से account है? <a href="#" id="toLogin">Login</a></p></div>
+<div id="loginCard" class="hidden"><h2>Partner Login</h2><label>Email</label><input id="loginEmail" type="email"><label>Password</label><input id="loginPassword" type="password"><button id="loginBtn">Login</button><p><a href="#" id="toRegister">Register करें</a></p><button class="secondary" id="forgotBtn">Forgot Password?</button></div>
+<div id="resetCard" class="hidden"><h2>Reset Password</h2><input id="resetEmail" type="email" placeholder="Registered email"><button id="sendResetBtn">Send Reset Link</button><button class="secondary" id="backLogin">Back to Login</button></div><div id="authMessage"></div></section>
 <section id="dashboard" class="hidden">
- <div class="panel"><div class="row"><div><h2 id="welcome">Welcome Partner</h2><p id="userInfo" class="muted"></p></div><button class="danger" id="logoutBtn" type="button">Logout</button></div>
-  <div class="message info" id="approvalInfo">आपका account approval की प्रतीक्षा में है।</div>
-  <div class="statgrid"><div class="stat">Account Role<b id="accountRole">Partner</b></div><div class="stat">Partner ID<b id="partnerId">Pending</b></div><div class="stat">Wallet Balance<b>₹0</b></div></div>
-  <p>Plan: <b id="partnerPlan">Retailer</b> | Status: <span class="status" id="partnerStatus">PENDING</span></p>
- </div><div class="panel hidden" id="paymentPanel">
-  <h2>💳 Partner Registration Payment</h2>
-  <p>अपना Registration Plan चुनें और भुगतान करें।</p>
-
-  <label>Selected Plan</label>
-  <select id="paymentPlan">
-    <option value="Retailer">Retailer - ₹99</option>
-    <option value="Distributor">Distributor - ₹199</option>
-    <option value="Super Distributor">Super Distributor - ₹299</option>
-  </select>
-
-  <label>Payment Amount</label>
-  <input id="paymentAmount" value="₹99" readonly>
-
-  <button id="payNowBtn" type="button">Pay Now with UPI</button>
-
-  <label>UPI Transaction ID / UTR</label>
-  <input id="paymentUtr" placeholder="12 digit या उपलब्ध UTR नंबर">
-
-  <button id="submitPaymentBtn" type="button">Submit Payment Details</button>
-
-  <div id="paymentMessage" class="message info">
-    भुगतान करने के बाद UTR जमा करें। Admin भुगतान की जाँच करेगा।
-  </div>
- </div>
- <div class="panel hidden" id="partnerPanel"><h2>Partner Services</h2><div class="grid">
-  <div class="tile"><span>📝</span>NSDL e-KYC PAN</div><div class="tile"><span>✍️</span>NSDL e-Sign PAN</div><div class="tile"><span>💳</span>UTI PSA Wallet Load</div><div class="tile"><span>🪪</span>Smart NSDL PAN</div><div class="tile"><span>📄</span>Offline PAN (UTI)</div><div class="tile"><span>🪪</span>Smart UTI PAN</div><div class="tile"><span>🔍</span>Find PAN</div><div class="tile"><span>📋</span>PAN Details Check</div><div class="tile"><span>🚘</span>Vehicle Insurance</div><div class="tile"><span>💰</span>Add Money</div></div>
-  <h2 class="heading">Reports</h2><div class="grid"><div class="tile"><span>📈</span>My Profits</div><div class="tile"><span>📁</span>Offline PAN History</div><div class="tile"><span>📁</span>Smart NSDL History</div><div class="tile"><span>📁</span>Smart UTI History</div><div class="tile"><span>📤</span>Smart UTI Upload</div><div class="tile"><span>⚠️</span>Smart UTI Objection</div><div class="tile"><span>🎟️</span>UTI Coupon History</div><div class="tile"><span>📄</span>NSDL e-KYC History</div><div class="tile"><span>🎧</span>Complaints History</div></div>
-  <h2 class="heading">Tools & Support</h2><div class="grid"><div class="tile"><span>🛠️</span>PAN Tools</div><div class="tile"><span>🎬</span>Training</div><div class="tile"><span>💬</span>Raise Complaint</div><div class="tile"><span>✂️</span>Photo Sign Crop</div><div class="tile"><span>📍</span>UTI PAN Track</div><div class="tile"><span>📍</span>NSDL PAN Track</div><div class="tile"><span>⬇️</span>UTI e-PAN Download</div><div class="tile"><span>⬇️</span>NSDL e-PAN Download</div><div class="tile"><span>📞</span>Support Team</div></div>
-  <p class="muted">ये विकल्प अभी केवल dashboard में दिखते हैं। वास्तविक PAN सेवाओं के लिए authorized provider/API integration जरूरी है।</p>
- </div>
- <div class="panel hidden" id="adminPanel"><div class="row"><h2>Admin Panel</h2><button class="secondary" id="refreshAdmin" type="button">Refresh</button></div>
-  <div class="statgrid"><div class="stat">Total Requests<b id="totalRequests">0</b></div><div class="stat">Pending<b id="pendingRequests">0</b></div><div class="stat">Approved<b id="approvedRequests">0</b></div></div><div id="requestsList"><p class="muted">Requests लोड हो रही हैं...</p></div>
-<div class="panel">
-  <h3>💳 Payment Requests</h3>
-  <div id="paymentsList">
-    Payment requests यहाँ दिखाई देंगी।
-  </div>
-</div>
- </div>
+<div class="panel"><div class="row"><div><h2 id="welcome">Welcome Partner</h2><p id="userInfo" class="muted"></p></div><button class="danger" id="logoutBtn">Logout</button></div><div id="approvalInfo" class="message">Approval pending</div><div class="stats"><div class="stat">Role<b id="accountRole">Partner</b></div><div class="stat">Partner ID<b id="partnerId">Pending</b></div><div class="stat">Wallet<b>₹0</b></div></div><p>Plan: <b id="partnerPlan"></b> | Status: <span id="partnerStatus" class="status">PENDING</span></p></div>
+<div class="panel hidden" id="paymentPanel"><h2>💳 Registration Payment</h2><p>UPI से भुगतान करें, फिर UTR जमा करें। Admin जाँच के बाद ID Active करेगा।</p><label>Plan</label><select id="paymentPlan"><option>Retailer</option><option>Distributor</option><option>Super Distributor</option></select><label>Amount</label><input id="paymentAmount" readonly value="₹99"><button id="payNowBtn">Pay Now with UPI</button><label>UPI Transaction ID / UTR</label><input id="paymentUtr" placeholder="UTR / transaction reference"><button id="submitPaymentBtn">Submit Payment Details</button><div id="paymentMessage" class="message">भुगतान के बाद UTR जमा करें।</div></div>
+<div class="panel hidden" id="partnerPanel"><h2>Partner Services</h2><div class="grid"><div class="tile">📝<br>NSDL e-KYC PAN</div><div class="tile">✍️<br>NSDL e-Sign PAN</div><div class="tile">💳<br>UTI PSA Wallet</div><div class="tile">🔍<br>Find PAN</div><div class="tile">📄<br>PAN Status</div><div class="tile">🚘<br>Vehicle Insurance</div><div class="tile">📈<br>Reports</div><div class="tile">🎧<br>Support</div></div><p class="muted">ये dashboard विकल्प हैं; PAN सेवा provider/API integration के बाद ही चलेगी।</p></div>
+<div class="panel hidden" id="adminPanel"><div class="row"><h2>Admin Panel</h2><button class="secondary" id="refreshAdmin">Refresh</button></div><div class="stats"><div class="stat">Total<b id="totalRequests">0</b></div><div class="stat">Pending<b id="pendingRequests">0</b></div><div class="stat">Approved<b id="approvedRequests">0</b></div></div><h3>Registration Requests</h3><div id="requestsList"></div><h3>💳 Payment Requests</h3><div id="paymentsList"></div></div>
 </section>
-<section id="about" class="panel"><h2>About ASMitra</h2><p class="muted">ASMitra एक स्वतंत्र partner support portal है। यह NSDL/Protean, UTIITSL या किसी सरकारी विभाग की official website नहीं है।</p></section>
-</main>
-<footer>© <span id="year"></span> ASMitra.in — NSDL PAN SERVICE.<br>Independent service partner portal — not an official government website.</footer>
+<section class="panel" id="about"><h2>About ASMitra</h2><p class="muted">ASMitra स्वतंत्र portal है, NSDL/Protean, UTIITSL या सरकारी विभाग की official website नहीं।</p></section></main>
+<footer style="text-align:center;padding:22px" class="muted">© <span id="year"></span> ASMitra.in — NSDL PAN SERVICE</footer>
 <script>
 "use strict";
-(() => {
-  const SUPABASE_URL =
-   "https://ztvzgfaflahwbedgrlyn.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
-  const SITE_URL = "https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
-  const $ = id => document.getElementById(id);
-  const db = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-  const prices = {"Retailer":99,"Distributor":199,"Super Distributor":299};
-  let currentUser = null;
-
-  function message(text,type="info") {
-    const el=$("authMessage"); el.className="message "+(type==="success"?"ok":type==="error"?"err":"info"); el.textContent=text;
-  }
-  function clearMessage(){const el=$("authMessage");el.textContent="";el.className="";}
-  function openAuth(mode="login"){
-    $("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");
-    ["loginCard","registerCard","resetCard"].forEach(id=>$(id).classList.add("hidden"));
-    $(mode+"Card").classList.remove("hidden");
-    $("authHeading").textContent=mode==="login"?"Partner Login":mode==="register"?"Partner Registration":"Reset Password";
-    clearMessage();$("auth").scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  function openRegistration(plan="Retailer"){
-    openAuth("register");$("regPlan").value=plan;updateCharges();$("regUserId").value="";
-  }
-  function updateCharges(){
-    const plan=$("regPlan").value;$("regCharges").value="₹"+(prices[plan]||99);
-  }
-  function busy(id,on,label){
-    const b=$(id);if(!b)return;
-    if(on){b.dataset.oldText=b.textContent;b.disabled=true;b.textContent=label;}
-    else{b.disabled=false;b.textContent=b.dataset.oldText||"Submit";}
-  }
-  function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-  function showDashboard(){
-    $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");
-    $("dashboard").scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  async function ensurePartnerRequest(user){
-    const {data:existing,error:readError}=await db.from("partner_requests").select("id").eq("user_id",user.id).maybeSingle();
-    if(readError) throw new Error("Partner request पढ़ने में समस्या: "+readError.message);
-    if(existing)return;
-    const m=user.user_metadata||{};
-    const {error}=await db.from("partner_requests").insert({
-      user_id:user.id,full_name:m.full_name||"Partner",mobile:m.mobile||"",
-      email:user.email||"",plan:m.plan||"Retailer",status:"Pending",
-      account_status:"Pending",partner_id:null
-    });
-    if(error)throw new Error("Partner request सेव नहीं हुई: "+error.message);
-  }
-  async function loadAdminRequests(){
-    $("requestsList").textContent="Requests लोड हो रही हैं...";
-    const {data:rows,error}=await db.from("partner_requests").select("*").order("created_at",{ascending:false});
-    if(error){$("requestsList").textContent="Admin data error: "+error.message;return;}
-    const list=rows||[];
-    $("totalRequests").textContent=list.length;
-    const active=r=>["approved","active"].includes(String(r.account_status||r.status||"").toLowerCase());
-    $("pendingRequests").textContent=list.filter(r=>!active(r)).length;
-    $("approvedRequests").textContent=list.filter(active).length;
-    if(!list.length){$("requestsList").textContent="अभी कोई registration request नहीं है।";return;}
-    $("requestsList").innerHTML=list.map(r=>{
-      const state=r.account_status||r.status||"Pending";
-      return `<div class="request"><b>${safe(r.full_name||"Partner")}</b> <span class="status">${safe(state)}</span>
-      <p class="muted">Mobile: ${safe(r.mobile)} | Email: ${safe(r.email)}<br>Plan: ${safe(r.plan)} | Partner ID: ${safe(r.partner_id||"Pending")}</p>
-      <div class="actions"><button type="button" data-action="approve" data-id="${safe(r.id)}">Approve / Activate</button><button class="danger" type="button" data-action="reject" data-id="${safe(r.id)}">Reject</button></div></div>`;
-    }).join("");
- async function loadAdminPayments(){
-  const box=$("paymentsList");
-
-  box.textContent="Payment Requests लोड हो रही हैं...";
-
-  const {data,error}=await db
-    .from("payment_requests")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    box.textContent="Payment Error: "+error.message;
-    return;
-  }
-
-  if(!data || data.length===0){
-    box.textContent="अभी कोई Payment Request नहीं है।";
-    return;
-  }
-
-  box.innerHTML=data.map(p=>`
-    <div class="request">
-      <b>Plan: ${safe(p.plan)}</b>
-      <p>Amount: ₹${safe(p.amount)}</p>
-      <p>UTR Number: ${safe(p.upi_transaction_id)}</p>
-      <p>Payment Status: ${safe(p.payment_status)}</p>
-
-      <div class="actions">
-        <button
-          data-payment-action="verify"
-          data-id="${safe(p.id)}">
-          Verify Payment
-        </button>
-
-        <button
-          class="secondary"
-          data-payment-action="reject"
-          data-id="${safe(p.id)}">
-          Reject
-        </button>
-      </div>
-    </div>
-  `).join("");
- }
-  }
-async function updatePayment(id,action){
-  try{
-    const {data:p,error}=await db
-      .from("payment_requests")
-      .select("user_id,plan")
-      .eq("id",id)
-      .single();
-
-    if(error) throw error;
-
-    if(action==="verify"){
-      if(!confirm("क्या PhonePe में पैसा प्राप्त हो गया है?")) return;
-
-      const {data:r,error:re}=await db
-        .from("partner_requests")
-        .select("mobile")
-        .eq("user_id",p.user_id)
-        .eq("plan",p.plan)
-        .maybeSingle();
-
-      if(re) throw re;
-      if(!r) throw new Error("Partner request नहीं मिली");
-
-      const {error:pe}=await db
-        .from("payment_requests")
-        .update({payment_status:"Verified"})
-        .eq("id",id);
-
-      if(pe) throw pe;
-
-      const {error:ae}=await db
-        .from("partner_requests")
-        .update({
-          status:"Approved",
-          account_status:"Active",
-          partner_id:"AS"+r.mobile
-        })
-        .eq("user_id",p.user_id)
-        .eq("plan",p.plan);
-
-      if(ae) throw ae;
-
-    }else{
-      const {error}=await db
-        .from("payment_requests")
-        .update({payment_status:"Rejected"})
-        .eq("id",id);
-
-      if(error) throw error;
-    }
-
-    await loadAdminPayments();
-    await loadAdminRequests();
-    alert("Payment status update हो गया।");
-
-  }catch(e){
-    alert("Error: "+e.message);
-  }
-}
-  async function updateRequest(id,action){
-  try{
-    if(action==="approve"){
-      alert("पहले Payment Requests में जाकर Verify Payment करें।");
-      return;
-    }
-
-    const {error}=await db
-      .from("partner_requests")
-      .update({
-        status:"Rejected",
-        account_status:"Rejected"
-      })
-      .eq("id",id);
-
-    if(error) throw error;
-
-    await loadAdminRequests();
-    alert("Request Reject कर दी गई।");
-
-  }catch(e){
-    alert("Request update नहीं हुई: "+e.message);
-  }
-  }
-  async function loadDashboard(user){
-    currentUser=user;showDashboard();
-    $("welcome").textContent="Welcome "+(user.user_metadata?.full_name||user.email||"Partner");
-    $("userInfo").textContent=user.email||"";
-    $("partnerPanel").classList.add("hidden");$("adminPanel").classList.add("hidden");
-    const {data:profile,error:pe}=await db.from("profiles").select("role,full_name,mobile").eq("id",user.id).maybeSingle();
-    if(pe)console.warn("Profile lookup:",pe.message);
-    const admin=profile?.role==="admin";
-    $("accountRole").textContent=admin?"Admin":"Partner";
-   
-    try{await ensurePartnerRequest(user);}catch(e){$("approvalInfo").textContent=e.message;return;}
-   const {data:req,error}=await db.from("partner_requests").select("plan,status,account_status,partner_id,mobile,full_name").eq("user_id",user.id).maybeSingle();
-    if(error){$("approvalInfo").textContent="Account details load नहीं हुए: "+error.message;return;}
-    if(!req){$("approvalInfo").textContent="Partner request नहीं मिली। Supabase table/policy जाँचें।";return;}
-    $("partnerPlan").textContent=req.plan||"Retailer";
-    $("partnerId").textContent=req.partner_id||("AS"+(req.mobile||profile?.mobile||""));
-    const state=String(req.account_status||req.status||"Pending");
-    $("partnerStatus").textContent=state.toUpperCase();
-    
-    const active=["approved","active"].includes(state.toLowerCase());
-    $("paymentPanel").classList.toggle("hidden",admin || active);
-    $("approvalInfo").textContent=active?"आपका partner account सक्रिय है।":"आपका account approval की प्रतीक्षा में है।";
-    $("partnerPanel").classList.toggle("hidden",!active);
-  }
-  async function register(){
-    if(!db){message("Supabase library load नहीं हुई। Internet/CDN connection जाँचें।","error");return;}
-    const name=$("regName").value.trim(),mobile=$("regMobile").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
-    const plan=$("regPlan").value;
-    if(!name||!/^[6-9]\d{9}$/.test(mobile)||!email||password.length<6||!$("regState").value||!$("regPin").value.match(/^\d{6}$/)){
-      message("कृपया नाम, सही 10 अंकों का मोबाइल, email, कम से कम 6 अक्षर का password, State और 6 अंकों का PIN भरें।","error");return;
-    }
-    if(!$("acceptTerms").checked){message("आगे बढ़ने के लिए Terms स्वीकार करें।","error");return;}
-    busy("registerBtn",true,"Account बनाया जा रहा है...");
-    try{
-      const {data,error}=await db.auth.signUp({
-        email,password,options:{emailRedirectTo:SITE_URL,data:{
-          full_name:name,mobile,plan,business_name:$("regBusiness").value.trim(),
-          state:$("regState").value,address:$("regAddress").value.trim(),pin_code:$("regPin").value
-        }}
-      });
-      if(error)throw error;
-      if(data.session&&data.user){
-        await ensurePartnerRequest(data.user);
-        message("Registration सफल! आपका account approval की प्रतीक्षा में है।","success");
-        await loadDashboard(data.user);
-      }else{
-        message("Registration शुरू हो गया। अपने Gmail में verification link खोलें। फिर Login करें; login के बाद partner request बनेगी।","success");
-        openAuth("login");
-      }
-    }catch(e){message(e.message||"Registration नहीं हो पाया।","error");}
-    finally{busy("registerBtn",false);}
-  }
-  async function login(){
-    if(!db){message("Supabase library load नहीं हुई। Internet जाँचें।","error");return;}
-    const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
-    if(!email||!password){message("Email और password भरें।","error");return;}
-    busy("loginBtn",true,"Login हो रहा है...");
-    try{
-      const {data,error}=await db.auth.signInWithPassword({email,password});
-      if(error)throw error;
-      await loadDashboard(data.user);
-    }catch(e){message(e.message||"Login नहीं हो पाया।","error");}
-    finally{busy("loginBtn",false);}
-  }
-  async function sendReset(){
-    const email=$("resetEmail").value.trim();
-    if(!email){message("अपना registered email भरें।","error");return;}
-    busy("sendResetBtn",true,"Link भेजा जा रहा है...");
-    try{
-      const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL});
-      if(error)throw error;
-      message("Password reset link आपके email पर भेज दिया गया है।","success");
-    }catch(e){message(e.message||"Reset link नहीं भेजा जा सका।","error");}
-    finally{busy("sendResetBtn",false);}
-  }
-function updatePaymentAmount(){
-  const plan=$("paymentPlan").value;
-  $("paymentAmount").value="₹"+prices[plan];
-}
-
-async function startUpiPayment(){
-  if(!currentUser){
-    message("पहले Login करें।","error");
-    return;
-  }
-  const plan=$("paymentPlan").value;
-  const amount=prices[plan];
-  const upi="upi://pay?pa=vishal749@nyes&pn=VISHAL&am="+amount+"&cu=INR&tn="+encodeURIComponent("ASMitra Registration "+plan);
-  window.location.href=upi;
-}
-
-async function submitPaymentDetails(){
-  if(!currentUser){
-    message("पहले Login करें।","error");
-    return;
-  }
-  const utr=$("paymentUtr").value.trim();
-  if(utr.length<6){
-    message("सही UTR नंबर डालें।","error");
-    return;
-  }
-  try{
-    const plan=$("paymentPlan").value;
-    const {error}=await db.from("payment_requests").insert({
-      user_id:currentUser.id,
-      plan:plan,
-      amount:prices[plan],
-      upi_transaction_id:utr,
-      payment_status:"Pending"
-    });
-    if(error)throw error;
-    $("paymentUtr").value="";
-    message("Payment details जमा हो गई हैं। Admin पैसे जाँचकर ID Active करेगा।","success");
-  }catch(e){
-    message("Payment जमा नहीं हुआ: "+e.message,"error");
-  }
-}
-  $("year").textContent=new Date().getFullYear();
-  $("navLogin").addEventListener("click",()=>openAuth("login"));
-  $("heroLogin").addEventListener("click",()=>openAuth("login"));
-  $("navRegister").addEventListener("click",()=>openRegistration());
-  $("heroRegister").addEventListener("click",()=>openRegistration());
-  $("closeAuth").addEventListener("click",()=>$("auth").classList.add("hidden"));
-  document.querySelectorAll(".choosePlan").forEach(b=>b.addEventListener("click",()=>openRegistration(b.dataset.plan)));
-  $("regPlan").addEventListener("change",updateCharges);
-  $("regMobile").addEventListener("input",()=>{
-    const mobile=$("regMobile").value.replace(/\D/g,"").slice(0,10);
-    $("regMobile").value=mobile;$("regUserId").value=mobile?"AS"+mobile:"";
-  });
-  $("registerBtn").addEventListener("click",register);
-  $("loginBtn").addEventListener("click",login);
-  $("toLogin").addEventListener("click",e=>{e.preventDefault();openAuth("login");});
-  $("toRegister").addEventListener("click",e=>{e.preventDefault();openRegistration();});
-  $("forgotBtn").addEventListener("click",()=>openAuth("reset"));
-  $("backLogin").addEventListener("click",()=>openAuth("login"));
-  $("sendResetBtn").addEventListener("click",sendReset);
-  $("paymentPlan").addEventListener("change",updatePaymentAmount);
-$("payNowBtn").addEventListener("click",startUpiPayment);
-$("submitPaymentBtn").addEventListener("click",submitPaymentDetails);
-updatePaymentAmount();
-  $("logoutBtn").addEventListener("click",async()=>{
-    if(!db)return;const {error}=await db.auth.signOut();
-    if(error){alert("Logout error: "+error.message);return;}
-    currentUser=null;$("dashboard").classList.add("hidden");openAuth("login");
-  });
-  $("refreshAdmin").addEventListener("click",async()=>{
-  await loadAdminRequests();
-  await loadAdminPayments();
-});
-  $("requestsList").addEventListener("click",e=>{
-    const b=e.target.closest("button[data-action]");
-    if(b)updateRequest(b.dataset.id,b.dataset.action);
-  });
-  $("paymentsList").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-payment-action]");
-  if(!b)return;
-  updatePayment(b.dataset.id,b.dataset.paymentAction);
-});
-  $("regPlan").value="Retailer";updateCharges();
-
-  if(!db){
-    console.error("Supabase client unavailable. Check CDN/network.");
-    message("Supabase library load नहीं हुई। Internet connection जाँचें।","error");
-  }else{
-    db.auth.getSession().then(({data,error})=>{
-      if(error){console.error(error);return;}
-      if(data.session?.user)loadDashboard(data.session.user).catch(e=>console.error(e));
-    });
-    db.auth.onAuthStateChange((event,session)=>{
-      if(event==="PASSWORD_RECOVERY"){openAuth("reset");return;}
-      if(event==="SIGNED_OUT"){currentUser=null;$("dashboard").classList.add("hidden");}
-    });
-  }
+(()=>{
+const URL="https://ztvzgfaflahwbedgrlyn.supabase.co",KEY="sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn",SITE="https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
+const $=id=>document.getElementById(id),db=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
+const prices={Retailer:99,Distributor:199,"Super Distributor":299};let currentUser=null;
+function msg(t,type="info",where="authMessage"){let e=$(where);e.className="message "+(type==="success"?"ok":type==="error"?"err":"");e.textContent=t}
+function openAuth(mode="login"){ $("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");["registerCard","loginCard","resetCard"].forEach(x=>$(x).classList.add("hidden"));$(mode+"Card").classList.remove("hidden");$("authHeading").textContent=mode==="register"?"Partner Registration":mode==="reset"?"Reset Password":"Partner Login";$("auth").scrollIntoView({behavior:"smooth"});}
+function openReg(plan="Retailer"){openAuth("register");$("regPlan").value=plan;charges()}
+function charges(){$("regCharges").value="₹"+prices[$("regPlan").value]}
+function showDash(){$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");$("dashboard").scrollIntoView({behavior:"smooth"})}
+function safe(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function ensureRequest(u){let {data,error}=await db.from("partner_requests").select("id").eq("user_id",u.id).maybeSingle();if(error)throw error;if(data)return;let m=u.user_metadata||{};let r=await db.from("partner_requests").insert({user_id:u.id,full_name:m.full_name||"Partner",mobile:m.mobile||"",email:u.email||"",plan:m.plan||"Retailer",status:"Pending",account_status:"Pending",partner_id:null});if(r.error)throw r.error}
+async function loadRequests(){let box=$("requestsList");box.textContent="Loading...";let {data,error}=await db.from("partner_requests").select("*").order("created_at",{ascending:false});if(error){box.textContent=error.message;return}let a=data||[];$("totalRequests").textContent=a.length;$("pendingRequests").textContent=a.filter(x=>!["active","approved"].includes(String(x.account_status||x.status).toLowerCase())).length;$("approvedRequests").textContent=a.length-Number($("pendingRequests").textContent);box.innerHTML=a.map(x=>`<div class="request"><b>${safe(x.full_name)}</b> — ${safe(x.status)}<p>Mobile: ${safe(x.mobile)} | ${safe(x.email)}<br>Plan: ${safe(x.plan)} | ID: ${safe(x.partner_id||"Pending")}</p><button class="danger" data-reject="${safe(x.id)}">Reject</button></div>`).join("")||"No requests"}
+async function loadPayments(){let box=$("paymentsList");box.textContent="Loading...";let {data,error}=await db.from("payment_requests").select("*").order("created_at",{ascending:false});if(error){box.textContent=error.message;return}box.innerHTML=(data||[]).map(p=>`<div class="request"><b>${safe(p.plan)} — ₹${safe(p.amount)}</b><p>UTR: ${safe(p.upi_transaction_id)}<br>Status: ${safe(p.payment_status)}</p><button data-verify="${safe(p.id)}">Verify & Activate</button> <button class="secondary" data-payreject="${safe(p.id)}">Reject</button></div>`).join("")||"No payment requests"}
+async function updatePayment(id,verify){try{let {data:p,error}=await db.from("payment_requests").select("user_id,plan").eq("id",id).single();if(error)throw error;if(verify){if(!confirm("PhonePe/bank में पैसा वास्तव में प्राप्त हुआ है? UTR अकेला प्रमाण नहीं है।"))return;let {data:r,error:re}=await db.from("partner_requests").select("mobile").eq("user_id",p.user_id).eq("plan",p.plan).maybeSingle();if(re)throw re;if(!r)throw Error("Partner request नहीं मिली");let a=await db.from("payment_requests").update({payment_status:"Verified"}).eq("id",id);if(a.error)throw a.error;let b=await db.from("partner_requests").update({status:"Approved",account_status:"Active",partner_id:"AS"+r.mobile}).eq("user_id",p.user_id).eq("plan",p.plan);if(b.error)throw b.error}else{let a=await db.from("payment_requests").update({payment_status:"Rejected"}).eq("id",id);if(a.error)throw a.error}await loadPayments();await loadRequests();alert("Update हो गया")}catch(e){alert(e.message)}}
+async function dashboard(u){currentUser=u;showDash();$("welcome").textContent="Welcome "+(u.user_metadata?.full_name||u.email);$("userInfo").textContent=u.email;let {data:profile,error:pe}=await db.from("profiles").select("role,mobile").eq("id",u.id).maybeSingle();if(pe)console.warn(pe.message);if(profile?.role==="admin"){$("accountRole").textContent="Admin";$("adminPanel").classList.remove("hidden");await loadRequests();await loadPayments();return}try{await ensureRequest(u)}catch(e){msg(e.message,"error","approvalInfo");return}let {data:r,error}=await db.from("partner_requests").select("plan,status,account_status,partner_id,mobile").eq("user_id",u.id).maybeSingle();if(error||!r){msg(error?.message||"Partner request नहीं मिली","error","approvalInfo");return}let st=String(r.account_status||r.status||"Pending"),active=["active","approved"].includes(st.toLowerCase());$("partnerPlan").textContent=r.plan;$("partnerId").textContent=r.partner_id||"Pending";$("partnerStatus").textContent=st.toUpperCase();$("paymentPanel").classList.toggle("hidden",active);$("partnerPanel").classList.toggle("hidden",!active);$("paymentPlan").value=r.plan;amount();msg(active?"आपकी ID Active है।":"पहले registration payment करें। Admin verify करने के बाद ID Active होगी।","info","approvalInfo")}
+async function register(){if(!db)return msg("Supabase load नहीं हुई","error");let name=$("regName").value.trim(),mobile=$("regMobile").value.trim(),email=$("regEmail").value.trim(),pass=$("regPassword").value,plan=$("regPlan").value;if(!name||!/^[6-9]\d{9}$/.test(mobile)||!email||pass.length<6||!$("regState").value||!/^\d{6}$/.test($("regPin").value))return msg("सभी जानकारी सही भरें: नाम, मोबाइल, email, password, state और PIN","error");if(!$("acceptTerms").checked)return msg("Terms स्वीकार करें","error");$("registerBtn").disabled=true;try{let {data,error}=await db.auth.signUp({email,password:pass,options:{emailRedirectTo:SITE,data:{full_name:name,mobile,plan,business_name:$("regBusiness").value.trim(),state:$("regState").value,address:$("regAddress").value.trim(),pin_code:$("regPin").value}}});if(error)throw error;if(data.session&&data.user){await ensureRequest(data.user);await dashboard(data.user);msg("Account बन गया। अब UPI payment करें।","success","paymentMessage")}else{msg("Account बन गया। Gmail verification link खोलें, फिर Login करें। Login के बाद Payment खुलेगा।","success");openAuth("login")}}catch(e){msg(e.message,"error")}finally{$("registerBtn").disabled=false}}
+async function login(){try{let {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)throw error;await dashboard(data.user)}catch(e){msg(e.message,"error")}}
+async function reset(){try{let {error}=await db.auth.resetPasswordForEmail($("resetEmail").value.trim(),{redirectTo:SITE});if(error)throw error;msg("Reset link email पर भेज दिया गया","success")}catch(e){msg(e.message,"error")}}
+function amount(){$("paymentAmount").value="₹"+prices[$("paymentPlan").value]}
+function pay(){let p=$("paymentPlan").value;location.href="upi://pay?pa=vishal749@nyes&pn=VISHAL&am="+prices[p]+"&cu=INR&tn="+encodeURIComponent("ASMitra Registration "+p)}
+async function submitUTR(){try{let utr=$("paymentUtr").value.trim(),plan=$("paymentPlan").value;if(utr.length<6)throw Error("सही UTR दर्ज करें");let {data:old,error:oe}=await db.from("payment_requests").select("id").eq("user_id",currentUser.id).eq("payment_status","Pending").maybeSingle();if(oe)throw oe;if(old)throw Error("पहले से एक payment Pending है");let {error}=await db.from("payment_requests").insert({user_id:currentUser.id,plan,amount:prices[plan],upi_transaction_id:utr,payment_status:"Pending"});if(error)throw error;$("paymentUtr").value="";msg("Payment details Admin को भेज दी गईं। जाँच के बाद ID Active होगी।","success","paymentMessage")}catch(e){msg(e.message,"error","paymentMessage")}}
+$("year").textContent=new Date().getFullYear();$("navLogin").onclick=$("heroLogin").onclick=()=>openAuth("login");$("navRegister").onclick=$("heroRegister").onclick=()=>openReg();$("closeAuth").onclick=()=>$("auth").classList.add("hidden");document.querySelectorAll(".choose").forEach(b=>b.onclick=()=>openReg(b.dataset.plan));$("regPlan").onchange=charges;$("regMobile").oninput=()=>{let m=$("regMobile").value.replace(/\D/g,"").slice(0,10);$("regMobile").value=m;$("regUserId").value=m?"AS"+m:""};$("registerBtn").onclick=register;$("loginBtn").onclick=login;$("toLogin").onclick=e=>{e.preventDefault();openAuth("login")};$("toRegister").onclick=e=>{e.preventDefault();openReg()};$("forgotBtn").onclick=()=>openAuth("reset");$("backLogin").onclick=()=>openAuth("login");$("sendResetBtn").onclick=reset;$("paymentPlan").onchange=amount;$("payNowBtn").onclick=pay;$("submitPaymentBtn").onclick=submitUTR;$("refreshAdmin").onclick=async()=>{await loadRequests();await loadPayments()};$("paymentsList").onclick=e=>{let v=e.target.closest("[data-verify]"),r=e.target.closest("[data-payreject]");if(v)updatePayment(v.dataset.verify,true);if(r)updatePayment(r.dataset.payreject,false)};$("requestsList").onclick=async e=>{let b=e.target.closest("[data-reject]");if(b){let {error}=await db.from("partner_requests").update({status:"Rejected",account_status:"Rejected"}).eq("id",b.dataset.reject);if(error)alert(error.message);else loadRequests()}};$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;$("dashboard").classList.add("hidden");openAuth("login")};charges();amount();
+if(db){db.auth.getSession().then(({data})=>{if(data.session?.user)dashboard(data.session.user)});db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){$("dashboard").classList.add("hidden");currentUser=null}})}else msg("Supabase library load नहीं हुई। Internet जाँचें","error");
 })();
-</script>
-</body>
-</html>
+</script></body></html>
