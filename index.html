@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f47716">
 <title>ASMitra.in | Partner Portal</title>
 <meta name="description" content="ASMitra independent PAN service partner portal">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 :root{--orange:#f47716;--orange2:#d85e08;--cream:#fff8f1;--ink:#352317;--muted:#806f62;--line:#f0e2d5;--green:#16834a;--red:#b83232;--white:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;background:var(--orange);color:white;padding:12px 17px;font-weight:700;cursor:pointer}button:hover{background:var(--orange2)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#fff0e3;color:#a84b0b;border:1px solid var(--line)}.danger{background:var(--red)}.hidden{display:none!important}.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(4%,calc((100% - 1120px)/2));box-shadow:0 3px 18px #00000008}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.logo{background:#064b91;color:#fff;padding:9px;border-radius:9px;font-weight:900}.brand b{font-size:19px}.brand b span{color:var(--orange)}.brand small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}nav{display:flex;gap:17px;align-items:center}nav a{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}.actions{display:flex;gap:7px}.wrap{max-width:1120px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;padding:45px 30px;margin:18px 0 28px;background:linear-gradient(135deg,#fff,#fff0e2);border:1px solid var(--line);border-radius:22px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 12px}.hero p{color:var(--muted);line-height:1.8}.hero-art{background:linear-gradient(145deg,#542500,#a94d0c);color:#fff;border-radius:20px;padding:30px;text-align:center}.hero-art strong{display:block;font-size:23px;margin-bottom:8px}.section-title{text-align:center;padding:20px 10px}.section-title h2{margin:0 0 7px}.section-title p,.muted{color:var(--muted);font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{background:#fff;border:1px solid var(--line);padding:20px 10px;border-radius:15px;text-align:center;color:#99460d;font-weight:700;line-height:1.5}.tile span{display:block;font-size:25px;margin-bottom:6px}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin:20px 0}.plan{background:#fff;border:1px solid #f0e3d7;border-radius:22px;overflow:hidden;padding:0;box-shadow:0 10px 30px rgba(70,40,20,.07);display:flex;flex-direction:column;text-align:left}.plan-head{padding:24px 22px 20px;border-bottom:1px solid #f3ebe3}.plan-icon{width:40px;height:40px;border-radius:10px;background:#fff0e3;color:#f47716;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:15px}.plan h3{font-size:17px;margin:0 0 10px;color:#352317}.price{font-size:36px;font-weight:900;color:#2b1204;line-height:1;margin-bottom:7px}.price sup{font-size:17px;margin-right:2px}.duration{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#947d6b}.plan-body{padding:20px 22px 23px;display:flex;flex-direction:column;flex:1}.plan ul{list-style:none;padding:0;margin:0 0 20px;color:#514237;line-height:1.6;font-size:13px;flex:1}.plan li{margin:0 0 9px;display:flex;gap:9px;align-items:flex-start}.plan li:before{content:"✓";color:#b9783d;font-weight:900}.plan button{width:100%;border-radius:30px;padding:13px 15px;background:#fff;color:#352317;border:1px solid #e8ded4}.plan.popular{border:1px solid #c88940;box-shadow:0 15px 35px rgba(70,40,20,.15)}.plan.popular .plan-head{background:linear-gradient(135deg,#4a230b,#2b1204);border:0}.plan.popular .plan-head h3,.plan.popular .price{color:#fff}.plan.popular .duration{color:#d4b8a3}.plan.popular .plan-icon{background:#754015;color:#ffb15c}.plan.popular .plan-body{background:#fff}.plan.popular button{background:linear-gradient(90deg,#ff9800,#f47716);color:#2b1204;border:0;font-weight:800}.popular-tag{float:right;background:#ffae00;color:#402000;font-size:9px;letter-spacing:.8px;font-weight:900;padding:6px 10px;border-radius:20px;margin-top:-2px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #70401a0a}.panel{margin:18px 0}.panel h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #e8d9cb;border-radius:10px;background:#fffdfb;color:var(--ink)}textarea{min-height:90px;resize:vertical}.message{padding:12px;border-radius:10px;margin:10px 0;font-size:14px}.ok{background:#e4f8eb;color:#176b36}.err{background:#ffe9e9;color:#a83232}.info{background:#fff1df;color:#784319}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff7ef;border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;font-size:22px;margin-top:6px}.request{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;background:#fffaf6}.status{display:inline-block;border-radius:30px;padding:5px 10px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}.approved{background:#dcf6e5;color:#176b36}.rejected{background:#ffe2e2;color:#a83232}.footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;line-height:1.7}.tiny{font-size:11px;color:var(--muted)}.linkbtn{border:0;background:none;color:#b9540c;text-decoration:underline;padding:5px;cursor:pointer}
@@ -18,14 +18,14 @@
 <header class="topbar">
  <a class="brand" href="#home"><div class="logo">AS</div><div><b>ASMitra<span>.in</span></b><small>PAN SERVICE PARTNER PORTAL</small></div></a>
  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
- <div class="actions"><button class="secondary" id="navLogin">Login</button><button id="navRegister">Register</button></div>
+ <div class="actions"><button class="secondary" id="navLogin">Login</button><button id="navRegister" type="button">Register</button></div>
 </header>
 
 <main class="wrap">
 <section id="home" class="hero">
  <div><h1>Welcome to ASMitra Partner Portal</h1>
  <p>Partner registration और PAN service support के लिए सरल पोर्टल। Account बनाने के बाद email verify करें और admin approval status देखें।</p>
- <button id="heroRegister">Become a Partner</button> <button class="secondary" id="heroLogin">Partner Login</button></div>
+ <button id="heroRegister" type="button">Become a Partner</button> <button class="secondary" id="heroLogin">Partner Login</button></div>
  <div class="hero-art"><strong>PARTNER PORTAL</strong><span>Simple • Secure • Support</span></div>
 </section>
 
@@ -70,7 +70,7 @@
  </div>
  <div id="registerCard" class="hidden">
   <div class="formgrid"><input id="regName" placeholder="पूरा नाम" autocomplete="name"><input id="regMobile" placeholder="मोबाइल नंबर" inputmode="numeric" maxlength="10"><input id="regEmail" type="email" placeholder="Email Address" autocomplete="email"><input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)" autocomplete="new-password"></div>
-  <label class="muted">Partner Plan</label><select id="regPlan"><option>Retailer</option><option>Distributor</option><option>Master Distributor</option></select>
+  <label class="muted">Partner Plan</label><select id="regPlan"><option>Retailer</option><option>Distributor</option><option>Super Distributor</option></select>
   <button id="registerBtn">Create Account</button>
   <p class="muted">पहले से अकाउंट है? <button class="linkbtn" id="toLogin">Login करें</button></p>
  </div>
@@ -142,6 +142,15 @@ $("toRegister").onclick=()=>setAuthMode("register");
 $("toLogin").onclick=$("backLogin").onclick=()=>setAuthMode("login");
 $("forgotBtn").onclick=()=>setAuthMode("reset");
 document.querySelectorAll(".choosePlan").forEach(btn=>btn.onclick=()=>{openAuth("register");$("regPlan").value=btn.dataset.plan;});
+// Reliable registration buttons: reveal the form and move it into view.
+["navRegister","heroRegister"].forEach(id=>{
+ const button=$(id);
+ if(button) button.addEventListener("click",()=>{
+  $("auth").classList.remove("hidden");
+  setAuthMode("register");
+  $("auth").scrollIntoView({behavior:"smooth",block:"start"});
+ });
+});
 $("registerBtn").onclick=async()=>{
  if(!ready())return;
  const name=$("regName").value.trim(),mobile=$("regMobile").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,plan=$("regPlan").value;
@@ -180,5 +189,4 @@ async function loadDashboard(user){
  if(error){showMessage("Profile load नहीं हुआ: "+error.message,"error","approvalInfo");}
  const role=profile?.role||"partner";$("accountRole").textContent=role==="admin"?"Administrator":"Partner";
  if(role==="admin"){ $("adminPanel").classList.remove("hidden");$("approvalInfo").textContent="Admin access enabled.";await loadAdmin();return; }
- const {data:req}=await db.from("partner_requests").select("partner_code,plan,status").eq("user_id",user.id).maybeSingle();
- if(req){$("partnerId").textContent=req.partner_code||"Pending";$("partnerPlan").textContent=req.plan||"Retailer";const status=(req.status||"pending").toLowerCase();$("partnerStatus").textContent=status.toUpperCase();$("partnerStatus").className="status "+(status==="approved"?"approved":status==="rejected"?"rejected":"");$("approvalInfo").textContent=status==="appro
+ const {data:req}=await db.from("partner_requests").select("partner_code,plan,status").eq("user_id",user.id).m
