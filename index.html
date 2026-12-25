@@ -8,8 +8,8 @@
 <meta name="description" content="ASMitra independent PAN service partner portal">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
-:root{--orange:#f47716;--orange2:#d85e08;--cream:#fff8f1;--ink:#352317;--muted:#806f62;--line:#f0e2d5;--green:#16834a;--red:#b83232;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;background:var(--orange);color:white;padding:12px 17px;font-weight:700;cursor:pointer}button:hover{background:var(--orange2)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#fff0e3;color:#a84b0b;border:1px solid var(--line)}.danger{background:var(--red)}.hidden{display:none!important}.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(4%,calc((100% - 1120px)/2));box-shadow:0 3px 18px #00000008}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.logo{background:#064b91;color:#fff;padding:9px;border-radius:9px;font-weight:900}.brand b{font-size:19px}.brand b span{color:var(--orange)}.brand small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}nav{display:flex;gap:17px;align-items:center}nav a{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}.actions{display:flex;gap:7px}.wrap{max-width:1120px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;padding:45px 30px;margin:18px 0 28px;background:linear-gradient(135deg,#fff,#fff0e2);border:1px solid var(--line);border-radius:22px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 12px}.hero p{color:var(--muted);line-height:1.8}.hero-art{background:linear-gradient(145deg,#542500,#a94d0c);color:#fff;border-radius:20px;padding:30px;text-align:center}.hero-art strong{display:block;font-size:23px;margin-bottom:8px}.section-title{text-align:center;padding:20px 10px}.section-title h2{margin:0 0 7px}.section-title p,.muted{color:var(--muted);font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{background:#fff;border:1px solid var(--line);padding:20px 10px;border-radius:15px;text-align:center;color:#99460d;font-weight:700;line-height:1.5}.tile span{display:block;font-size:25px;margin-bottom:6px}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin:20px 0}.plan{background:#fff;border:1px solid #f0e3d7;border-radius:22px;overflow:hidden;padding:0;box-shadow:0 10px 30px rgba(70,40,20,.07);display:flex;flex-direction:column;text-align:left}.plan-head{padding:24px 22px 20px;border-bottom:1px solid #f3ebe3}.plan-icon{width:40px;height:40px;border-radius:10px;background:#fff0e3;color:#f47716;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:15px}.plan h3{font-size:17px;margin:0 0 10px;color:#352317}.price{font-size:36px;font-weight:900;color:#2b1204;line-height:1;margin-bottom:7px}.price sup{font-size:17px;margin-right:2px}.duration{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#947d6b}.plan-body{padding:20px 22px 23px;display:flex;flex-direction:column;flex:1}.plan ul{list-style:none;padding:0;margin:0 0 20px;color:#514237;line-height:1.6;font-size:13px;flex:1}.plan li{margin:0 0 9px;display:flex;gap:9px;align-items:flex-start}.plan li:before{content:"✓";color:#b9783d;font-weight:900}.plan button{width:100%;border-radius:30px;padding:13px 15px;background:#fff;color:#352317;border:1px solid #e8ded4}.plan.popular{border:1px solid #c88940;box-shadow:0 15px 35px rgba(70,40,20,.15)}.plan.popular .plan-head{background:linear-gradient(135deg,#4a230b,#2b1204);border:0}.plan.popular .plan-head h3,.plan.popular .price{color:#fff}.plan.popular .duration{color:#d4b8a3}.plan.popular .plan-icon{background:#754015;color:#ffb15c}.plan.popular .plan-body{background:#fff}.plan.popular button{background:linear-gradient(90deg,#ff9800,#f47716);color:#2b1204;border:0;font-weight:800}.popular-tag{float:right;background:#ffae00;color:#402000;font-size:9px;letter-spacing:.8px;font-weight:900;padding:6px 10px;border-radius:20px;margin-top:-2px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #70401a0a}.panel{margin:18px 0}.panel h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #e8d9cb;border-radius:10px;background:#fffdfb;color:var(--ink)}textarea{min-height:90px;resize:vertical}.message{padding:12px;border-radius:10px;margin:10px 0;font-size:14px}.ok{background:#e4f8eb;color:#176b36}.err{background:#ffe9e9;color:#a83232}.info{background:#fff1df;color:#784319}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff7ef;border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;font-size:22px;margin-top:6px}.request{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;background:#fffaf6}.status{display:inline-block;border-radius:30px;padding:5px 10px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}.approved{background:#dcf6e5;color:#176b36}.rejected{background:#ffe2e2;color:#a83232}.footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;line-height:1.7}.tiny{font-size:11px;color:var(--muted)}.linkbtn{border:0;background:none;color:#b9540c;text-decoration:underline;padding:5px;cursor:pointer}
+:root{--orange:#f47716;--orange2:#d85e08;--cream:#fff8f1;--ink:#352317;--muted:#806f62;--line:#f0e2d5;--green:#16834a;--red:#b83232}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{border:0;border-radius:11px;background:var(--orange);color:white;padding:12px 17px;font-weight:700;cursor:pointer}button:hover{background:var(--orange2)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#fff0e3;color:#a84b0b;border:1px solid var(--line)}.danger{background:var(--red)}.success{background:var(--green)}.hidden{display:none!important}.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(4%,calc((100% - 1120px)/2));box-shadow:0 3px 18px #00000008}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.logo{background:#064b91;color:#fff;padding:9px;border-radius:9px;font-weight:900}.brand b{font-size:19px}.brand b span{color:var(--orange)}.brand small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}nav{display:flex;gap:17px;align-items:center}nav a{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}.actions{display:flex;gap:7px}.wrap{max-width:1120px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;padding:45px 30px;margin:18px 0 28px;background:linear-gradient(135deg,#fff,#fff0e2);border:1px solid var(--line);border-radius:22px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 12px}.hero p{color:var(--muted);line-height:1.8}.hero-art{background:linear-gradient(145deg,#542500,#a94d0c);color:#fff;border-radius:20px;padding:30px;text-align:center}.hero-art strong{display:block;font-size:23px;margin-bottom:8px}.section-title{text-align:center;padding:20px 10px}.section-title h2{margin:0 0 7px}.section-title p,.muted{color:var(--muted);font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{background:#fff;border:1px solid var(--line);padding:20px 10px;border-radius:15px;text-align:center;color:#99460d;font-weight:700;line-height:1.5}.tile span{display:block;font-size:25px;margin-bottom:6px}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin:20px 0}.plan{background:#fff;border:1px solid #f0e3d7;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}.plan-head{padding:24px 22px 20px;border-bottom:1px solid #f3ebe3}.plan-icon{width:40px;height:40px;border-radius:10px;background:#fff0e3;color:#f47716;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:15px}.plan h3{font-size:17px;margin:0 0 10px}.price{font-size:36px;font-weight:900;color:#2b1204;line-height:1;margin-bottom:7px}.price sup{font-size:17px;margin-right:2px}.duration{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#947d6b}.plan-body{padding:20px 22px 23px;display:flex;flex-direction:column;flex:1}.plan ul{list-style:none;padding:0;margin:0 0 20px;color:#514237;line-height:1.6;font-size:13px;flex:1}.plan li{margin:0 0 9px}.plan li:before{content:"✓";color:#b9783d;font-weight:900;margin-right:9px}.plan button{width:100%;border-radius:30px;padding:13px 15px;background:#fff;color:#352317;border:1px solid #e8ded4}.plan.popular{border:1px solid #c88940;box-shadow:0 15px 35px rgba(70,40,20,.15)}.plan.popular .plan-head{background:linear-gradient(135deg,#4a230b,#2b1204);border:0}.plan.popular .plan-head h3,.plan.popular .price{color:#fff}.plan.popular .duration{color:#d4b8a3}.plan.popular .plan-icon{background:#754015;color:#ffb15c}.plan.popular button{background:linear-gradient(90deg,#ff9800,#f47716);color:#2b1204;border:0}.popular-tag{float:right;background:#ffae00;color:#402000;font-size:9px;padding:6px 10px;border-radius:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #70401a0a;margin:18px 0}.panel h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}input,select{width:100%;padding:13px;margin:6px 0;border:1px solid #e8d9cb;border-radius:10px;background:#fffdfb;color:var(--ink)}.message{padding:12px;border-radius:10px;margin:10px 0;font-size:14px;line-height:1.5}.ok{background:#e4f8eb;color:#176b36}.err{background:#ffe9e9;color:#a83232}.info{background:#fff1df;color:#784319}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff7ef;border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;font-size:22px;margin-top:6px}.request{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;background:#fffaf6}.request p{overflow-wrap:anywhere}.status{display:inline-block;border-radius:30px;padding:5px 10px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}.approved{background:#dcf6e5;color:#176b36}.rejected{background:#ffe2e2;color:#a83232}.footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;line-height:1.7}.tiny{font-size:11px;color:var(--muted)}.linkbtn{border:0;background:none;color:#b9540c;text-decoration:underline;padding:5px;cursor:pointer}
 @media(max-width:760px){.topbar{flex-wrap:wrap;padding:10px 12px}.topbar nav{order:3;width:100%;overflow:auto;padding:7px 0}.hero{grid-template-columns:1fr;padding:25px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:1fr;max-width:360px;margin:20px auto;gap:16px}.wrap{padding:12px}.statgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.formgrid{grid-template-columns:1fr}.actions button{padding:9px 11px;font-size:12px}.hero h1{font-size:29px}}
 </style>
@@ -18,194 +18,139 @@
 <header class="topbar">
  <a class="brand" href="#home"><div class="logo">AS</div><div><b>ASMitra<span>.in</span></b><small>PAN SERVICE PARTNER PORTAL</small></div></a>
  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
- <div class="actions"><button class="secondary" id="navLogin">Login</button><button id="navRegister" type="button" onclick="openRegistration()">Register</button></div>
+ <div class="actions"><button class="secondary" id="navLogin" type="button">Login</button><button id="navRegister" type="button">Register</button></div>
 </header>
-
 <main class="wrap">
 <section id="home" class="hero">
- <div><h1>Welcome to ASMitra Partner Portal</h1>
- <p>Partner registration और PAN service support के लिए सरल पोर्टल। Account बनाने के बाद email verify करें और admin approval status देखें।</p>
- <button id="heroRegister" type="button" onclick="openRegistration()">Become a Partner</button> <button class="secondary" id="heroLogin">Partner Login</button></div>
+ <div><h1>Welcome to ASMitra Partner Portal</h1><p>Partner registration और PAN service support के लिए सरल पोर्टल। Account बनाने के बाद email verify करें और admin approval status देखें।</p><button id="heroRegister" type="button">Become a Partner</button> <button class="secondary" id="heroLogin" type="button">Partner Login</button></div>
  <div class="hero-art"><strong>PARTNER PORTAL</strong><span>Simple • Secure • Support</span></div>
 </section>
-
-<section id="services">
- <div class="section-title"><h2>Our Services</h2><p>Partner dashboard में उपलब्ध service sections</p></div>
- <div class="grid">
-  <div class="tile"><span>📝</span>PAN Apply</div><div class="tile"><span>✏️</span>PAN Correction</div>
-  <div class="tile"><span>🔎</span>PAN Status</div><div class="tile"><span>🪪</span>e-KYC PAN</div>
-  <div class="tile"><span>✍️</span>e-Sign PAN</div><div class="tile"><span>🏢</span>UTI PAN</div>
-  <div class="tile"><span>🔍</span>Find PAN</div><div class="tile"><span>💳</span>Wallet / Add Money</div>
-  <div class="tile"><span>💰</span>Commission</div><div class="tile"><span>📊</span>Reports</div>
-  <div class="tile"><span>📁</span>Application History</div><div class="tile"><span>🎧</span>Raise Complaint</div>
- </div>
-</section>
-
-<section id="plans">
- <div class="section-title"><h2>Choose Your Partner Plan</h2><p>Registration के समय अपना account type चुनें</p></div>
- <div class="plans">
-  <article class="plan">
-   <div class="plan-head"><div class="plan-icon">👤</div><h3>Retailer</h3><div class="price"><sup>₹</sup>99</div><div class="duration">LIFETIME</div></div>
-   <div class="plan-body"><ul><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Retailer" onclick="openRegistration('Retailer')">Register as Retailer</button></div>
-  </article>
-  <article class="plan popular">
-   <div class="plan-head"><span class="popular-tag">MOST POPULAR</span><div class="plan-icon">👥</div><h3>Distributor</h3><div class="price"><sup>₹</sup>199</div><div class="duration">LIFETIME</div></div>
-   <div class="plan-body"><ul><li>Unlimited retailers</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Distributor" onclick="openRegistration('Distributor')">Register as Distributor</button></div>
-  </article>
-  <article class="plan">
-   <div class="plan-head"><div class="plan-icon">🚀</div><h3>Super Distributor</h3><div class="price"><sup>₹</sup>299</div><div class="duration">LIFETIME</div></div>
-   <div class="plan-body"><ul><li>Create Distributor / RT</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Super Distributor" onclick="openRegistration('Super Distributor')">Register as Super Distributor</button></div>
-  </article>
- </div>
- <p class="tiny">नोट: ASMitra एक स्वतंत्र सेवा पोर्टल है। यह NSDL/UTIITSL की आधिकारिक वेबसाइट नहीं है। किसी भी सरकारी/अधिकृत सेवा का दावा तभी करें जब आपके पास संबंधित अनुमति हो।</p>
-</section>
+<section id="services"><div class="section-title"><h2>Our Services</h2><p>Partner dashboard में उपलब्ध service sections</p></div><div class="grid">
+<div class="tile"><span>📝</span>PAN Apply</div><div class="tile"><span>✏️</span>PAN Correction</div><div class="tile"><span>🔎</span>PAN Status</div><div class="tile"><span>🪪</span>e-KYC PAN</div><div class="tile"><span>✍️</span>e-Sign PAN</div><div class="tile"><span>🏢</span>UTI PAN</div><div class="tile"><span>🔍</span>Find PAN</div><div class="tile"><span>💳</span>Wallet / Add Money</div><div class="tile"><span>💰</span>Commission</div><div class="tile"><span>📊</span>Reports</div><div class="tile"><span>📁</span>Application History</div><div class="tile"><span>🎧</span>Raise Complaint</div>
+</div></section>
+<section id="plans"><div class="section-title"><h2>Choose Your Partner Plan</h2><p>Registration के समय अपना account type चुनें</p></div><div class="plans">
+<article class="plan"><div class="plan-head"><div class="plan-icon">👤</div><h3>Retailer</h3><div class="price"><sup>₹</sup>99</div><div class="duration">LIFETIME</div></div><div class="plan-body"><ul><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Retailer" type="button">Register as Retailer</button></div></article>
+<article class="plan popular"><div class="plan-head"><span class="popular-tag">MOST POPULAR</span><div class="plan-icon">👥</div><h3>Distributor</h3><div class="price"><sup>₹</sup>199</div><div class="duration">LIFETIME</div></div><div class="plan-body"><ul><li>Unlimited retailers</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Distributor" type="button">Register as Distributor</button></div></article>
+<article class="plan"><div class="plan-head"><div class="plan-icon">🚀</div><h3>Super Distributor</h3><div class="price"><sup>₹</sup>299</div><div class="duration">LIFETIME</div></div><div class="plan-body"><ul><li>Create Distributor / RT</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Super Distributor" type="button">Register as Super Distributor</button></div></article>
+</div><p class="tiny">नोट: ASMitra एक स्वतंत्र सेवा पोर्टल है। यह NSDL/UTIITSL की आधिकारिक वेबसाइट नहीं है। वास्तविक PAN सेवाओं के लिए अधिकृत अनुमति और provider integration जरूरी है।</p></section>
 
 <section id="auth" class="panel hidden">
- <div class="row"><h2 id="authHeading">Partner Login</h2><button class="secondary" id="closeAuth">Close</button></div>
- <div id="loginCard">
-  <input id="loginEmail" type="email" placeholder="Email Address" autocomplete="email">
-  <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-  <button id="loginBtn">Login</button> <button class="linkbtn" id="forgotBtn">Forgot Password?</button>
-  <p class="muted">नया अकाउंट? <button class="linkbtn" id="toRegister">Register करें</button></p>
- </div>
- <div id="registerCard" class="hidden">
-  <div class="formgrid"><input id="regName" placeholder="पूरा नाम" autocomplete="name"><input id="regMobile" placeholder="मोबाइल नंबर" inputmode="numeric" maxlength="10"><input id="regEmail" type="email" placeholder="Gmail Address" autocomplete="email"><input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)" autocomplete="new-password"></div>
-  <label class="muted">Partner Plan</label><select id="regPlan"><option>Retailer</option><option>Distributor</option><option>Super Distributor</option></select>
-  <button id="sendEmailOtpBtn" type="button">Send Gmail OTP</button>
-  <div id="emailOtpArea" class="hidden">
-   <p class="muted">आपके Gmail पर आया 6 अंकों का OTP यहाँ भरें।</p>
-   <input id="emailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 Digit Gmail OTP">
-   <button id="verifyEmailOtpBtn" type="button">Verify OTP & Create Account</button>
-   <button id="resendEmailOtpBtn" class="secondary" type="button">Resend OTP</button>
-  </div>
-  <p class="muted">पहले से अकाउंट है? <button class="linkbtn" id="toLogin">Login करें</button></p>
- </div>
- <div id="resetCard" class="hidden">
-  <p class="muted">आपके ईमेल पर password reset link भेजा जाएगा।</p><input id="resetEmail" type="email" placeholder="Registered Email">
-  <button id="sendResetBtn">Send Reset Link</button>
-  <div id="newPasswordArea" class="hidden"><input id="newPassword" type="password" placeholder="नया Password (कम से कम 6 अक्षर)"><button id="saveNewPasswordBtn">नया Password सेव करें</button></div>
-  <button class="secondary" id="backLogin">Back to Login</button>
- </div>
- <div id="authMessage" aria-live="polite"></div>
+<div class="row"><h2 id="authHeading">Partner Login</h2><button class="secondary" id="closeAuth" type="button">Close</button></div>
+<div id="loginCard"><input id="loginEmail" type="email" placeholder="Email Address" autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password"><button id="loginBtn" type="button">Login</button> <button class="linkbtn" id="forgotBtn" type="button">Forgot Password?</button><p class="muted">नया अकाउंट? <button class="linkbtn" id="toRegister" type="button">Register करें</button></p></div>
+<div id="registerCard" class="hidden"><div class="formgrid"><input id="regName" placeholder="पूरा नाम" autocomplete="name"><input id="regMobile" placeholder="मोबाइल नंबर" inputmode="numeric" maxlength="10"><input id="regEmail" type="email" placeholder="Gmail Address" autocomplete="email"><input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)" autocomplete="new-password"></div><label class="muted" for="regPlan">Partner Plan</label><select id="regPlan"><option>Retailer</option><option>Distributor</option><option>Super Distributor</option></select><button id="registerBtn" type="button">Create Partner Account</button><p class="muted">Account बनाने के बाद Gmail verification link खोलें। यदि email confirmation चालू है तो पुष्टि के बाद Login करें।</p><p class="muted">पहले से अकाउंट है? <button class="linkbtn" id="toLogin" type="button">Login करें</button></p></div>
+<div id="resetCard" class="hidden"><p class="muted">आपके ईमेल पर password reset link भेजा जाएगा।</p><input id="resetEmail" type="email" placeholder="Registered Email"><button id="sendResetBtn" type="button">Send Reset Link</button><div id="newPasswordArea" class="hidden"><input id="newPassword" type="password" placeholder="नया Password (कम से कम 6 अक्षर)"><button id="saveNewPasswordBtn" type="button">नया Password सेव करें</button></div><button class="secondary" id="backLogin" type="button">Back to Login</button></div>
+<div id="authMessage" aria-live="polite"></div>
 </section>
 
 <section id="dashboard" class="hidden">
- <div class="panel">
-  <div class="row"><div><h2 id="welcome">Welcome Partner</h2><div class="muted" id="userInfo"></div></div><button class="danger" id="logoutBtn">Logout</button></div>
-  <div class="info" id="approvalInfo">आपका अकाउंट approval की प्रतीक्षा में है।</div>
-  <div class="statgrid"><div class="stat">Account Role<b id="accountRole">Partner</b></div><div class="stat">Partner ID<b id="partnerId">Pending</b></div><div class="stat">Wallet Balance<b id="walletBalance">₹0</b></div></div>
-  <p>Plan: <b id="partnerPlan">Retailer</b> &nbsp; Status: <span class="status" id="partnerStatus">PENDING</span></p>
- </div>
- <div class="panel hidden" id="partnerPanel"><h2>Partner Services</h2><div class="grid">
-  <div class="tile">📝<br>PAN Apply</div><div class="tile">✏️<br>PAN Correction</div><div class="tile">🔎<br>PAN Status</div><div class="tile">💳<br>Wallet / Add Money</div><div class="tile">💰<br>Commission</div><div class="tile">📊<br>Reports</div><div class="tile">📁<br>Application History</div><div class="tile">🎧<br>Raise Complaint</div>
- </div><p class="muted">इन sections को वास्तविक PAN provider/API और payment gateway से जोड़ना बाकी है।</p></div>
- <div class="panel hidden" id="adminPanel"><div class="row"><h2>Admin Panel</h2><button class="secondary" id="refreshAdmin">Refresh</button></div>
-  <div class="statgrid"><div class="stat">Total<b id="totalRequests">0</b></div><div class="stat">Pending<b id="pendingRequests">0</b></div><div class="stat">Approved<b id="approvedRequests">0</b></div></div><div id="requestsList"></div>
- </div>
+<div class="panel"><div class="row"><div><h2 id="welcome">Welcome Partner</h2><div class="muted" id="userInfo"></div></div><button class="danger" id="logoutBtn" type="button">Logout</button></div><div class="info message" id="approvalInfo">आपका अकाउंट approval की प्रतीक्षा में है।</div><div class="statgrid"><div class="stat">Account Role<b id="accountRole">Partner</b></div><div class="stat">Partner ID<b id="partnerId">Pending</b></div><div class="stat">Wallet Balance<b id="walletBalance">₹0</b></div></div><p>Plan: <b id="partnerPlan">Retailer</b> &nbsp; Status: <span class="status" id="partnerStatus">PENDING</span></p></div>
+<div class="panel hidden" id="partnerPanel"><h2>Partner Services</h2><div class="grid"><div class="tile">📝<br>PAN Apply</div><div class="tile">✏️<br>PAN Correction</div><div class="tile">🔎<br>PAN Status</div><div class="tile">💳<br>Wallet / Add Money</div><div class="tile">💰<br>Commission</div><div class="tile">📊<br>Reports</div><div class="tile">📁<br>Application History</div><div class="tile">🎧<br>Raise Complaint</div></div><p class="muted">इन sections को वास्तविक PAN provider/API और payment gateway से जोड़ना बाकी है।</p></div>
+<div class="panel hidden" id="adminPanel"><div class="row"><h2>Admin Panel</h2><button class="secondary" id="refreshAdmin" type="button">Refresh</button></div><div class="statgrid"><div class="stat">Total<b id="totalRequests">0</b></div><div class="stat">Pending<b id="pendingRequests">0</b></div><div class="stat">Approved<b id="approvedRequests">0</b></div></div><div id="requestsList"></div></div>
 </section>
-
 <section id="about" class="panel"><h2>About ASMitra</h2><p class="muted">ASMitra एक स्वतंत्र partner support portal है। सरकारी PAN आवेदन/सुधार सेवाएँ केवल संबंधित अधिकृत माध्यम से ही पूरी की जानी चाहिए।</p></section>
 <section id="contact" class="panel"><h2>Contact</h2><p class="muted">Support के लिए अपना आधिकारिक संपर्क नंबर और ईमेल यहाँ जोड़ें।</p></section>
 </main>
 <footer class="footer">© <span id="year"></span> ASMitra.in. All rights reserved.<br>Independent service partner portal — not an official government website.</footer>
 
 <script>
-/* ===== जरूरी सेटिंग: Supabase Project URL और anon/public key भरें ===== */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
-
+"use strict";
+/* Supabase project settings */
+const SUPABASE_URL = "https://ztvzgfaflahwbedgrlyn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
+const SITE_URL = "https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
-let db = null, currentUser = null;
+let db = null, currentUser = null, currentProfile = null;
 
-function showMessage(text, type="info", target="authMessage") {
- const el = $(target); el.className = "message " + (type==="success"?"ok":type==="error"?"err":"info");
- el.textContent = text; el.classList.remove("hidden");
+function showMessage(text,type="info"){
+ const el=$("authMessage");el.className="message "+(type==="success"?"ok":type==="error"?"err":"info");el.textContent=text;
 }
-function clearMessage(){ $("authMessage").textContent=""; $("authMessage").className=""; }
-function openAuth(mode="login") {
- $("auth").classList.remove("hidden"); $("dashboard").classList.add("hidden");
- setAuthMode(mode); $("auth").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function setAuthMode(mode) {
- ["loginCard","registerCard","resetCard"].forEach(id=>$(id).classList.add("hidden"));
- $(mode+"Card").classList.remove("hidden");
- $("authHeading").textContent = mode==="login"?"Partner Login":mode==="register"?"Partner Registration":"Reset Password";
- clearMessage();
-}
-function ready() {
- if (!window.supabase) { showMessage("Supabase library load नहीं हुई। Internet connection जाँचें।","error"); return false; }
- if (SUPABASE_URL.includes("YOUR_") || SUPABASE_ANON_KEY.includes("YOUR_")) {
-  showMessage("पहले कोड में अपना Supabase Project URL और anon/public key भरें।","error"); return false;
- }
- if (!db) db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function clearMessage(){$("authMessage").textContent="";$("authMessage").className="";}
+function ready(){
+ if(!window.supabase||!window.supabase.createClient){showMessage("Supabase library load नहीं हुई। Internet जाँचकर पेज refresh करें।","error");return false;}
+ if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  return true;
 }
-$("navLogin").onclick=$("heroLogin").onclick=()=>openAuth("login");
-$("navRegister").onclick=$("heroRegister").onclick=()=>openAuth("register");
-$("closeAuth").onclick=()=>$("auth").classList.add("hidden");
-$("toRegister").onclick=()=>setAuthMode("register");
-$("toLogin").onclick=$("backLogin").onclick=()=>setAuthMode("login");
-$("forgotBtn").onclick=()=>setAuthMode("reset");
-document.querySelectorAll(".choosePlan").forEach(btn=>btn.onclick=()=>{openAuth("register");$("regPlan").value=btn.dataset.plan;});
-// Reliable registration buttons: reveal the form and move it into view.
-["navRegister","heroRegister"].forEach(id=>{
- const button=$(id);
- if(button) button.addEventListener("click",()=>{
-  $("auth").classList.remove("hidden");
-  setAuthMode("register");
-  $("auth").scrollIntoView({behavior:"smooth",block:"start"});
- });
-});
-let pendingOtpEmail = "";
-async function sendRegistrationOtp() {
- if(!ready()) return;
- const name=$("regName").value.trim();
- const mobile=$("regMobile").value.trim();
- const email=$("regEmail").value.trim().toLowerCase();
- const password=$("regPassword").value;
- const plan=$("regPlan").value;
- if(!name||!email||!password||mobile.length!==10||!/^\d{10}$/.test(mobile)){
-  showMessage("नाम, सही 10 अंकों का मोबाइल, Gmail और Password भरें।","error");return;
- }
- if(!/^[^\s@]+@gmail\.com$/i.test(email)){
-  showMessage("कृपया @gmail.com वाला सही Gmail Address भरें।","error");return;
- }
- if(password.length<6){showMessage("Password कम से कम 6 अक्षर का होना चाहिए।","error");return;}
- $("sendEmailOtpBtn").disabled=true;
- const {error}=await db.auth.signInWithOtp({
-  email,
-  options:{shouldCreateUser:true,data:{full_name:name,mobile,plan}}
- });
- $("sendEmailOtpBtn").disabled=false;
- if(error){showMessage("OTP भेजा नहीं जा सका: "+error.message,"error");return;}
- pendingOtpEmail=email;
- $("emailOtpArea").classList.remove("hidden");
- $("regEmail").readOnly=true;
- showMessage("6 अंकों का OTP आपके Gmail पर भेज दिया गया है। Inbox और Spam folder जाँचें।","success");
+function setAuthMode(mode){
+ ["loginCard","registerCard","resetCard"].forEach(id=>$(id).classList.add("hidden"));
+ $(mode+"Card").classList.remove("hidden");
+ $("authHeading").textContent=mode==="login"?"Partner Login":mode==="register"?"Partner Registration":"Reset Password";
+ clearMessage();
 }
-$("sendEmailOtpBtn").onclick=sendRegistrationOtp;
-$("resendEmailOtpBtn").onclick=sendRegistrationOtp;
-$("verifyEmailOtpBtn").onclick=async()=>{
+function openAuth(mode="login"){
+ $("auth").classList.remove("hidden");$("dashboard").classList.add("hidden");
+ setAuthMode(mode);$("auth").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openRegistration(plan){
+ openAuth("register");
+ if(plan)$("regPlan").value=plan;
+}
+$("navLogin").addEventListener("click",()=>openAuth("login"));
+$("heroLogin").addEventListener("click",()=>openAuth("login"));
+$("navRegister").addEventListener("click",()=>openRegistration());
+$("heroRegister").addEventListener("click",()=>openRegistration());
+$("closeAuth").addEventListener("click",()=>$("auth").classList.add("hidden"));
+$("toRegister").addEventListener("click",()=>openRegistration());
+$("toLogin").addEventListener("click",()=>setAuthMode("login"));
+$("backLogin").addEventListener("click",()=>setAuthMode("login"));
+$("forgotBtn").addEventListener("click",()=>setAuthMode("reset"));
+document.querySelectorAll(".choosePlan").forEach(btn=>btn.addEventListener("click",()=>openRegistration(btn.dataset.plan)));
+
+async function register(){
  if(!ready())return;
- const email=$("regEmail").value.trim().toLowerCase();
- const token=$("emailOtp").value.trim();
- if(!pendingOtpEmail||email!==pendingOtpEmail){showMessage("पहले Gmail OTP भेजें।","error");return;}
- if(!/^\d{6}$/.test(token)){showMessage("6 अंकों का सही OTP भरें।","error");return;}
- $("verifyEmailOtpBtn").disabled=true;
- const {data,error}=await db.auth.verifyOtp({email,token,type:"email"});
- $("verifyEmailOtpBtn").disabled=false;
- if(error){showMessage("OTP गलत या expire हो गया है: "+error.message,"error");return;}
- pendingOtpEmail="";
- showMessage("Gmail सफलतापूर्वक verify हो गया। आपका अकाउंट बन गया है।","success");
- if(data.user) await loadDashboard(data.user);
-};
-$("loginBtn").onclick=async()=>{
- if(!ready())return;const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
- if(!email||!password){showMessage("Email और Password भरें।","error");return;}
- $("loginBtn").disabled=true;const {data,error}=await db.auth.signInWithPassword({email,password});$("loginBtn").disabled=false;
- if(error){showMessage(error.message,"error");return;} if(data.user)await loadDashboard(data.user);
-};
-$("saveNewPasswordBtn").onclick=async()=>{
- if(!ready())return;const password=$("newPassword").value;
- if(password.l
+ const name=$("regName").value.trim(),mobile=$("regMobile").value.trim(),email=$("regEmail").value.trim().toLowerCase(),password=$("regPassword").value,plan=$("regPlan").value;
+ if(!name)return showMessage("अपना पूरा नाम भरें।","error");
+ if(!/^[6-9][0-9]{9}$/.test(mobile))return showMessage("सही 10 अंकों का मोबाइल नंबर भरें।","error");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showMessage("सही Gmail / Email भरें।","error");
+ if(password.length<6)return showMessage("Password कम से कम 6 अक्षर का होना चाहिए।","error");
+ const btn=$("registerBtn");btn.disabled=true;btn.textContent="Account बनाया जा रहा है...";
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:SITE_URL,data:{full_name:name,mobile,plan}}});
+  if(error)throw error;
+  if(data.session&&data.user){
+   currentUser=data.user;
+   showMessage("Account बन गया है। Partner request की जानकारी database trigger से बननी चाहिए।","success");
+   await loadDashboard(data.user);
+  }else{
+   showMessage("Registration request भेज दी गई है। Gmail Inbox/Spam में verification email खोलकर Confirm करें। फिर Login करें।","success");
+  }
+ }catch(e){showMessage(e.message||"Registration नहीं हो पाया।","error");}
+ finally{btn.disabled=false;btn.textContent="Create Partner Account";}
+}
+$("registerBtn").addEventListener("click",register);
+
+async function login(){
+ if(!ready())return;
+ const email=$("loginEmail").value.trim().toLowerCase(),password=$("loginPassword").value;
+ if(!email||!password)return showMessage("Email और Password भरें।","error");
+ const btn=$("loginBtn");btn.disabled=true;btn.textContent="Login हो रहा है...";
+ try{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await loadDashboard(data.user);}
+ catch(e){showMessage(e.message||"Login नहीं हो पाया।","error");}
+ finally{btn.disabled=false;btn.textContent="Login";}
+}
+$("loginBtn").addEventListener("click",login);
+
+$("sendResetBtn").addEventListener("click",async()=>{
+ if(!ready())return;
+ const email=$("resetEmail").value.trim().toLowerCase();
+ if(!email)return showMessage("Registered Email भरें।","error");
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL});
+ if(error)showMessage(error.message,"error");else showMessage("Password reset link भेजने का अनुरोध किया गया है। Gmail Inbox/Spam चेक करें।","success");
+});
+$("saveNewPasswordBtn").addEventListener("click",async()=>{
+ if(!ready())return;
+ const password=$("newPassword").value;
+ if(password.length<6)return showMessage("Password कम से कम 6 अक्षर का होना चाहिए।","error");
+ const {error}=await db.auth.updateUser({password});
+ if(error)showMessage(error.message,"error");else showMessage("Password बदल गया। अब Login करें।","success");
+});
+
+async function loadDashboard(user){
+ if(!ready())return;
+ currentUser=user;
+ const {data:p,error}=await db.from("profiles").select("id,full_name,mobile,role").eq("id",user.id).maybeSingle();
+ if(error){showMessage("Profile पढ़ने में समस्या: "+error.message,"error");return;}
+ if(!p){showMessage("Profile नहीं मिली। Supabase में Auth signup trigger की जाँच जरूरी है।","error");return;}
+ currentProfile=p;
+ $("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");
+ $("welcome").textContent="Welco
