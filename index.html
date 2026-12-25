@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NSDL PAN PORTAL</title>
+<title>AKMitra.in - NSDL PAN PORTAL</title>
 <meta name="description" content="Independent PAN service partner portal">
 <script src="https://jsdelivr.net"></script>
 <style>
@@ -12,7 +12,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
 button,input,select{font:inherit}
-button{background:var(--orange);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:700;margin:5px 3px;cursor:pointer;transition:all 0.2s ease}
+button{background:var(--orange);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:700;margin:5px 3px;cursor:pointer;transition:opacity 0.2s}
 button:hover{opacity:0.92}
 button:disabled{opacity:.55;cursor:not-allowed}
 button.secondary{background:#fff0e3;color:#b9540c}
@@ -23,11 +23,11 @@ button.success{background:var(--green)}
 /* Header & Navbar */
 .topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 18px #00000008}
 .brand-box{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-badge{background:linear-gradient(135deg,#004aad,#e63946);color:#fff;font-weight:900;font-size:15px;padding:7px 9px;border-radius:10px;letter-spacing:0.5px}
+.brand-badge{background:linear-gradient(135deg,#004aad,#003366);color:#fff;font-weight:900;font-size:15px;padding:7px 9px;border-radius:8px;letter-spacing:0.5px}
 .brand-text{display:flex;flex-direction:column}
 .brand-title{font-size:19px;font-weight:900;color:#2b1204;line-height:1.1}
 .brand-title span{color:var(--orange)}
-.brand-sub{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:1px}
+.brand-sub{font-size:8px;font-weight:800;color:var(--muted);letter-spacing:1px}
 .topbar nav{display:flex;align-items:center;gap:20px}
 .topbar nav a{text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
 .topbar nav a:hover{color:var(--orange)}
@@ -60,7 +60,7 @@ input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f47716
 
 /* New AKMitra Style Plans Grid */
 .plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin:20px 0}
-.plan-card{background:#fff;border:1px solid #f0e3d7;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(70,40,20,0.06);display:flex;flex-direction:column;text-align:left;transition:transform .2s ease}
+.plan-card{background:#fff;border:1px solid #f0e3d7;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(70,40,20,0.06);display:flex;flex-direction:column;text-align:left;transition:transform 0.2s ease}
 .plan-card:hover{transform:translateY(-4px)}
 .plan-top{padding:26px 24px 22px;position:relative;border-bottom:1px solid #f3ebe3}
 .plan-icon{width:42px;height:42px;border-radius:10px;background:#fff2e6;color:#f47716;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
@@ -74,28 +74,28 @@ input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f47716
 .plan-features li{font-size:13.5px;color:#4a3b32;margin-bottom:11px;display:flex;align-items:center;gap:10px}
 .plan-features li::before{content:"✓";color:#c46b2b;font-weight:800;font-size:14px}
 
-.plan-btn{width:100%;padding:14px 20px;margin:0;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #e2d3c5;background:#fff;color:#2b1204}
+.plan-btn{width:100%;padding:14px 20px;margin:0;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #e2d3c5;background:#ffffff;color:#2b1204;transition:all 0.2s ease}
 .plan-btn:hover{background:#fff7ef;border-color:#f47716}
 
 /* Popular Plan (Distributor) */
 .plan-card.popular{border:1px solid #d58a37;box-shadow:0 15px 35px rgba(70,40,20,0.14)}
 .plan-card.popular .plan-top{background:linear-gradient(135deg,#4a230b,#2b1204);color:#fff;border-bottom:none}
 .plan-card.popular .plan-icon{background:rgba(255,255,255,0.14);color:#ff9d3b}
-.plan-card.popular .plan-title{color:#fff}
-.plan-card.popular .plan-price{color:#fff}
+.plan-card.popular .plan-title{color:#ffffff}
+.plan-card.popular .plan-price{color:#ffffff}
 .plan-card.popular .plan-duration{color:#d4b8a3}
-.popular-tag{position:absolute;top:24px;right:24px;background:#ff9d00;color:#2b1204;padding:6px 12px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:0.5px}
-.plan-card.popular .plan-btn{background:linear-gradient(90deg,#ff8800,#f46b0a);color:#fff;border:0;box-shadow:0 6px 18px rgba(244,119,22,0.35)}
+.popular-badge{position:absolute;top:24px;right:24px;background:#ff9d00;color:#2b1204;font-size:10px;font-weight:800;padding:6px 12px;border-radius:20px;letter-spacing:0.5px}
+.plan-card.popular .plan-btn{background:linear-gradient(90deg,#ff8800,#f46b0a);color:#ffffff;border:none;box-shadow:0 6px 18px rgba(244,119,22,0.35)}
 
-/* Messages & Dashboard */
+/* Alerts & Dashboard */
 .message{padding:13px;margin:12px 0;border-radius:10px;font-size:14px;overflow-wrap:anywhere}
 .error{background:#ffe9e9;color:#a83232}
 .successMsg{background:#e4f8eb;color:#176b36}
 .request{border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0;background:#fffaf6;overflow-wrap:anywhere}
 .request p{font-size:14px;line-height:1.5;margin:6px 0}
 .partner-id{font-weight:bold;color:#d76512}
-.status{display:inline-block;padding:6px 12px;border-radius:30px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold;text-transform:capitalize}
-.status.approved,.status.active{background:#dcf6e5;color:#176b36}
+.status{display:inline-block;padding:6px 12px;border-radius:30px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}
+.status.approved{background:#dcf6e5;color:#176b36}
 .status.rejected{background:#ffe2e2;color:#a83232}
 .muted{font-size:12px;color:var(--muted);line-height:1.7}
 .info-strip{background:#fff0e3;border:1px solid #f4ddc8;border-radius:14px;padding:14px;color:#75401b;font-size:13px;line-height:1.7}
@@ -106,7 +106,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;line-hei
  .topbar nav{order:3;width:100%;overflow-x:auto;gap:18px;padding:8px 0}
  .top-actions button{padding:9px 12px;font-size:12px}
  .hero{grid-template-columns:1fr;padding:28px 20px}
- .plans-grid{grid-template-columns:1fr;max-width:400px;margin:20px auto}
+ .plans-grid{grid-template-columns:1fr;max-width:400px;margin:auto}
  .container{padding:12px}
  .section-heading h2{font-size:24px}
 }
@@ -114,6 +114,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;line-hei
  .card{padding:18px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tile{font-size:12px;padding:15px 5px}
+ button{padding:12px;font-size:12px}
 }
 </style>
 </head>
@@ -121,15 +122,19 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;line-hei
 
 <header class="topbar">
   <a href="#home" class="brand-box">
-    <div class="brand-badge">PAN</div>
+    <div class="brand-badge">AK</div>
     <div class="brand-text">
-      <div class="brand-title">NSDL PAN <span>PORTAL</span></div>
+      <div class="brand-title">AKMitra<span>.in</span></div>
       <div class="brand-sub">PAN CARD SERVICES</div>
     </div>
   </a>
   <nav>
-    <a href="#home">Home</a><a href="#services">Services</a><a href="#plans">Plans</a>
-    <a href="#how">How it Works</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#plans">Plans</a>
+    <a href="#how">How it Works</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
   </nav>
   <div class="top-actions">
     <button class="login-nav" id="navLogin" type="button">Login</button>
