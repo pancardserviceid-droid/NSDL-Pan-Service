@@ -18,14 +18,14 @@
 <header class="topbar">
  <a class="brand" href="#home"><div class="logo">AS</div><div><b>ASMitra<span>.in</span></b><small>PAN SERVICE PARTNER PORTAL</small></div></a>
  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
- <div class="actions"><button class="secondary" id="navLogin">Login</button><button id="navRegister" type="button">Register</button></div>
+ <div class="actions"><button class="secondary" id="navLogin">Login</button><button id="navRegister" type="button" onclick="openRegistration()">Register</button></div>
 </header>
 
 <main class="wrap">
 <section id="home" class="hero">
  <div><h1>Welcome to ASMitra Partner Portal</h1>
  <p>Partner registration और PAN service support के लिए सरल पोर्टल। Account बनाने के बाद email verify करें और admin approval status देखें।</p>
- <button id="heroRegister" type="button">Become a Partner</button> <button class="secondary" id="heroLogin">Partner Login</button></div>
+ <button id="heroRegister" type="button" onclick="openRegistration()">Become a Partner</button> <button class="secondary" id="heroLogin">Partner Login</button></div>
  <div class="hero-art"><strong>PARTNER PORTAL</strong><span>Simple • Secure • Support</span></div>
 </section>
 
@@ -46,15 +46,15 @@
  <div class="plans">
   <article class="plan">
    <div class="plan-head"><div class="plan-icon">👤</div><h3>Retailer</h3><div class="price"><sup>₹</sup>99</div><div class="duration">LIFETIME</div></div>
-   <div class="plan-body"><ul><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Retailer">Register as Retailer</button></div>
+   <div class="plan-body"><ul><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Retailer" onclick="openRegistration('Retailer')">Register as Retailer</button></div>
   </article>
   <article class="plan popular">
    <div class="plan-head"><span class="popular-tag">MOST POPULAR</span><div class="plan-icon">👥</div><h3>Distributor</h3><div class="price"><sup>₹</sup>199</div><div class="duration">LIFETIME</div></div>
-   <div class="plan-body"><ul><li>Unlimited retailers</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Distributor">Register as Distributor</button></div>
+   <div class="plan-body"><ul><li>Unlimited retailers</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Distributor" onclick="openRegistration('Distributor')">Register as Distributor</button></div>
   </article>
   <article class="plan">
    <div class="plan-head"><div class="plan-icon">🚀</div><h3>Super Distributor</h3><div class="price"><sup>₹</sup>299</div><div class="duration">LIFETIME</div></div>
-   <div class="plan-body"><ul><li>Create Distributor / RT</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Super Distributor">Register as Super Distributor</button></div>
+   <div class="plan-body"><ul><li>Create Distributor / RT</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul><button class="choosePlan" data-plan="Super Distributor" onclick="openRegistration('Super Distributor')">Register as Super Distributor</button></div>
   </article>
  </div>
  <p class="tiny">नोट: ASMitra एक स्वतंत्र सेवा पोर्टल है। यह NSDL/UTIITSL की आधिकारिक वेबसाइट नहीं है। किसी भी सरकारी/अधिकृत सेवा का दावा तभी करें जब आपके पास संबंधित अनुमति हो।</p>
@@ -188,5 +188,4 @@ async function loadDashboard(user){
  const {data:profile,error}=await db.from("profiles").select("full_name,mobile,role").eq("id",user.id).maybeSingle();
  if(error){showMessage("Profile load नहीं हुआ: "+error.message,"error","approvalInfo");}
  const role=profile?.role||"partner";$("accountRole").textContent=role==="admin"?"Administrator":"Partner";
- if(role==="admin"){ $("adminPanel").classList.remove("hidden");$("approvalInfo").textContent="Admin access enabled.";await loadAdmin();return; }
- const {data:req}=await db.from("partner_requests").select("partner_code,plan,status").eq("user_id",user.id).m
+ if(role==="admin"){ $("adminPanel").classList.remove("hidden");$("ap
