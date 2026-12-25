@@ -300,18 +300,28 @@ async function updatePayment(id,action){
   }
 }
   async function updateRequest(id,action){
-    
-    try{
-      let update;
-      if(action==="approve"){
-        const {data:r,error:e}=await db.from("partner_requests").select("mobile").eq("id",id).maybeSingle();
-        if(e)throw e;
-        update={status:"Approved",account_status:"Active",partner_id:r?.mobile?"AS"+r.mobile:null};
-      }else update={status:"Rejected",account_status:"Rejected"};
-      const {error}=await db.from("partner_requests").update(update).eq("id",id);
-      if(error)throw error;
-      await loadAdminRequests();
-    }catch(e){alert("Request update नहीं हुआ: "+e.message);}
+  try{
+    if(action==="approve"){
+      alert("पहले Payment Requests में जाकर Verify Payment करें।");
+      return;
+    }
+
+    const {error}=await db
+      .from("partner_requests")
+      .update({
+        status:"Rejected",
+        account_status:"Rejected"
+      })
+      .eq("id",id);
+
+    if(error) throw error;
+
+    await loadAdminRequests();
+    alert("Request Reject कर दी गई।");
+
+  }catch(e){
+    alert("Request update नहीं हुई: "+e.message);
+  }
   }
   async function loadDashboard(user){
     currentUser=user;showDashboard();
@@ -322,7 +332,7 @@ async function updatePayment(id,action){
     if(pe)console.warn("Profile lookup:",pe.message);
     const admin=profile?.role==="admin";
     $("accountRole").textContent=admin?"Admin":"Partner";
-   $("paymentPanel").classList.toggle("hidden",admin); if(admin){$("adminPanel").classList.remove("hidden");await loadAdminRequests();return;}
+   $("paymentPanel").classList.toggle("hidden",admin); if(admin){$("adminPanel").classList.remove("hidden");await loadAdminRequests();await loadAdminPayments();return;}
     try{await ensurePartnerRequest(user);}catch(e){$("approvalInfo").textContent=e.message;return;}
    const {data:req,error}=await db.from("partner_requests").select("plan,status,account_status,partner_id,mobile,full_name").eq("user_id",user.id).maybeSingle();
     if(error){$("approvalInfo").textContent="Account details load नहीं हुए: "+error.message;return;}
@@ -456,7 +466,10 @@ updatePaymentAmount();
     if(error){alert("Logout error: "+error.message);return;}
     currentUser=null;$("dashboard").classList.add("hidden");openAuth("login");
   });
-  $("refreshAdmin").addEventListener("click",loadAdminRequests);
+  $("refreshAdmin").addEventListener("click",async()=>{
+  await loadAdminRequests();
+  await loadAdminPayments();
+});
   $("requestsList").addEventListener("click",e=>{
     const b=e.target.closest("button[data-action]");
     if(b)updateRequest(b.dataset.id,b.dataset.action);
