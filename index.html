@@ -169,4 +169,216 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;line-hei
     <div class="tile"><span class="tile-icon">📁</span>Application History</div>
     <div class="tile"><span class="tile-icon">🎧</span>Raise Complaint</div>
   </div>
-  
+  <script>
+"use strict";
+
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
+const REDIRECT_URL = "https://github.io";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+function msg(id, text, type = "error") {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove("hidden", "error", "successMsg");
+  el.classList.add(type === "success" ? "successMsg" : "error");
+}
+
+function hideMsg(id) {
+  const el = $(id);
+  if (el) { el.textContent = ""; el.classList.add("hidden"); }
+}
+
+function showSection(sectionId) {
+  ["loginCard", "registerCard", "resetCard"].forEach(id => $(id).classList.add("hidden"));
+  $(sectionId).classList.remove("hidden");
+  $("auth").scrollIntoView({ behavior: "smooth" });
+}
+
+// Navigation & Plan Buttons
+$("navLogin").onclick = () => showSection("loginCard");
+$("heroLogin").onclick = () => showSection("loginCard");
+$("backLoginBtn").onclick = () => showSection("loginCard");
+$("resetBackBtn").onclick = () => showSection("loginCard");
+$("navRegister").onclick = () => showSection("registerCard");
+$("heroRegister").onclick = () => showSection("registerCard");
+$("showRegisterBtn").onclick = () => showSection("registerCard");
+
+document.querySelectorAll(".plan-btn").forEach(btn => {
+  btn.onclick = () => {
+    const plan = btn.getAttribute("data-plan");
+    if (plan) $("regPlan").value = plan;
+    showSection("registerCard");
+  };
+});
+
+// Registration
+$("registerBtn").onclick = async () => {
+  const name = $("regName").value.trim();
+  const mobile = $("regMobile").value.trim();
+  const email = $("regEmail").value.trim().toLowerCase();
+  const password = $("regPass").value;
+  const plan = $("regPlan").value;
+  hideMsg("registerMessage");
+
+  if (!name) return msg("registerMessage", "पूरा नाम भरें।");
+  if (!/^[6-9][0-9]{9}$/.test(mobile)) return msg("registerMessage", "सही 10 अंकों का मोबाइल नंबर भरें।");
+  if (!email.includes("@")) return msg("registerMessage", "सही Email भरें।");
+  if (password.length < 6) return msg("registerMessage", "Password कम से कम 6 अक्षर का होना चाहिए।");
+
+  $("registerBtn").disabled = true;
+  $("registerBtn").textContent = "Creating Account...";
+  try {
+    const { error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: REDIRECT_URL,
+        data: { full_name: name, mobile, plan }
+      }
+    });
+    if (error) throw error;
+    msg("registerMessage", "Registration सफल! अपने Gmail Inbox या Spam में जाकर Email Verify करें, फिर Login करें।", "success");
+  } catch (e) {
+    msg("registerMessage", e.message || "Registration नहीं हुआ।");
+  } finally {
+    $("registerBtn").disabled = false;
+    $("registerBtn").textContent = "Create Account";
+  }
+};
+
+// Login
+$("loginBtn").onclick = async () => {
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const password = $("loginPass").value;
+  hideMsg("message");
+
+  if (!email || !password) return msg("message", "Email और Password दोनों भरें।");
+
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Logging in...";
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await loadDashboard(data.user);
+  } catch (e) {
+    msg("message", e.message || "Login नहीं हुआ।");
+  } finally {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Login";
+  }
+};
+
+// Resend & Forgot Password
+$("resendBtn").onclick = async () => {
+  const email = $("loginEmail").value.trim().toLowerCase();
+  if (!email) return msg("message", "पहले Email बॉक्स में अपना Email लिखें।");
+  const { error } = await db.auth.resend({ type: "signup", email, options: { emailRedirectTo: REDIRECT_URL } });
+  if (error) msg("message", error.message);
+  else msg("message", "Verification email दोबारा भेज दिया गया है।", "success");
+};
+
+$("forgotBtn").onclick = async () => {
+  const email = $("loginEmail").value.trim().toLowerCase();
+  if (!email) return msg("message", "पहले Email बॉक्स में अपना Email लिखें।");
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: REDIRECT_URL });
+  if (error) msg("message", error.message);
+  else msg("message", "Password reset लिंक आपके Email पर भेज दिया गया है।", "success");
+};
+
+$("resetBtn").onclick = async () => {
+  const password = $("newPassword").value;
+  if (password.length < 6) return msg("resetMessage", "कम से कम 6 अक्षर का नया Password लिखें।");
+  const { error } = await db.auth.updateUser({ password });
+  if (error) msg("resetMessage", error.message);
+  else msg("resetMessage", "Password बदल गया है! अब आप Login कर सकते हैं।", "success");
+};
+
+// Logout
+$("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  $("dashboard").classList.add("hidden");
+  $("auth").classList.remove("hidden");
+  showSection("loginCard");
+};
+
+// Load Dashboard
+async function loadDashboard(user) {
+  if (!user) return;
+  $("auth").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("welcome").textContent = "Welcome, " + (user.user_metadata?.full_name || "Partner");
+  $("userInfo").textContent = user.email;
+
+  const { data: profile } = await db.from("profiles").select("*").eq("id", user.id).single();
+
+  if (profile && profile.role === "admin") {
+    $("accountRole").textContent = "Administrator Account";
+    $("adminPanel").classList.remove("hidden");
+    $("partnerPanel").classList.add("hidden");
+    loadAdminRequests();
+  } else {
+    $("accountRole").textContent = "Partner Account";
+    $("partnerPanel").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+
+    const { data: req } = await db.from("partner_requests").select("*").eq("user_id", user.id).maybeSingle();
+    if (req) {
+      $("partnerId").textContent = req.partner_code || "Pending";
+      $("partnerPlan").textContent = req.plan || user.user_metadata?.plan || "Retailer";
+      const st = $("partnerStatus");
+      st.textContent = (req.status || "Pending").toUpperCase();
+      st.className = "status " + (req.status === "approved" ? "approved" : req.status === "rejected" ? "rejected" : "");
+      if (req.status === "approved") $("partnerServicesGrid").classList.remove("hidden");
+    }
+  }
+}
+
+// Admin Functions
+async function loadAdminRequests() {
+  const { data, error } = await db.from("partner_requests").select("*").order("created_at", { ascending: false });
+  if (error || !data) return;
+
+  $("totalRequests").textContent = data.length;
+  $("pendingRequests").textContent = data.filter(r => r.status === "pending").length;
+  $("approvedRequests").textContent = data.filter(r => r.status === "approved").length;
+  $("rejectedRequests").textContent = data.filter(r => r.status === "rejected").length;
+
+  const list = $("requestsList");
+  list.innerHTML = data.length ? "" : "<p>कोई रिक्वेस्ट नहीं मिली।</p>";
+  data.forEach(r => {
+    const div = document.createElement("div");
+    div.className = "request";
+    div.innerHTML = `
+      <p><b>${r.full_name || "User"}</b> (${r.plan}) - <span class="partner-id">${r.partner_code || ""}</span></p>
+      <p>Mobile: ${r.mobile || "-"} | Email: ${r.email || "-"}</p>
+      <p>Status: <span class="status ${r.status === "approved" ? "approved" : r.status === "rejected" ? "rejected" : ""}">${r.status}</span></p>
+      <button class="success" onclick="updateReq('${r.id}', 'approved')">Approve</button>
+      <button class="danger" onclick="updateReq('${r.id}', 'rejected')">Reject</button>
+    `;
+    list.appendChild(div);
+  });
+}
+
+window.updateReq = async (id, status) => {
+  await db.from("partner_requests").update({ status }).eq("id", id);
+  loadAdminRequests();
+};
+
+if ($("refreshBtn")) $("refreshBtn").onclick = loadAdminRequests;
+
+// Auto Session Check
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    showSection("resetCard");
+  } else if (session?.user) {
+    loadDashboard(session.user);
+  }
+});
+</script>
+</body>
+</html>
+ 
