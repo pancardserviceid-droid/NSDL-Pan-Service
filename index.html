@@ -3,208 +3,200 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASMitra.in - NSDL PAN PORTAL</title>
-<meta name="description" content="Independent PAN service partner portal">
- <script src="https://jsdelivr.net"></script>
- 
+<meta name="theme-color" content="#f47716">
+<title>ASMitra.in | Partner Portal</title>
+<meta name="description" content="ASMitra independent PAN service partner portal">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--orange:#f47716;--cream:#fff7ef;--ink:#352317;--muted:#817166;--line:#f0e3d7;--green:#187943}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
-button,input,select{font:inherit}
-button{background:var(--orange);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:700;margin:5px 3px;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-button.secondary{background:#fff0e3;color:#b9540c}
-button.danger{background:#b83232}
-button.success{background:var(--green)}
-.hidden{display:none!important}
-.topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 18px #00000008}
-.brand-box{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-badge{background:linear-gradient(135deg,#004aad,#003366);color:#fff;font-weight:900;font-size:15px;padding:7px 9px;border-radius:8px}
-.brand-text{display:flex;flex-direction:column}
-.brand-title{font-size:19px;font-weight:900;color:#2b1204;line-height:1.1}
-.brand-title span{color:var(--orange)}
-.brand-sub{font-size:8px;font-weight:800;color:var(--muted);letter-spacing:1px}
-.topbar nav{display:flex;align-items:center;gap:20px}
-.topbar nav a{text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
-.topbar nav a:hover{color:var(--orange)}
-.top-actions{display:flex;align-items:center;gap:6px}
-.top-actions button{border-radius:30px;padding:10px 18px;font-size:13px}
-.top-actions .login-nav{background:#fff;color:var(--ink);border:1px solid #eaded3}
-.container{max-width:1100px;margin:auto;padding:20px}
-.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;padding:45px 30px;background:linear-gradient(135deg,#fff 0%,#fff0e2 100%);border:1px solid var(--line);border-radius:24px;margin:20px 0 30px}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 14px;color:#402716}
-.hero p{color:var(--muted);line-height:1.8;font-size:15px}
-.hero-art{background:linear-gradient(145deg,#542500,#a94d0c);color:#fff;border-radius:22px;padding:30px;text-align:center;box-shadow:0 16px 35px #70401a22}
-.hero-art strong{display:block;font-size:25px;margin-bottom:8px}
-.section-heading{text-align:center;padding:28px 10px 16px}
-.section-heading h2{font-size:28px;margin:0 0 8px;color:#402716}
-.section-heading p{font-size:14px;color:var(--muted);line-height:1.7}
-.card{background:#fff;padding:25px;border:1px solid var(--line);border-radius:20px;margin:18px 0;box-shadow:0 12px 35px #70401a0b}
-.card h2{color:#402716;margin-top:0}
-input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #eaded3;border-radius:11px;font-size:15px;background:#fffdfb;color:var(--ink);outline:none}
-input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px #f4771618}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.tile{background:#fff7ef;border:1px solid #f4e5d7;padding:20px 10px;border-radius:15px;text-align:center;color:#a34b10;font-weight:700;line-height:1.5}
-.tile .tile-icon{font-size:25px;display:block;margin-bottom:7px}
-.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch;margin:20px 0}
-.plan-card{background:#fff;border:1px solid #f0e3d7;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(70,40,20,0.06);display:flex;flex-direction:column;text-align:left}
-.plan-top{padding:26px 24px 22px;position:relative;border-bottom:1px solid #f3ebe3}
-.plan-icon{width:42px;height:42px;border-radius:10px;background:#fff2e6;color:#f47716;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
-.plan-title{font-size:18px;font-weight:700;margin:0 0 10px;color:#352317}
-.plan-price{font-size:36px;font-weight:900;color:#2b1204;line-height:1;margin-bottom:6px}
-.plan-price sup{font-size:18px;font-weight:700;margin-right:2px}
-.plan-duration{font-size:11px;font-weight:700;color:#8a7566;letter-spacing:1.2px;text-transform:uppercase}
-.plan-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex-grow:1;justify-content:space-between}
-.plan-features{list-style:none;padding:0;margin:0 0 24px}
-.plan-features li{font-size:13.5px;color:#4a3b32;margin-bottom:11px;display:flex;align-items:center;gap:10px}
-.plan-features li::before{content:"✓";color:#c46b2b;font-weight:800;font-size:14px}
-.plan-btn{width:100%;padding:14px 20px;margin:0;border-radius:30px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid #e2d3c5;background:#fff;color:#2b1204}
-.plan-card.popular{border:1px solid #d58a37;box-shadow:0 15px 35px rgba(70,40,20,0.14)}
-.plan-card.popular .plan-top{background:linear-gradient(135deg,#4a230b,#2b1204);color:#fff;border-bottom:none}
-.plan-card.popular .plan-icon{background:rgba(255,255,255,0.14);color:#ff9d3b}
-.plan-card.popular .plan-title,.plan-card.popular .plan-price{color:#fff}
-.plan-card.popular .plan-duration{color:#d4b8a3}
-.popular-badge{position:absolute;top:24px;right:24px;background:#ff9d00;color:#2b1204;font-size:10px;font-weight:800;padding:6px 12px;border-radius:20px}
-.plan-card.popular .plan-btn{background:linear-gradient(90deg,#ff8800,#f46b0a);color:#fff;border:none}
-.message{padding:13px;margin:12px 0;border-radius:10px;font-size:14px;overflow-wrap:anywhere}
-.error{background:#ffe9e9;color:#a83232}
-.successMsg{background:#e4f8eb;color:#176b36}
-.request{border:1px solid var(--line);border-radius:14px;padding:17px;margin:12px 0;background:#fffaf6}
-.partner-id{font-weight:bold;color:#d76512}
-.status{display:inline-block;padding:6px 12px;border-radius:30px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}
-.status.approved{background:#dcf6e5;color:#176b36}
-.status.rejected{background:#ffe2e2;color:#a83232}
-.muted{font-size:12px;color:var(--muted);line-height:1.7}
-.info-strip{background:#fff0e3;border:1px solid #f4ddc8;border-radius:14px;padding:14px;color:#75401b;font-size:13px;line-height:1.7}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:11px;line-height:1.7}
-@media(max-width:760px){
- .topbar{flex-wrap:wrap;padding:12px}
- .topbar nav{order:3;width:100%;overflow-x:auto;gap:18px;padding:8px 0}
- .top-actions button{padding:9px 12px;font-size:12px}
- .hero{grid-template-columns:1fr;padding:28px 20px}
- .plans-grid{grid-template-columns:1fr;max-width:400px;margin:auto}
- .container{padding:12px}
-}
-@media(max-width:480px){
- .card{padding:18px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tile{font-size:12px;padding:15px 5px}
- button{padding:12px;font-size:12px}
-}
+:root{--orange:#f47716;--orange2:#d85e08;--cream:#fff8f1;--ink:#352317;--muted:#806f62;--line:#f0e2d5;--green:#16834a;--red:#b83232;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;background:var(--orange);color:white;padding:12px 17px;font-weight:700;cursor:pointer}button:hover{background:var(--orange2)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#fff0e3;color:#a84b0b;border:1px solid var(--line)}.danger{background:var(--red)}.hidden{display:none!important}.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(4%,calc((100% - 1120px)/2));box-shadow:0 3px 18px #00000008}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.logo{background:#064b91;color:#fff;padding:9px;border-radius:9px;font-weight:900}.brand b{font-size:19px}.brand b span{color:var(--orange)}.brand small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}nav{display:flex;gap:17px;align-items:center}nav a{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}.actions{display:flex;gap:7px}.wrap{max-width:1120px;margin:auto;padding:20px}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:25px;align-items:center;padding:45px 30px;margin:18px 0 28px;background:linear-gradient(135deg,#fff,#fff0e2);border:1px solid var(--line);border-radius:22px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:0 0 12px}.hero p{color:var(--muted);line-height:1.8}.hero-art{background:linear-gradient(145deg,#542500,#a94d0c);color:#fff;border-radius:20px;padding:30px;text-align:center}.hero-art strong{display:block;font-size:23px;margin-bottom:8px}.section-title{text-align:center;padding:20px 10px}.section-title h2{margin:0 0 7px}.section-title p,.muted{color:var(--muted);font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{background:#fff;border:1px solid var(--line);padding:20px 10px;border-radius:15px;text-align:center;color:#99460d;font-weight:700;line-height:1.5}.tile span{display:block;font-size:25px;margin-bottom:6px}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.plan,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #70401a0a}.plan h3{margin:8px 0}.price{font-size:34px;font-weight:900}.plan ul{padding-left:18px;color:#58483c;line-height:2;font-size:14px}.plan button{width:100%}.panel{margin:18px 0}.panel h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}input,select,textarea{width:100%;padding:13px;margin:6px 0;border:1px solid #e8d9cb;border-radius:10px;background:#fffdfb;color:var(--ink)}textarea{min-height:90px;resize:vertical}.message{padding:12px;border-radius:10px;margin:10px 0;font-size:14px}.ok{background:#e4f8eb;color:#176b36}.err{background:#ffe9e9;color:#a83232}.info{background:#fff1df;color:#784319}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff7ef;border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;font-size:22px;margin-top:6px}.request{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;background:#fffaf6}.status{display:inline-block;border-radius:30px;padding:5px 10px;background:#fff0c2;color:#805500;font-size:12px;font-weight:bold}.approved{background:#dcf6e5;color:#176b36}.rejected{background:#ffe2e2;color:#a83232}.footer{text-align:center;padding:25px;color:var(--muted);font-size:12px;line-height:1.7}.tiny{font-size:11px;color:var(--muted)}.linkbtn{border:0;background:none;color:#b9540c;text-decoration:underline;padding:5px;cursor:pointer}
+@media(max-width:760px){.topbar{flex-wrap:wrap;padding:10px 12px}.topbar nav{order:3;width:100%;overflow:auto;padding:7px 0}.hero{grid-template-columns:1fr;padding:25px 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:1fr;max-width:430px;margin:auto}.wrap{padding:12px}.statgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.actions button{padding:9px 11px;font-size:12px}.hero h1{font-size:29px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a href="#home" class="brand-box">
-    <div class="brand-badge">AS</div>
-    <div class="brand-text">
-      <div class="brand-title">ASMitra<span>.in</span></div>
-      <div class="brand-sub">PAN CARD SERVICES</div>
-    </div>
-  </a>
-  <nav>
-    <a href="#home">Home</a><a href="#services">Services</a><a href="#plans">Plans</a>
-    <a href="#how">How it Works</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="top-actions">
-    <button class="login-nav" id="navLogin" type="button">Login</button>
-    <button id="navRegister" type="button">Register</button>
-  </div>
+ <a class="brand" href="#home"><div class="logo">AS</div><div><b>ASMitra<span>.in</span></b><small>PAN SERVICE PARTNER PORTAL</small></div></a>
+ <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+ <div class="actions"><button class="secondary" id="navLogin">Login</button><button id="navRegister">Register</button></div>
 </header>
 
-<main class="container">
+<main class="wrap">
 <section id="home" class="hero">
-  <div>
-    <h1>Welcome to NSDL PAN PORTAL</h1>
-    <p>Partner registration और PAN service support के लिए एक सरल portal। Account बनाने के बाद email verify करें और approval status देखें।</p>
-    <button id="heroRegister" type="button">Become a Partner</button>
-    <button id="heroLogin" class="secondary" type="button">Partner Login</button>
-  </div>
-  <div class="hero-art"><strong>PARTNER PORTAL</strong><span>Simple • Secure • Support</span></div>
+ <div><h1>Welcome to ASMitra Partner Portal</h1>
+ <p>Partner registration और PAN service support के लिए सरल पोर्टल। Account बनाने के बाद email verify करें और admin approval status देखें।</p>
+ <button id="heroRegister">Become a Partner</button> <button class="secondary" id="heroLogin">Partner Login</button></div>
+ <div class="hero-art"><strong>PARTNER PORTAL</strong><span>Simple • Secure • Support</span></div>
 </section>
 
 <section id="services">
-  <div class="section-heading"><h2>Our Services</h2><p>Partner dashboard में उपलब्ध service sections</p></div>
-  <div class="grid">
-    <div class="tile"><span class="tile-icon">📝</span>PAN Apply</div>
-    <div class="tile"><span class="tile-icon">✏️</span>PAN Correction</div>
-    <div class="tile"><span class="tile-icon">🔎</span>PAN Status</div>
-    <div class="tile"><span class="tile-icon">🪪</span>e-KYC PAN</div>
-    <div class="tile"><span class="tile-icon">✍️</span>e-Sign PAN</div>
-    <div class="tile"><span class="tile-icon">🏢</span>UTI PAN</div>
-    <div class="tile"><span class="tile-icon">🔍</span>Find PAN</div>
-    <div class="tile"><span class="tile-icon">💳</span>Wallet / Add Money</div>
-    <div class="tile"><span class="tile-icon">💰</span>Commission</div>
-    <div class="tile"><span class="tile-icon">📊</span>Reports</div>
-    <div class="tile"><span class="tile-icon">📁</span>Application History</div>
-    <div class="tile"><span class="tile-icon">🎧</span>Raise Complaint</div>
-  </div>
+ <div class="section-title"><h2>Our Services</h2><p>Partner dashboard में उपलब्ध service sections</p></div>
+ <div class="grid">
+  <div class="tile"><span>📝</span>PAN Apply</div><div class="tile"><span>✏️</span>PAN Correction</div>
+  <div class="tile"><span>🔎</span>PAN Status</div><div class="tile"><span>🪪</span>e-KYC PAN</div>
+  <div class="tile"><span>✍️</span>e-Sign PAN</div><div class="tile"><span>🏢</span>UTI PAN</div>
+  <div class="tile"><span>🔍</span>Find PAN</div><div class="tile"><span>💳</span>Wallet / Add Money</div>
+  <div class="tile"><span>💰</span>Commission</div><div class="tile"><span>📊</span>Reports</div>
+  <div class="tile"><span>📁</span>Application History</div><div class="tile"><span>🎧</span>Raise Complaint</div>
+ </div>
 </section>
 
 <section id="plans">
-  <div class="section-heading"><h2>Choose Your Partner Plan</h2><p>Registration के समय अपना account type चुनें</p></div>
-  <div class="plans-grid">
-    <article class="plan-card">
-      <div class="plan-top"><div class="plan-icon">👤</div><h3 class="plan-title">Retailer</h3><div class="plan-price"><sup>₹</sup>99</div><div class="plan-duration">LIFETIME</div></div>
-      <div class="plan-body">
-        <ul class="plan-features"><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li><li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li></ul>
-        };
-$("resetBtn").onclick = async () => {
-const password = $("newPassword").value;
-if (password.length < 6) return msg("resetMessage", "कम से कम 6 अक्षर का Password भरें।");
-const { error } = await db.auth.updateUser({ password });
-msg("resetMessage", error ? error.message : "Password बदल गया है!", error ? "error" : "success");
+ <div class="section-title"><h2>Choose Your Partner Plan</h2><p>Registration के समय अपना account type चुनें</p></div>
+ <div class="plans">
+  <article class="plan"><div>👤</div><h3>Retailer</h3><div class="price">₹99</div><div class="tiny">LIFETIME PLAN</div><ul><li>PAN service access</li><li>Partner dashboard</li><li>Wallet section</li><li>Application history</li><li>Support</li></ul><button class="choosePlan" data-plan="Retailer">Register as Retailer</button></article>
+ </div>
+ <p class="tiny">नोट: ASMitra एक स्वतंत्र सेवा पोर्टल है। यह NSDL/UTIITSL की आधिकारिक वेबसाइट नहीं है। किसी भी सरकारी/अधिकृत सेवा का दावा तभी करें जब आपके पास संबंधित अनुमति हो।</p>
+</section>
+
+<section id="auth" class="panel hidden">
+ <div class="row"><h2 id="authHeading">Partner Login</h2><button class="secondary" id="closeAuth">Close</button></div>
+ <div id="loginCard">
+  <input id="loginEmail" type="email" placeholder="Email Address" autocomplete="email">
+  <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="loginBtn">Login</button> <button class="linkbtn" id="forgotBtn">Forgot Password?</button>
+  <p class="muted">नया अकाउंट? <button class="linkbtn" id="toRegister">Register करें</button></p>
+ </div>
+ <div id="registerCard" class="hidden">
+  <div class="formgrid"><input id="regName" placeholder="पूरा नाम" autocomplete="name"><input id="regMobile" placeholder="मोबाइल नंबर" inputmode="numeric" maxlength="10"><input id="regEmail" type="email" placeholder="Email Address" autocomplete="email"><input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)" autocomplete="new-password"></div>
+  <label class="muted">Partner Plan</label><select id="regPlan"><option>Retailer</option><option>Distributor</option><option>Master Distributor</option></select>
+  <button id="registerBtn">Create Account</button>
+  <p class="muted">पहले से अकाउंट है? <button class="linkbtn" id="toLogin">Login करें</button></p>
+ </div>
+ <div id="resetCard" class="hidden">
+  <p class="muted">आपके ईमेल पर password reset link भेजा जाएगा।</p><input id="resetEmail" type="email" placeholder="Registered Email">
+  <button id="sendResetBtn">Send Reset Link</button>
+  <div id="newPasswordArea" class="hidden"><input id="newPassword" type="password" placeholder="नया Password (कम से कम 6 अक्षर)"><button id="saveNewPasswordBtn">नया Password सेव करें</button></div>
+  <button class="secondary" id="backLogin">Back to Login</button>
+ </div>
+ <div id="authMessage" aria-live="polite"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="panel">
+  <div class="row"><div><h2 id="welcome">Welcome Partner</h2><div class="muted" id="userInfo"></div></div><button class="danger" id="logoutBtn">Logout</button></div>
+  <div class="info" id="approvalInfo">आपका अकाउंट approval की प्रतीक्षा में है।</div>
+  <div class="statgrid"><div class="stat">Account Role<b id="accountRole">Partner</b></div><div class="stat">Partner ID<b id="partnerId">Pending</b></div><div class="stat">Wallet Balance<b id="walletBalance">₹0</b></div></div>
+  <p>Plan: <b id="partnerPlan">Retailer</b> &nbsp; Status: <span class="status" id="partnerStatus">PENDING</span></p>
+ </div>
+ <div class="panel hidden" id="partnerPanel"><h2>Partner Services</h2><div class="grid">
+  <div class="tile">📝<br>PAN Apply</div><div class="tile">✏️<br>PAN Correction</div><div class="tile">🔎<br>PAN Status</div><div class="tile">💳<br>Wallet / Add Money</div><div class="tile">💰<br>Commission</div><div class="tile">📊<br>Reports</div><div class="tile">📁<br>Application History</div><div class="tile">🎧<br>Raise Complaint</div>
+ </div><p class="muted">इन sections को वास्तविक PAN provider/API और payment gateway से जोड़ना बाकी है।</p></div>
+ <div class="panel hidden" id="adminPanel"><div class="row"><h2>Admin Panel</h2><button class="secondary" id="refreshAdmin">Refresh</button></div>
+  <div class="statgrid"><div class="stat">Total<b id="totalRequests">0</b></div><div class="stat">Pending<b id="pendingRequests">0</b></div><div class="stat">Approved<b id="approvedRequests">0</b></div></div><div id="requestsList"></div>
+ </div>
+</section>
+
+<section id="about" class="panel"><h2>About ASMitra</h2><p class="muted">ASMitra एक स्वतंत्र partner support portal है। सरकारी PAN आवेदन/सुधार सेवाएँ केवल संबंधित अधिकृत माध्यम से ही पूरी की जानी चाहिए।</p></section>
+<section id="contact" class="panel"><h2>Contact</h2><p class="muted">Support के लिए अपना आधिकारिक संपर्क नंबर और ईमेल यहाँ जोड़ें।</p></section>
+</main>
+<footer class="footer">© <span id="year"></span> ASMitra.in. All rights reserved.<br>Independent service partner portal — not an official government website.</footer>
+
+<script>
+/* ===== जरूरी सेटिंग: Supabase Project URL और anon/public key भरें ===== */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+let db = null, currentUser = null;
+
+function showMessage(text, type="info", target="authMessage") {
+ const el = $(target); el.className = "message " + (type==="success"?"ok":type==="error"?"err":"info");
+ el.textContent = text; el.classList.remove("hidden");
+}
+function clearMessage(){ $("authMessage").textContent=""; $("authMessage").className=""; }
+function openAuth(mode="login") {
+ $("auth").classList.remove("hidden"); $("dashboard").classList.add("hidden");
+ setAuthMode(mode); $("auth").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setAuthMode(mode) {
+ ["loginCard","registerCard","resetCard"].forEach(id=>$(id).classList.add("hidden"));
+ $(mode+"Card").classList.remove("hidden");
+ $("authHeading").textContent = mode==="login"?"Partner Login":mode==="register"?"Partner Registration":"Reset Password";
+ clearMessage();
+}
+function ready() {
+ if (!window.supabase) { showMessage("Supabase library load नहीं हुई। Internet connection जाँचें।","error"); return false; }
+ if (SUPABASE_URL.includes("YOUR_") || SUPABASE_ANON_KEY.includes("YOUR_")) {
+  showMessage("पहले कोड में अपना Supabase Project URL और anon/public key भरें।","error"); return false;
+ }
+ if (!db) db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ return true;
+}
+$("navLogin").onclick=$("heroLogin").onclick=()=>openAuth("login");
+$("navRegister").onclick=$("heroRegister").onclick=()=>openAuth("register");
+$("closeAuth").onclick=()=>$("auth").classList.add("hidden");
+$("toRegister").onclick=()=>setAuthMode("register");
+$("toLogin").onclick=$("backLogin").onclick=()=>setAuthMode("login");
+$("forgotBtn").onclick=()=>setAuthMode("reset");
+document.querySelectorAll(".choosePlan").forEach(btn=>btn.onclick=()=>{openAuth("register");$("regPlan").value=btn.dataset.plan;});
+$("registerBtn").onclick=async()=>{
+ if(!ready())return;
+ const name=$("regName").value.trim(),mobile=$("regMobile").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,plan=$("regPlan").value;
+ if(!name||!email||!password||mobile.length!==10||!/^\d{10}$/.test(mobile)){showMessage("नाम, सही 10 अंकों का मोबाइल, ईमेल और पासवर्ड भरें।","error");return;}
+ if(password.length<6){showMessage("Password कम से कम 6 अक्षर का होना चाहिए।","error");return;}
+ $("registerBtn").disabled=true;
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,mobile,plan},emailRedirectTo:location.origin}});
+ $("registerBtn").disabled=false;
+ if(error){showMessage(error.message,"error");return;}
+ if(data.user){showMessage("Registration request भेज दी गई है। Email verify करें। Email verification के बाद admin approval होगा।","success");}
 };
-$("logoutBtn").onclick = async () => {
-await db.auth.signOut();
-$("dashboard").classList.add("hidden");
-$("auth").classList.remove("hidden");
-showCard("loginCard");
+$("loginBtn").onclick=async()=>{
+ if(!ready())return;const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
+ if(!email||!password){showMessage("Email और Password भरें।","error");return;}
+ $("loginBtn").disabled=true;const {data,error}=await db.auth.signInWithPassword({email,password});$("loginBtn").disabled=false;
+ if(error){showMessage(error.message,"error");return;} if(data.user)await loadDashboard(data.user);
 };
-async function loadDashboard(user) {
-if (!user) return;
-$("auth").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-$("welcome").textContent = "Welcome, " + (user.user_metadata?.full_name || "Partner");
-$("userInfo").textContent = user.email;
-const { data: prof } = await db.from("profiles").select("").eq("id", user.id).single();
-if (prof && prof.role === "admin") {
-$("accountRole").textContent = "Administrator";
-$("adminPanel").classList.remove("hidden");
-$("partnerPanel").classList.add("hidden");
-loadAdmin();
-} else {
-$("accountRole").textContent = "Partner Account";
-$("partnerPanel").classList.remove("hidden");
-$("adminPanel").classList.add("hidden");
-const { data: req } = await db.from("partner_requests").select("").eq("user_id", user.id).maybeSingle();
-if (req) {
-$("partnerId").textContent = req.partner_code || "Pending";
-$("partnerPlan").textContent = req.plan || "Retailer";
-const st = $("partnerStatus");
-st.textContent = (req.status || "Pending").toUpperCase();
-st.className = "status " + (req.status === "approved" ? "approved" : req.status === "rejected" ? "rejected" : "");
-if (req.status === "approved") $("partnerServicesGrid").classList.remove("hidden");
+$("saveNewPasswordBtn").onclick=async()=>{
+ if(!ready())return;const password=$("newPassword").value;
+ if(password.length<6){showMessage("Password कम से कम 6 अक्षर का होना चाहिए।","error");return;}
+ const {error}=await db.auth.updateUser({password});
+ if(error){showMessage(error.message,"error");return;}
+ showMessage("Password सफलतापूर्वक बदल गया। अब Login करें।","success");$("newPasswordArea").classList.add("hidden");$("sendResetBtn").classList.remove("hidden");
+};
+$("sendResetBtn").onclick=async()=>{
+ if(!ready())return;const email=$("resetEmail").value.trim();if(!email){showMessage("Email भरें।","error");return;}
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
+ showMessage(error?error.message:"यदि यह ईमेल registered है तो password reset link भेज दिया गया है।","success");
+};
+$("logoutBtn").onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;$("dashboard").classList.add("hidden");openAuth("login");};
+async function loadDashboard(user){
+ currentUser=user;$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");
+ $("welcome").textContent="Welcome, "+(user.user_metadata?.full_name||"Partner");$("userInfo").textContent=user.email;
+ $("partnerPanel").classList.add("hidden");$("adminPanel").classList.add("hidden");
+ const {data:profile,error}=await db.from("profiles").select("full_name,mobile,role").eq("id",user.id).maybeSingle();
+ if(error){showMessage("Profile load नहीं हुआ: "+error.message,"error","approvalInfo");}
+ const role=profile?.role||"partner";$("accountRole").textContent=role==="admin"?"Administrator":"Partner";
+ if(role==="admin"){ $("adminPanel").classList.remove("hidden");$("approvalInfo").textContent="Admin access enabled.";await loadAdmin();return; }
+ const {data:req}=await db.from("partner_requests").select("partner_code,plan,status").eq("user_id",user.id).maybeSingle();
+ if(req){$("partnerId").textContent=req.partner_code||"Pending";$("partnerPlan").textContent=req.plan||"Retailer";const status=(req.status||"pending").toLowerCase();$("partnerStatus").textContent=status.toUpperCase();$("partnerStatus").className="status "+(status==="approved"?"approved":status==="rejected"?"rejected":"");$("approvalInfo").textContent=status==="approved"?"आपका partner account approve हो गया है।":status==="rejected"?"आपका आवेदन reject हुआ है। Support से संपर्क करें।":"आपका account admin approval की प्रतीक्षा में है।";if(status==="approved")$("partnerPanel").classList.remove("hidden");}
+ const {data:wallet}=await db.from("wallets").select("balance").eq("user_id",user.id).maybeSingle();
+ $("walletBalance").textContent="₹"+Number(wallet?.balance||0).toFixed(2);
 }
+async function loadAdmin(){
+ if(!currentUser)return;
+ const {data,error}=await db.from("partner_requests").select("id,user_id,full_name,mobile,email,plan,partner_code,status,created_at").order("created_at",{ascending:false});
+ if(error){$("requestsList").textContent="Requests load नहीं हुए: "+error.message;return;}
+ const rows=data||[];$("totalRequests").textContent=rows.length;$("pendingRequests").textContent=rows.filter(x=>x.status==="pending").length;$("approvedRequests").textContent=rows.filter(x=>x.status==="approved").length;
+ $("requestsList").innerHTML=rows.map(r=>`<div class="request"><b>${escapeHtml(r.full_name||"User")}</b> — ${escapeHtml(r.plan||"Retailer")}<br><span class="muted">Mobile: ${escapeHtml(r.mobile||"-")} | Email: ${escapeHtml(r.email||"-")}<br>Partner ID: ${escapeHtml(r.partner_code||"Pending")}</span><p><span class="status ${r.status==="approved"?"approved":r.status==="rejected"?"rejected":""}">${escapeHtml((r.status||"pending").toUpperCase())}</span></p><button data-id="${r.id}" data-status="approved">Approve</button> <button class="danger" data-id="${r.id}" data-status="rejected">Reject</button></div>`).join("")||"अभी कोई registration नहीं है।";
+ $("requestsList").querySelectorAll("button[data-id]").forEach(btn=>btn.onclick=()=>updateStatus(btn.dataset.id,btn.dataset.status));
 }
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function updateStatus(id,status){
+ const {error}=await db.from("partner_requests").update({status}).eq("id",id);
+ if(error){alert("Update नहीं हुआ: "+error.message);return;}await loadAdmin();
 }
-async function loadAdmin() {
-const { data } = await db.from("partner_requests").select("*").order("created_at", { ascending: false });
-if (!data) return;
-$("totalRequests").textContent = data.length;
-$("pendingRequests").textContent = data.filter(r => r.status === "pending").length;
-$("approvedRequests").textContent = data.filter(r => r.status === "approved").length;
-$("rejectedRequests").textContent = data.filter(r => r.status === "rejected").length;
-$("requestsList").innerHTML = data.map(r => `
-\({r.full_name || "User"}</b> (\){r.plan}) - ${r.partner_code || ""}
-Mobile: \({r.mobile || "-"} | Email: \){r.email || "-"}
-Status: ${r.status}
-Approve
-Reject
-`).join("") || "कोई रिक्वेस्ट नहीं है।";
+$("refreshAdmin").onclick=loadAdmin;
+
+if(!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_")&&window.supabase){
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ db.auth.onAuthStateChange(async(event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){openAuth("reset");$("newPasswordArea").classList.remove("hidden");$("sendResetBtn").classList.add("hidden");showMessage("नया Password भरकर सेव करें।","info");}
+  else if(session?.user){await loadDashboard(session.user);}
+ });
+ db.auth.getSession().then(({data})=>{if(data.session?.user)loadDashboard(data.session.user);});
 }
-window.setStatus = async (id, status) => { await db.from("partner_requests").update({ status }).eq("id", id); loadAdmin(); };
-$("refreshBtn").onclick = loadAdmin;
-db.auth.onAuthStateChange((e, s) => { if (e === "PASSWORD_RECOVERY") showCard("resetCard"); else if (s?.user) loadDashboard(s.user); });
+</script>
+</body>
+</html>
