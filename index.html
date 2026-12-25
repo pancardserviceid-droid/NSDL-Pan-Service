@@ -194,7 +194,9 @@ const SUPABASE_ANON_KEY = "sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
 const SITE_URL = "https://pancardserviceid-droid.github.io/NSDL-Pan-Service/";
 
 const $ = id => document.getElementById(id);
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db = (window.supabase && typeof window.supabase.createClient === "function")
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
 $("year").textContent = new Date().getFullYear();
 
@@ -278,6 +280,7 @@ async function createPartnerRequest(user) {
 
 /* Registration */
 $("registerBtn").addEventListener("click", async () => {
+  if (!db) { showMessage("Supabase connection नहीं खुला। Internet चालू करके page refresh करें।", "error"); return; }
   const name = $("regName").value.trim();
   const business = $("regBusiness").value.trim();
   const mobile = $("regMobile").value.trim();
@@ -334,6 +337,7 @@ $("registerBtn").addEventListener("click", async () => {
 
 /* Login */
 $("loginBtn").addEventListener("click", async () => {
+  if (!db) { showMessage("Supabase connection नहीं खुला। Internet चालू करके page refresh करें।", "error"); return; }
   const email = $("loginEmail").value.trim().toLowerCase();
   const password = $("loginPassword").value;
   if (!email || !password) {
@@ -356,6 +360,7 @@ $("loginBtn").addEventListener("click", async () => {
 
 /* Password reset */
 $("sendResetBtn").addEventListener("click", async () => {
+  if (!db) { showMessage("Supabase connection नहीं खुला। Internet चालू करके page refresh करें।", "error"); return; }
   const email = $("resetEmail").value.trim().toLowerCase();
   if (!email) { showMessage("Registered Gmail भरें।", "error"); return; }
   const button = $("sendResetBtn");
@@ -363,17 +368,4 @@ $("sendResetBtn").addEventListener("click", async () => {
   try {
     const {error} = await db.auth.resetPasswordForEmail(email, {redirectTo:SITE_URL});
     if (error) throw error;
-    showMessage("Password reset link आपके Gmail पर भेज दी गई है। Inbox/Spam चेक करें।", "success");
-  } catch (error) {
-    showMessage("Reset error: " + error.message, "error");
-  } finally {
-    setBusy(button, false, "", "Send Reset Link");
-  }
-});
-
-/* Dashboard */
-async function loadDashboard(user) {
-  $("auth").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  $("userInfo").textContent = user.email || "";
-  $("partnerPanel").classList.add("hi
+    showMessage("Password reset link 
