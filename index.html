@@ -108,7 +108,7 @@ footer{text-align:center;padding:25px;color:#806f62;font-size:12px}
      <li>Find PAN</li>
      <li>Application History</li>
     </ul>
-    <button class="choosePlan" data-plan="Retailer">Register as Retailer</button>
+    <button type="button" onclick="document.getElementById('auth').classList.remove('hidden');document.getElementById('registerCard').classList.remove('hidden');document.getElementById('loginCard').classList.add('hidden');document.getElementById('resetCard').classList.add('hidden');document.getElementById('auth').scrollIntoView()">Register as Retailer</button>
    </div>
   </article>
 
