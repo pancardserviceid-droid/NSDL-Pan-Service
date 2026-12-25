@@ -69,9 +69,15 @@
   <p class="muted">नया अकाउंट? <button class="linkbtn" id="toRegister">Register करें</button></p>
  </div>
  <div id="registerCard" class="hidden">
-  <div class="formgrid"><input id="regName" placeholder="पूरा नाम" autocomplete="name"><input id="regMobile" placeholder="मोबाइल नंबर" inputmode="numeric" maxlength="10"><input id="regEmail" type="email" placeholder="Email Address" autocomplete="email"><input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)" autocomplete="new-password"></div>
+  <div class="formgrid"><input id="regName" placeholder="पूरा नाम" autocomplete="name"><input id="regMobile" placeholder="मोबाइल नंबर" inputmode="numeric" maxlength="10"><input id="regEmail" type="email" placeholder="Gmail Address" autocomplete="email"><input id="regPassword" type="password" placeholder="Password (कम से कम 6 अक्षर)" autocomplete="new-password"></div>
   <label class="muted">Partner Plan</label><select id="regPlan"><option>Retailer</option><option>Distributor</option><option>Super Distributor</option></select>
-  <button id="registerBtn">Create Account</button>
+  <button id="sendEmailOtpBtn" type="button">Send Gmail OTP</button>
+  <div id="emailOtpArea" class="hidden">
+   <p class="muted">आपके Gmail पर आया 6 अंकों का OTP यहाँ भरें।</p>
+   <input id="emailOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 Digit Gmail OTP">
+   <button id="verifyEmailOtpBtn" type="button">Verify OTP & Create Account</button>
+   <button id="resendEmailOtpBtn" class="secondary" type="button">Resend OTP</button>
+  </div>
   <p class="muted">पहले से अकाउंट है? <button class="linkbtn" id="toLogin">Login करें</button></p>
  </div>
  <div id="resetCard" class="hidden">
@@ -151,16 +157,48 @@ document.querySelectorAll(".choosePlan").forEach(btn=>btn.onclick=()=>{openAuth(
   $("auth").scrollIntoView({behavior:"smooth",block:"start"});
  });
 });
-$("registerBtn").onclick=async()=>{
- if(!ready())return;
- const name=$("regName").value.trim(),mobile=$("regMobile").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,plan=$("regPlan").value;
- if(!name||!email||!password||mobile.length!==10||!/^\d{10}$/.test(mobile)){showMessage("नाम, सही 10 अंकों का मोबाइल, ईमेल और पासवर्ड भरें।","error");return;}
+let pendingOtpEmail = "";
+async function sendRegistrationOtp() {
+ if(!ready()) return;
+ const name=$("regName").value.trim();
+ const mobile=$("regMobile").value.trim();
+ const email=$("regEmail").value.trim().toLowerCase();
+ const password=$("regPassword").value;
+ const plan=$("regPlan").value;
+ if(!name||!email||!password||mobile.length!==10||!/^\d{10}$/.test(mobile)){
+  showMessage("नाम, सही 10 अंकों का मोबाइल, Gmail और Password भरें।","error");return;
+ }
+ if(!/^[^\s@]+@gmail\.com$/i.test(email)){
+  showMessage("कृपया @gmail.com वाला सही Gmail Address भरें।","error");return;
+ }
  if(password.length<6){showMessage("Password कम से कम 6 अक्षर का होना चाहिए।","error");return;}
- $("registerBtn").disabled=true;
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,mobile,plan},emailRedirectTo:location.origin}});
- $("registerBtn").disabled=false;
- if(error){showMessage(error.message,"error");return;}
- if(data.user){showMessage("Registration request भेज दी गई है। Email verify करें। Email verification के बाद admin approval होगा।","success");}
+ $("sendEmailOtpBtn").disabled=true;
+ const {error}=await db.auth.signInWithOtp({
+  email,
+  options:{shouldCreateUser:true,data:{full_name:name,mobile,plan}}
+ });
+ $("sendEmailOtpBtn").disabled=false;
+ if(error){showMessage("OTP भेजा नहीं जा सका: "+error.message,"error");return;}
+ pendingOtpEmail=email;
+ $("emailOtpArea").classList.remove("hidden");
+ $("regEmail").readOnly=true;
+ showMessage("6 अंकों का OTP आपके Gmail पर भेज दिया गया है। Inbox और Spam folder जाँचें।","success");
+}
+$("sendEmailOtpBtn").onclick=sendRegistrationOtp;
+$("resendEmailOtpBtn").onclick=sendRegistrationOtp;
+$("verifyEmailOtpBtn").onclick=async()=>{
+ if(!ready())return;
+ const email=$("regEmail").value.trim().toLowerCase();
+ const token=$("emailOtp").value.trim();
+ if(!pendingOtpEmail||email!==pendingOtpEmail){showMessage("पहले Gmail OTP भेजें।","error");return;}
+ if(!/^\d{6}$/.test(token)){showMessage("6 अंकों का सही OTP भरें।","error");return;}
+ $("verifyEmailOtpBtn").disabled=true;
+ const {data,error}=await db.auth.verifyOtp({email,token,type:"email"});
+ $("verifyEmailOtpBtn").disabled=false;
+ if(error){showMessage("OTP गलत या expire हो गया है: "+error.message,"error");return;}
+ pendingOtpEmail="";
+ showMessage("Gmail सफलतापूर्वक verify हो गया। आपका अकाउंट बन गया है।","success");
+ if(data.user) await loadDashboard(data.user);
 };
 $("loginBtn").onclick=async()=>{
  if(!ready())return;const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
@@ -170,22 +208,4 @@ $("loginBtn").onclick=async()=>{
 };
 $("saveNewPasswordBtn").onclick=async()=>{
  if(!ready())return;const password=$("newPassword").value;
- if(password.length<6){showMessage("Password कम से कम 6 अक्षर का होना चाहिए।","error");return;}
- const {error}=await db.auth.updateUser({password});
- if(error){showMessage(error.message,"error");return;}
- showMessage("Password सफलतापूर्वक बदल गया। अब Login करें।","success");$("newPasswordArea").classList.add("hidden");$("sendResetBtn").classList.remove("hidden");
-};
-$("sendResetBtn").onclick=async()=>{
- if(!ready())return;const email=$("resetEmail").value.trim();if(!email){showMessage("Email भरें।","error");return;}
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin});
- showMessage(error?error.message:"यदि यह ईमेल registered है तो password reset link भेज दिया गया है।","success");
-};
-$("logoutBtn").onclick=async()=>{if(db)await db.auth.signOut();currentUser=null;$("dashboard").classList.add("hidden");openAuth("login");};
-async function loadDashboard(user){
- currentUser=user;$("auth").classList.add("hidden");$("dashboard").classList.remove("hidden");
- $("welcome").textContent="Welcome, "+(user.user_metadata?.full_name||"Partner");$("userInfo").textContent=user.email;
- $("partnerPanel").classList.add("hidden");$("adminPanel").classList.add("hidden");
- const {data:profile,error}=await db.from("profiles").select("full_name,mobile,role").eq("id",user.id).maybeSingle();
- if(error){showMessage("Profile load नहीं हुआ: "+error.message,"error","approvalInfo");}
- const role=profile?.role||"partner";$("accountRole").textContent=role==="admin"?"Administrator":"Partner";
- if(role==="admin"){ $("adminPanel").classList.remove("hidden");$("ap
+ if(password.l
