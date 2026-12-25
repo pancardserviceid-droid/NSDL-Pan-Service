@@ -212,7 +212,7 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
     if(pe)console.warn("Profile lookup:",pe.message);
     const admin=profile?.role==="admin";
     $("accountRole").textContent=admin?"Admin":"Partner";
-    if(admin){$("adminPanel").classList.remove("hidden");await loadAdminRequests();return;}
+   $("paymentPanel").classList.toggle("hidden",admin); if(admin){$("adminPanel").classList.remove("hidden");await loadAdminRequests();return;}
     try{await ensurePartnerRequest(user);}catch(e){$("approvalInfo").textContent=e.message;return;}
    const {data:req,error}=await db.from("partner_requests").select("plan,status,account_status,partner_id,mobile,full_name").eq("user_id",user.id).maybeSingle();
     if(error){$("approvalInfo").textContent="Account details load नहीं हुए: "+error.message;return;}
