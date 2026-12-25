@@ -84,6 +84,30 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}.actions
   <div class="message info" id="approvalInfo">आपका account approval की प्रतीक्षा में है।</div>
   <div class="statgrid"><div class="stat">Account Role<b id="accountRole">Partner</b></div><div class="stat">Partner ID<b id="partnerId">Pending</b></div><div class="stat">Wallet Balance<b>₹0</b></div></div>
   <p>Plan: <b id="partnerPlan">Retailer</b> | Status: <span class="status" id="partnerStatus">PENDING</span></p>
+ </div><div class="panel hidden" id="paymentPanel">
+  <h2>💳 Partner Registration Payment</h2>
+  <p>अपना Registration Plan चुनें और भुगतान करें।</p>
+
+  <label>Selected Plan</label>
+  <select id="paymentPlan">
+    <option value="Retailer">Retailer - ₹99</option>
+    <option value="Distributor">Distributor - ₹199</option>
+    <option value="Super Distributor">Super Distributor - ₹299</option>
+  </select>
+
+  <label>Payment Amount</label>
+  <input id="paymentAmount" value="₹99" readonly>
+
+  <button id="payNowBtn" type="button">Pay Now with UPI</button>
+
+  <label>UPI Transaction ID / UTR</label>
+  <input id="paymentUtr" placeholder="12 digit या उपलब्ध UTR नंबर">
+
+  <button id="submitPaymentBtn" type="button">Submit Payment Details</button>
+
+  <div id="paymentMessage" class="message info">
+    भुगतान करने के बाद UTR जमा करें। Admin भुगतान की जाँच करेगा।
+  </div>
  </div>
  <div class="panel hidden" id="partnerPanel"><h2>Partner Services</h2><div class="grid">
   <div class="tile"><span>📝</span>NSDL e-KYC PAN</div><div class="tile"><span>✍️</span>NSDL e-Sign PAN</div><div class="tile"><span>💳</span>UTI PSA Wallet Load</div><div class="tile"><span>🪪</span>Smart NSDL PAN</div><div class="tile"><span>📄</span>Offline PAN (UTI)</div><div class="tile"><span>🪪</span>Smart UTI PAN</div><div class="tile"><span>🔍</span>Find PAN</div><div class="tile"><span>📋</span>PAN Details Check</div><div class="tile"><span>🚘</span>Vehicle Insurance</div><div class="tile"><span>💰</span>Add Money</div></div>
