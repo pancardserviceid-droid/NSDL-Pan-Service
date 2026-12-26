@@ -111,7 +111,7 @@ small{color:#806f62}
 <input id="amount" readonly value="₹99">
 
 <p class="msg">
-रजिस्ट्रेशन के बाद चुने हुए प्लान का QR Code दिखाई देगा। Admin वास्तविक भुगतान की जाँच करके ID Active करेगा।
+रजिस्ट्रेशन के बाद चुने हुए प्लान का QR Code दिखेगा। Admin भुगतान की वास्तविक जाँच करके ID Active करेगा।
 </p>
 
 <label>
@@ -130,7 +130,7 @@ small{color:#806f62}
 <h2 id="payAmount">₹99</h2>
 
 <div class="qr-box">
-<b id="qrTitle">₹99 Payment QR Code</b>
+<b>अपने प्लान का QR Code स्कैन करके भुगतान करें</b>
 
 <img
 id="qrImage"
@@ -142,8 +142,8 @@ class="qr-image"
 <div class="pay-note">
 <b>भुगतान करने का तरीका:</b><br>
 1. Paytm, PhonePe या Google Pay खोलें।<br>
-2. ऊपर दिए QR Code को स्कैन करें।<br>
-3. QR में दिखाई गई रकम जाँचें: <b id="qrAmount">₹99</b><br>
+2. ऊपर दिख रहा QR Code स्कैन करें।<br>
+3. QR में दिखाई गई रकम जाँचें।<br>
 4. भुगतान पूरा करें।<br>
 5. नीचे UTR / Transaction ID जमा करें।
 </div>
@@ -154,6 +154,16 @@ class="qr-image"
 
 <button id="submitUtr">Submit Payment Details</button>
 <div id="paymentMessage" class="msg hidden"></div>
+</section>
+
+<section class="panel hidden" id="login">
+<h2>Partner Login</h2>
+<label>Gmail ID</label>
+<input id="loginEmail" type="email">
+<label>Password</label>
+<input id="loginPassword" type="password">
+<button id="loginBtn">Login</button>
+<div id="loginMessage" class="msg"></div>
 </section>
 
 <section class="panel">
@@ -181,7 +191,7 @@ const prices={
  "Super Distributor":299
 };
 
-const qrFiles={
+const qrImages={
  Retailer:"./qr-99.jpg",
  Distributor:"./qr-199.jpg",
  "Super Distributor":"./qr-299.jpg"
@@ -198,16 +208,12 @@ function message(id,text){
 function updatePlan(){
  selectedPlan=$("plan").value;
 
- const amount=prices[selectedPlan];
-
- $("amount").value="₹"+amount;
- $("payAmount").textContent="₹"+amount;
- $("qrAmount").textContent="₹"+amount;
+ $("amount").value="₹"+prices[selectedPlan];
+ $("payAmount").textContent="₹"+prices[selectedPlan];
  $("selectedPlan").textContent=selectedPlan;
 
- // चुने हुए प्लान का सही QR दिखाएँ
- $("qrImage").src=qrFiles[selectedPlan];
- $("qrTitle").textContent="₹"+amount+" Payment QR Code";
+ // चुने हुए प्लान का अलग QR दिखाएँ
+ $("qrImage").src=qrImages[selectedPlan];
  $("qrImage").alt=selectedPlan+" Payment QR Code";
 }
 
@@ -240,7 +246,8 @@ $("registerBtn").onclick=async()=>{
  const address=$("address").value.trim();
  const pin=$("pin").value.trim();
 
- if(!name||!/^[6-9]\d{9}$/.test(mobile)||
+ if(!name||
+ !/^[6-9]\d{9}$/.test(mobile)||
  !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||
  !business||!state||!address||!/^\d{6}$/.test(pin)){
   message("registerMessage","कृपया सभी जानकारी सही भरें।");
@@ -322,7 +329,10 @@ $("submitUtr").onclick=async()=>{
   if(!data||!data.success)
    throw new Error(data?.error||"UTR submit नहीं हुआ");
 
-  message("paymentMessage","UTR जमा हो गया। Admin आपके वास्तविक भुगतान की जाँच करेगा। भुगतान की पुष्टि के बाद आगे की प्रक्रिया होगी।");
+  message(
+   "paymentMessage",
+   "UTR जमा हो गया। Admin आपके वास्तविक भुगतान की जाँच करेगा। भुगतान की पुष्टि के बाद आगे की प्रक्रिया होगी।"
+  );
 
   $("utr").value="";
   registrationToken="";
