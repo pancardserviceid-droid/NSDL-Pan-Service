@@ -24,7 +24,7 @@ button:disabled{opacity:.6}
 .plan{border:1px solid #f0e2d5;padding:12px;border-radius:10px;margin:9px 0}
 .price{font-size:25px;font-weight:bold;color:#f47716}
 .msg{padding:12px;background:#fff1df;border-radius:8px;margin-top:12px;white-space:pre-wrap}
-.hidden{display:none}
+.hidden{display:none!important}
 small{color:#806f62}
 .qr-box{text-align:center;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px;margin-top:15px}
 .qr-image{display:block;width:100%;max-width:340px;height:auto;margin:12px auto;border:1px solid #eee;border-radius:8px}
@@ -111,7 +111,7 @@ small{color:#806f62}
 <input id="amount" readonly value="₹99">
 
 <p class="msg">
-रजिस्ट्रेशन के बाद चुने हुए प्लान का Paytm QR Code दिखेगा। Admin भुगतान की वास्तविक जाँच करके ID Active करेगा।
+रजिस्ट्रेशन के बाद आपके चुने हुए प्लान का QR Code दिखेगा। Admin भुगतान की वास्तविक जाँच करके ID Active करेगा।
 </p>
 
 <label>
@@ -124,26 +124,34 @@ small{color:#806f62}
 </section>
 
 <section class="panel hidden" id="payment">
-<h2>Paytm Business QR Payment</h2>
+<h2>UPI QR Code Payment</h2>
 
 <p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
 <h2 id="payAmount">₹99</h2>
 
 <div class="qr-box">
-<b>नीचे दिए QR Code को स्कैन करके भुगतान करें</b>
+<b id="qrTitle">Retailer ₹99 Payment QR Code</b>
 
-<img
-id="qrImage"
+<img id="qr99"
 src="./qr-99.jpg"
-alt="ASMitra Payment QR Code"
-class="qr-image"
->
+alt="Retailer 99 QR Code"
+class="qr-image">
+
+<img id="qr199"
+src="./qr-199.jpg"
+alt="Distributor 199 QR Code"
+class="qr-image hidden">
+
+<img id="qr299"
+src="./qr-299.jpg"
+alt="Super Distributor 299 QR Code"
+class="qr-image hidden">
 
 <div class="pay-note">
 <b>भुगतान करने का तरीका:</b><br>
-1. Paytm या किसी UPI App को खोलें।<br>
-2. ऊपर दिए QR Code को स्कैन करें।<br>
-3. भुगतान की रकम खुद भरें: <b id="qrAmount">₹99</b><br>
+1. PhonePe, Google Pay, Paytm या किसी UPI App को खोलें।<br>
+2. ऊपर दिख रहे QR Code को स्कैन करें।<br>
+3. भुगतान करने से पहले रकम जाँच लें: <b id="qrAmount">₹99</b><br>
 4. भुगतान पूरा करें।<br>
 5. नीचे UTR / Transaction ID जमा करें।
 </div>
@@ -181,12 +189,6 @@ const prices={
  "Super Distributor":299
 };
 
-const qrFiles={
- Retailer:"./qr-99.jpg",
- Distributor:"./qr-199.jpg",
- "Super Distributor":"./qr-299.jpg"
-};
-
 let registrationToken="";
 let selectedPlan="Retailer";
 
@@ -197,14 +199,26 @@ function message(id,text){
 
 function updatePlan(){
  selectedPlan=$("plan").value;
+ const amount=prices[selectedPlan];
 
- $("amount").value="₹"+prices[selectedPlan];
- $("payAmount").textContent="₹"+prices[selectedPlan];
- $("qrAmount").textContent="₹"+prices[selectedPlan];
+ $("amount").value="₹"+amount;
+ $("payAmount").textContent="₹"+amount;
+ $("qrAmount").textContent="₹"+amount;
  $("selectedPlan").textContent=selectedPlan;
 
- // चुने हुए प्लान का QR Code दिखाएँ
- $("qrImage").src=qrFiles[selectedPlan];
+ $("qr99").classList.toggle("hidden",selectedPlan!=="Retailer");
+ $("qr199").classList.toggle("hidden",selectedPlan!=="Distributor");
+ $("qr299").classList.toggle("hidden",selectedPlan!=="Super Distributor");
+
+ if(selectedPlan==="Retailer"){
+  $("qrTitle").textContent="Retailer ₹99 Payment QR Code";
+ }
+ else if(selectedPlan==="Distributor"){
+  $("qrTitle").textContent="Distributor ₹199 Payment QR Code";
+ }
+ else{
+  $("qrTitle").textContent="Super Distributor ₹299 Payment QR Code";
+ }
 }
 
 document.querySelectorAll(".choose").forEach(btn=>{
@@ -269,16 +283,12 @@ $("registerBtn").onclick=async()=>{
   if(error)throw error;
   if(!data||!data.success)throw new Error(data?.error||"Registration failed");
 
-  if(!data.request_token){
-   throw new Error("Registration token नहीं मिला।");
-  }
-
   registrationToken=data.request_token;
-
-  updatePlan();
 
   $("payment").classList.remove("hidden");
   $("registration").classList.add("hidden");
+
+  updatePlan();
   $("payment").scrollIntoView({behavior:"smooth"});
 
  }catch(e){
