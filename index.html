@@ -111,7 +111,7 @@ small{color:#806f62}
 <input id="amount" readonly value="₹99">
 
 <p class="msg">
-रजिस्ट्रेशन के बाद Paytm QR Code से भुगतान करें। Admin भुगतान की वास्तविक जाँच करके ID Active करेगा।
+रजिस्ट्रेशन के बाद चुने हुए प्लान का QR Code दिखाई देगा। Admin वास्तविक भुगतान की जाँच करके ID Active करेगा।
 </p>
 
 <label>
@@ -124,25 +124,26 @@ small{color:#806f62}
 </section>
 
 <section class="panel hidden" id="payment">
-<h2>Paytm Business QR Payment</h2>
+<h2>UPI Payment</h2>
 
 <p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
 <h2 id="payAmount">₹99</h2>
 
 <div class="qr-box">
-<b>Paytm QR Code स्कैन करके भुगतान करें</b>
+<b id="qrTitle">₹99 Payment QR Code</b>
 
 <img
-src="./paytm-qr.jpg"
-alt="ASMitra Paytm Business QR Code"
+id="qrImage"
+src="./qr-99.jpg"
+alt="ASMitra Payment QR Code"
 class="qr-image"
 >
 
 <div class="pay-note">
 <b>भुगतान करने का तरीका:</b><br>
-1. Paytm या किसी UPI App को खोलें।<br>
+1. Paytm, PhonePe या Google Pay खोलें।<br>
 2. ऊपर दिए QR Code को स्कैन करें।<br>
-3. अपनी चुनी हुई रकम भरें: <b id="qrAmount">₹99</b><br>
+3. QR में दिखाई गई रकम जाँचें: <b id="qrAmount">₹99</b><br>
 4. भुगतान पूरा करें।<br>
 5. नीचे UTR / Transaction ID जमा करें।
 </div>
@@ -153,16 +154,6 @@ class="qr-image"
 
 <button id="submitUtr">Submit Payment Details</button>
 <div id="paymentMessage" class="msg hidden"></div>
-</section>
-
-<section class="panel hidden" id="login">
-<h2>Partner Login</h2>
-<label>Gmail ID</label>
-<input id="loginEmail" type="email">
-<label>Password</label>
-<input id="loginPassword" type="password">
-<button id="loginBtn">Login</button>
-<div id="loginMessage" class="msg"></div>
 </section>
 
 <section class="panel">
@@ -190,6 +181,12 @@ const prices={
  "Super Distributor":299
 };
 
+const qrFiles={
+ Retailer:"./qr-99.jpg",
+ Distributor:"./qr-199.jpg",
+ "Super Distributor":"./qr-299.jpg"
+};
+
 let registrationToken="";
 let selectedPlan="Retailer";
 
@@ -200,10 +197,18 @@ function message(id,text){
 
 function updatePlan(){
  selectedPlan=$("plan").value;
- $("amount").value="₹"+prices[selectedPlan];
- $("payAmount").textContent="₹"+prices[selectedPlan];
- $("qrAmount").textContent="₹"+prices[selectedPlan];
+
+ const amount=prices[selectedPlan];
+
+ $("amount").value="₹"+amount;
+ $("payAmount").textContent="₹"+amount;
+ $("qrAmount").textContent="₹"+amount;
  $("selectedPlan").textContent=selectedPlan;
+
+ // चुने हुए प्लान का सही QR दिखाएँ
+ $("qrImage").src=qrFiles[selectedPlan];
+ $("qrTitle").textContent="₹"+amount+" Payment QR Code";
+ $("qrImage").alt=selectedPlan+" Payment QR Code";
 }
 
 document.querySelectorAll(".choose").forEach(btn=>{
@@ -266,13 +271,18 @@ $("registerBtn").onclick=async()=>{
   });
 
   if(error)throw error;
-  if(!data||!data.success)throw new Error(data?.error||"Registration failed");
+  if(!data||!data.success)
+   throw new Error(data?.error||"Registration failed");
+
+  if(!data.request_token)
+   throw new Error("Registration token नहीं मिला।");
 
   registrationToken=data.request_token;
 
+  updatePlan();
+
   $("payment").classList.remove("hidden");
   $("registration").classList.add("hidden");
-  updatePlan();
   $("payment").scrollIntoView({behavior:"smooth"});
 
  }catch(e){
@@ -309,9 +319,11 @@ $("submitUtr").onclick=async()=>{
   });
 
   if(error)throw error;
-  if(!data||!data.success)throw new Error(data?.error||"UTR submit नहीं हुआ");
+  if(!data||!data.success)
+   throw new Error(data?.error||"UTR submit नहीं हुआ");
 
   message("paymentMessage","UTR जमा हो गया। Admin आपके वास्तविक भुगतान की जाँच करेगा। भुगतान की पुष्टि के बाद आगे की प्रक्रिया होगी।");
+
   $("utr").value="";
   registrationToken="";
 
