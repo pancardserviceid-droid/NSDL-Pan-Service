@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#f47716">
 <title>ASMitra.in | Partner Registration</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff8f1;color:#352317;font:16px Arial}
@@ -17,15 +19,19 @@ h1,h2{color:#352317}
 .brand span{color:#f47716}
 label{display:block;font-weight:bold;font-size:14px;margin-top:12px}
 input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin-top:6px;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#f47716;color:white;font-weight:bold;font-size:16px;margin-top:14px}
-.secondary{background:#fff0e3;color:#99460d}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:#f47716;color:white;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
+button:disabled{opacity:.6}
 .plan{border:1px solid #f0e2d5;padding:12px;border-radius:10px;margin:9px 0}
 .price{font-size:25px;font-weight:bold;color:#f47716}
 .msg{padding:12px;background:#fff1df;border-radius:8px;margin-top:12px;white-space:pre-wrap}
 .hidden{display:none}
 small{color:#806f62}
+.qr-box{text-align:center;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px;margin-top:15px}
+.qr-image{display:block;width:100%;max-width:340px;height:auto;margin:12px auto;border:1px solid #eee;border-radius:8px}
+.pay-note{background:#fff1df;padding:12px;border-radius:8px;text-align:left;line-height:1.6}
 </style>
 </head>
+
 <body>
 <header>
 <div class="brand">ASMitra<span>.in</span></div>
@@ -105,7 +111,7 @@ small{color:#806f62}
 <input id="amount" readonly value="₹99">
 
 <p class="msg">
-रजिस्ट्रेशन के बाद UPI भुगतान करें। Admin भुगतान की वास्तविक जाँच करके ID Active करेगा।
+रजिस्ट्रेशन के बाद Paytm QR Code से भुगतान करें। Admin भुगतान की वास्तविक जाँच करके ID Active करेगा।
 </p>
 
 <label>
@@ -118,14 +124,32 @@ small{color:#806f62}
 </section>
 
 <section class="panel hidden" id="payment">
-<h2>UPI Payment</h2>
+<h2>Paytm Business QR Payment</h2>
+
 <p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
 <h2 id="payAmount">₹99</h2>
 
-<button id="payBtn">Pay Now with UPI</button>
+<div class="qr-box">
+<b>Paytm QR Code स्कैन करके भुगतान करें</b>
+
+<img
+src="./paytm-qr.jpg"
+alt="ASMitra Paytm Business QR Code"
+class="qr-image"
+>
+
+<div class="pay-note">
+<b>भुगतान करने का तरीका:</b><br>
+1. Paytm या किसी UPI App को खोलें।<br>
+2. ऊपर दिए QR Code को स्कैन करें।<br>
+3. अपनी चुनी हुई रकम भरें: <b id="qrAmount">₹99</b><br>
+4. भुगतान पूरा करें।<br>
+5. नीचे UTR / Transaction ID जमा करें।
+</div>
+</div>
 
 <label>भुगतान के बाद UTR / Transaction ID डालें</label>
-<input id="utr" placeholder="UPI Transaction ID">
+<input id="utr" maxlength="30" placeholder="UPI Transaction ID">
 
 <button id="submitUtr">Submit Payment Details</button>
 <div id="paymentMessage" class="msg hidden"></div>
@@ -147,6 +171,7 @@ small{color:#806f62}
 ASMitra स्वतंत्र Partner Portal है। यह NSDL/Protean, UTIITSL या किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं है। PAN सेवाओं के लिए अधिकृत Provider की अनुमति और API आवश्यक है।
 </small>
 </section>
+
 </main>
 
 <script>
@@ -177,6 +202,7 @@ function updatePlan(){
  selectedPlan=$("plan").value;
  $("amount").value="₹"+prices[selectedPlan];
  $("payAmount").textContent="₹"+prices[selectedPlan];
+ $("qrAmount").textContent="₹"+prices[selectedPlan];
  $("selectedPlan").textContent=selectedPlan;
 }
 
@@ -194,6 +220,10 @@ $("mobile").oninput=()=>{
  let m=$("mobile").value.replace(/\D/g,"").slice(0,10);
  $("mobile").value=m;
  $("loginId").value=m?"AS"+m:"";
+};
+
+$("pin").oninput=()=>{
+ $("pin").value=$("pin").value.replace(/\D/g,"").slice(0,6);
 };
 
 $("registerBtn").onclick=async()=>{
@@ -242,10 +272,8 @@ $("registerBtn").onclick=async()=>{
 
   $("payment").classList.remove("hidden");
   $("registration").classList.add("hidden");
-  $("payment").scrollIntoView({behavior:"smooth"});
   updatePlan();
-
-  message("registerMessage","Registration सफल हुआ। अब UPI Payment करें।");
+  $("payment").scrollIntoView({behavior:"smooth"});
 
  }catch(e){
   message("registerMessage",e.message||"कुछ गलती हुई।");
@@ -253,14 +281,6 @@ $("registerBtn").onclick=async()=>{
   $("registerBtn").disabled=false;
   $("registerBtn").textContent="Register & Continue to Payment";
  }
-};
-
-$("payBtn").onclick=()=>{
- const amount=prices[selectedPlan];
- const upi="upi://pay?pa=vishal749@nyes&pn=VISHAL&am="+amount+
- "&cu=INR&tn="+encodeURIComponent("ASMitra "+selectedPlan);
-
- window.location.href=upi;
 };
 
 $("submitUtr").onclick=async()=>{
@@ -277,6 +297,7 @@ $("submitUtr").onclick=async()=>{
  }
 
  $("submitUtr").disabled=true;
+ $("submitUtr").textContent="Please wait...";
 
  try{
   const {data,error}=await db.functions.invoke("register-payment",{
@@ -290,7 +311,7 @@ $("submitUtr").onclick=async()=>{
   if(error)throw error;
   if(!data||!data.success)throw new Error(data?.error||"UTR submit नहीं हुआ");
 
-  message("paymentMessage","UTR जमा हो गया। Admin आपके भुगतान की जाँच करेगा। जाँच के बाद आगे की प्रक्रिया होगी।");
+  message("paymentMessage","UTR जमा हो गया। Admin आपके वास्तविक भुगतान की जाँच करेगा। भुगतान की पुष्टि के बाद आगे की प्रक्रिया होगी।");
   $("utr").value="";
   registrationToken="";
 
@@ -298,6 +319,7 @@ $("submitUtr").onclick=async()=>{
   message("paymentMessage",e.message||"UTR जमा नहीं हुआ।");
  }finally{
   $("submitUtr").disabled=false;
+  $("submitUtr").textContent="Submit Payment Details";
  }
 };
 
