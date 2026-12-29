@@ -1,159 +1,174 @@
+
 <!doctype html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f47716">
-<title>ASMitra.in | Partner Registration</title>
+<title>ASMitra.in | NSDL PAN SERVICE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- background:#fff7ef;
- color:#352317;
- font:16px Arial,sans-serif;
-}
-header{
- background:linear-gradient(120deg,#e96300,#ff922b);
- color:white;
- padding:22px 16px;
- box-shadow:0 4px 16px #0002;
-}
-.header-inner{max-width:850px;margin:auto}
-.brand{
- font-size:30px;
- font-weight:800;
- color:white;
-}
-.brand span{color:#ffe6c8}
-header small{color:#fff2e5}
-.wrap{
- max-width:850px;
- margin:22px auto;
- padding:0 14px;
-}
-.panel{
- background:white;
- border:1px solid #f0dfd0;
- border-radius:18px;
- padding:22px;
- margin:16px 0;
- box-shadow:0 7px 25px #57351a0d;
-}
-h1{font-size:27px;margin:0 0 10px}
-h2{font-size:22px;margin:0 0 16px}
-.intro{color:#806f62;line-height:1.6}
-.plans-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:12px;
- margin-top:18px;
-}
-.plan{
- background:#fffaf5;
- border:1px solid #f0ddca;
- border-radius:15px;
- padding:16px 12px;
- text-align:center;
-}
-.plan b{font-size:16px}
-.price{
- font-size:27px;
- font-weight:800;
- color:#f47716;
- margin:12px 0 5px;
-}
-.plan button{font-size:14px;padding:12px 6px}
-label{
- display:block;
- font-weight:700;
- font-size:14px;
- margin-top:15px;
- color:#493629;
-}
-input,select{
- width:100%;
- padding:14px;
- border:1px solid #dfd8d1;
- border-radius:10px;
- margin-top:7px;
- font-size:16px;
- background:white;
- color:#352317;
- outline:none;
-}
-input:focus,select:focus{
- border-color:#f47716;
- box-shadow:0 0 0 3px #f4771620;
-}
-input[readonly]{
- background:#fff3e7;
- color:#a84d08;
- font-weight:bold;
-}
-button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:11px;
- background:linear-gradient(100deg,#ed6800,#ff8a18);
- color:white;
- font-weight:700;
- font-size:16px;
- margin-top:14px;
- cursor:pointer;
- box-shadow:0 4px 10px #f4771630;
-}
-button:disabled{opacity:.6;cursor:not-allowed}
-.msg{
- padding:13px;
- background:#fff1df;
- border:1px solid #f4d7b7;
- border-radius:10px;
- margin-top:13px;
- line-height:1.5;
- white-space:pre-wrap;
-}
+body{margin:0;background:#fff8f0;color:#392013;font-family:Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
 .hidden{display:none!important}
-small{color:#806f62}
-.qr-box{
- text-align:center;
- background:#fffaf5;
- border:1px solid #f0ddca;
- border-radius:15px;
- padding:17px;
- margin-top:15px;
+.container{width:min(1160px,94%);margin:auto}
+
+/* HEADER */
+header{background:#fffaf4;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #542b1712}
+.nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:250px}
+.brand-mark{width:58px;height:58px;border:4px solid #f47716;border-radius:50%;display:grid;place-items:center;color:#f47716;font-size:32px;font-weight:900;transform:rotate(-12deg)}
+.brand-name{font-size:30px;font-weight:900;letter-spacing:-1px;color:#e96c0b}
+.brand-name span{color:#392013}
+.brand small{display:block;font-size:16px;font-weight:800;color:#392013;margin-top:-2px}
+.nav-links{display:flex;align-items:center;gap:26px;font-weight:700;font-size:15px}
+.nav-links a:hover{color:#f47716}
+.nav-actions{display:flex;gap:12px}
+.nav-btn{border:0;border-radius:30px;padding:13px 22px;font-size:15px;font-weight:700;background:#48200c;color:white}
+.nav-btn.orange{background:#f47716}
+.menu-btn{display:none;border:0;background:#fff0e1;color:#54250c;border-radius:10px;padding:10px 13px;font-size:22px}
+
+/* HERO */
+.hero{background:linear-gradient(110deg,#fff0df 0%,#ffe0bf 48%,#ff941e 48%,#f47708 100%);overflow:hidden}
+.hero-inner{min-height:320px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+.hero-copy{padding:32px 0}
+.hero h1{font-size:clamp(34px,4.2vw,49px);line-height:1.12;margin:0 0 12px;color:#40200f;font-weight:900}
+.hero-sub{font-size:20px;font-weight:800;margin:0 0 17px}
+.hero-points{display:grid;gap:8px;font-size:17px;font-weight:600}
+.hero-points span:before{content:"✓";display:inline-grid;place-items:center;background:#f47716;color:white;width:22px;height:22px;border-radius:50%;margin-right:10px;font-weight:900}
+.primary-btn{display:inline-block;background:#f47708;color:white;border:0;border-radius:28px;padding:14px 28px;font-weight:800;font-size:16px;margin-top:18px;box-shadow:0 5px 12px #9b420c22}
+.hero-art{height:290px;position:relative;display:flex;align-items:center;justify-content:center}
+.hero-swoosh{position:absolute;width:110%;height:110%;right:-10%;background:#54220b;clip-path:polygon(25% 10%,100% 0,100% 100%,0 100%);border-radius:40px;opacity:.97}
+.hero-message{position:absolute;right:4%;top:25px;color:#fff4df;font-size:28px;font-weight:900;text-align:center;transform:rotate(-5deg);z-index:2}
+.hero-message strong{display:block;color:#ffb21c;font-size:52px;font-style:italic}
+.sample-card{position:relative;z-index:3;width:min(330px,75%);height:190px;background:linear-gradient(135deg,#d9f0ff,#8dc9ed);border:5px solid #fff;border-radius:17px;box-shadow:0 14px 24px #36160544;transform:rotate(-9deg);padding:16px;color:#184c72}
+.sample-card:after{content:"SAMPLE";position:absolute;right:10px;bottom:8px;font-size:12px;font-weight:900;letter-spacing:2px;color:#245d83}
+.sample-title{font-weight:900;font-size:19px;line-height:1.1}
+.sample-title small{display:block;font-size:10px;margin-top:3px}
+.sample-body{display:flex;gap:14px;margin-top:20px;align-items:center}
+.sample-photo{width:70px;height:82px;background:linear-gradient(#6f8290,#344b60);border-radius:5px;position:relative}
+.sample-photo:before{content:"";position:absolute;width:29px;height:29px;border-radius:50%;background:#d0d9df;left:20px;top:9px}
+.sample-photo:after{content:"";position:absolute;width:49px;height:34px;border-radius:25px 25px 4px 4px;background:#d0d9df;left:10px;bottom:0}
+.sample-lines{flex:1;display:grid;gap:10px}
+.sample-lines i{height:8px;border-radius:5px;background:#477a9d;display:block}
+
+/* SECTIONS */
+.section{padding:26px 0}
+.section-title{text-align:center;font-size:26px;font-weight:900;margin:0 0 20px;color:#48220f}
+.section-title:before,.section-title:after{content:"";display:inline-block;vertical-align:middle;width:75px;height:2px;background:#f4a12e;margin:0 16px}
+.services-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.service{background:#fffaf5;border:1px solid #f3dfc9;border-radius:16px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 8px;box-shadow:0 4px 12px #5a2c1010}
+.service-icon{font-size:35px;color:#54250d;line-height:1.2;margin-bottom:8px}
+.service b{font-size:16px;line-height:1.25}
+
+/* PRICING */
+.pricing{background:#fffaf3;padding:24px 0 20px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan-card{background:#fffaf5;border:2px solid #f3d4ad;border-radius:15px;overflow:visible;position:relative;box-shadow:0 5px 12px #6a321016;text-align:center}
+.plan-head{background:#54230c;color:white;padding:10px;font-size:21px;font-weight:900;border-radius:11px 11px 0 0}
+.plan-card.featured .plan-head{background:#f47708}
+.plan-price{font-size:43px;font-weight:900;color:#4a210e;margin:6px 0}
+.plan-benefits{list-style:none;text-align:left;margin:0 auto 10px;padding:0 22px;max-width:290px;line-height:1.65;font-size:15px}
+.plan-benefits li:before{content:"✓";font-weight:900;margin-right:10px}
+.plan-card button{border:0;background:#f47708;color:white;border-radius:25px;padding:10px 25px;font-size:15px;font-weight:800;margin:0 0 12px;min-width:52%}
+.best-value{position:absolute;right:-18px;top:-18px;background:#ffb719;color:#3b200c;border-radius:50%;width:68px;height:68px;display:grid;place-items:center;text-align:center;font-size:14px;font-weight:900;box-shadow:0 3px 7px #6c390c33;transform:rotate(9deg)}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#fff0df;border-radius:18px;padding:18px 12px}
+.step{text-align:center;position:relative;font-weight:700;font-size:15px}
+.step-icon{width:62px;height:62px;margin:0 auto 8px;border-radius:50%;background:#ffe0ae;display:grid;place-items:center;font-size:29px;color:#54230c;position:relative}
+.step-num{position:absolute;top:-8px;right:0;background:#f47708;color:white;border-radius:50%;width:24px;height:24px;font-size:13px;display:grid;place-items:center}
+.step-arrow{position:absolute;right:-18px;top:15px;color:#f47708;font-size:31px;font-weight:900}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.why-item{background:#fff0e5;border-radius:12px;padding:16px 12px;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;font-weight:700;font-size:14px}
+.why-icon{font-size:30px;color:#f47708}
+
+/* CTA / FOOTER */
+.help-strip{background:linear-gradient(100deg,#f47708,#ff9415);color:white;padding:15px 0}
+.help-inner{display:flex;align-items:center;justify-content:center;gap:20px;font-size:21px;font-weight:800;text-align:center}
+.whatsapp-icon{font-size:34px}
+.help-inner a{background:#48200c;color:white;border-radius:28px;padding:13px 30px;font-size:16px}
+footer{background:#3b1808;color:white;padding:18px 0 0}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer-brand .brand-name{color:#f47716}
+.footer-brand .brand-name span{color:white}
+.footer-brand small{color:white}
+.footer-links{display:flex;gap:18px;font-size:14px}
+.socials{display:flex;gap:12px;font-size:23px}
+.copyright{text-align:center;border-top:1px solid #96512c;margin-top:14px;padding:12px;font-size:13px;color:#fff0e4}
+
+/* REGISTRATION AND PAYMENT */
+.form-wrap{padding:30px 0}
+.panel{background:white;border:1px solid #f0dfd0;border-radius:18px;padding:22px;margin:16px auto;box-shadow:0 7px 25px #57351a0d;max-width:850px}
+.panel h2{font-size:24px;margin:0 0 12px}
+.intro{color:#806f62;line-height:1.6}
+label{display:block;font-weight:700;font-size:14px;margin-top:15px;color:#493629}
+input,select{width:100%;padding:14px;border:1px solid #dfd8d1;border-radius:10px;margin-top:7px;font-size:16px;background:white;color:#352317;outline:none}
+input:focus,select:focus{border-color:#f47716;box-shadow:0 0 0 3px #f4771620}
+input[readonly]{background:#fff3e7;color:#a84d08;font-weight:bold}
+.form-btn{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(100deg,#ed6800,#ff8a18);color:white;font-weight:700;font-size:16px;margin-top:14px;box-shadow:0 4px 10px #f4771630}
+.form-btn:disabled{opacity:.6;cursor:not-allowed}
+.msg{padding:13px;background:#fff1df;border:1px solid #f4d7b7;border-radius:10px;margin-top:13px;line-height:1.5;white-space:pre-wrap}
+.qr-box{text-align:center;background:#fffaf5;border:1px solid #f0ddca;border-radius:15px;padding:17px;margin-top:15px}
+.qr-image{display:block;width:100%;max-width:340px;height:auto;margin:15px auto;border:1px solid #eee;border-radius:12px}
+.pay-note{background:#fff1df;padding:15px;border-radius:11px;text-align:left;line-height:1.8}
+#terms{width:auto;accent-color:#f47716}
+
+@media(max-width:850px){
+ .nav-links{gap:13px;font-size:13px}
+ .brand{min-width:210px}
+ .brand-name{font-size:25px}
+ .nav-btn{padding:11px 15px}
+ .services-grid{grid-template-columns:repeat(3,1fr)}
+ .hero-inner{min-height:300px}
 }
-.qr-image{
- display:block;
- width:100%;
- max-width:340px;
- height:auto;
- margin:15px auto;
- border:1px solid #eee;
- border-radius:12px;
-}
-.pay-note{
- background:#fff1df;
- padding:15px;
- border-radius:11px;
- text-align:left;
- line-height:1.8;
-}
-#terms{
- width:auto;
- accent-color:#f47716;
-}
-@media(max-width:600px){
- .plans-grid{grid-template-columns:1fr}
- .plan{text-align:left;padding:16px}
- .plan button{width:100%}
- .brand{font-size:27px}
+@media(max-width:650px){
+ .nav{min-height:70px;flex-wrap:wrap;padding:8px 0}
+ .brand{min-width:0}
+ .brand-mark{width:46px;height:46px;font-size:25px}
+ .brand-name{font-size:23px}
+ .brand small{font-size:12px}
+ .menu-btn{display:block}
+ .nav-links{display:none;order:4;width:100%;flex-direction:column;align-items:flex-start;padding:12px 4px;gap:16px}
+ .nav-links.open{display:flex}
+ .nav-actions{gap:7px}
+ .nav-btn{font-size:12px;padding:10px 12px}
+ .hero-inner{grid-template-columns:1fr;gap:0}
+ .hero-copy{padding:28px 0 8px}
+ .hero h1{font-size:35px}
+ .hero-sub{font-size:17px}
+ .hero-points{font-size:15px}
+ .hero-art{height:220px;margin-top:-5px}
+ .hero-message{font-size:19px;top:14px}
+ .hero-message strong{font-size:39px}
+ .sample-card{height:150px;width:270px}
+ .sample-title{font-size:15px}
+ .sample-body{margin-top:12px}
+ .sample-photo{height:65px;width:56px}
+ .sample-photo:before{left:14px}
+ .sample-photo:after{width:42px;left:7px;height:28px}
+ .section-title{font-size:21px}
+ .section-title:before,.section-title:after{width:25px;margin:0 7px}
+ .services-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .service{min-height:108px}
+ .pricing-grid{grid-template-columns:1fr;gap:24px;padding:0 8px}
+ .plan-card{max-width:430px;width:100%;margin:auto}
+ .steps{grid-template-columns:repeat(2,1fr);row-gap:22px}
+ .step-arrow{display:none}
+ .why-grid{grid-template-columns:repeat(2,1fr)}
+ .why-item{font-size:12px;flex-direction:column;gap:5px}
+ .help-inner{flex-wrap:wrap;font-size:17px;gap:10px}
+ .help-inner a{padding:11px 22px}
+ .footer-top{flex-direction:column;text-align:center}
+ .footer-links{flex-wrap:wrap;justify-content:center}
+ .socials{justify-content:center}
  .panel{padding:17px}
- h1{font-size:24px}
 }
 </style>
 </head>
@@ -161,312 +176,266 @@ small{color:#806f62}
 <body>
 
 <header>
- <div class="header-inner">
-  <div class="brand">ASMitra<span>.in</span></div>
-  <small>NSDL PAN SERVICE · Independent Partner Portal</small>
+ <div class="container nav">
+  <a href="#home" class="brand">
+   <div class="brand-mark">✦</div>
+   <div>
+    <div class="brand-name">AS<span>Mitra.in</span></div>
+    <small>NSDL PAN SERVICE</small>
+   </div>
+  </a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">Home</a>
+   <a href="#services">Services⌄</a>
+   <a href="#pricing">Pricing⌄</a>
+   <a href="#about">About⌄</a>
+   <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+   <button class="nav-btn" onclick="openRegistration()">♟ Login</button>
+   <button class="nav-btn orange" onclick="openRegistration()">✎ Register</button>
+  </div>
  </div>
 </header>
 
-<main class="wrap">
+<main id="home">
 
-<section class="panel">
- <h1>Partner Registration</h1>
- <p class="intro">अपनी पसंद की ID चुनें और ASMitra के साथ अपना ऑनलाइन काम शुरू करें।</p>
-
- <div class="plans-grid">
-
-  <div class="plan">
-   <b>Retailer ID</b>
-   <div class="price">₹99</div>
-   <button type="button" class="choose" data-plan="Retailer">Retailer चुनें</button>
+<section class="hero">
+ <div class="container hero-inner">
+  <div class="hero-copy">
+   <h1>PAN Card Service<br>अब और भी आसान!</h1>
+   <p class="hero-sub">Become Our Partner &amp; Start Earning Today</p>
+   <div class="hero-points">
+    <span>Instant Registration</span>
+    <span>Secure &amp; Reliable Service</span>
+    <span>Best Commission</span>
+   </div>
+   <button class="primary-btn" onclick="openRegistration()">Register Now →</button>
   </div>
 
-  <div class="plan">
-   <b>Distributor ID</b>
-   <div class="price">₹199</div>
-   <button type="button" class="choose" data-plan="Distributor">Distributor चुनें</button>
+  <div class="hero-art">
+   <div class="hero-swoosh"></div>
+   <div class="hero-message">अपनी पहचान,<br>अब डिजिटल रूप में!<strong>PAN</strong><em>Apply Online</em></div>
+   <div class="sample-card">
+    <div class="sample-title">PAN SERVICE CARD<small>PARTNER SERVICE · SAMPLE DESIGN</small></div>
+    <div class="sample-body">
+     <div class="sample-photo"></div>
+     <div class="sample-lines"><i></i><i></i><i></i><i></i></div>
+    </div>
+   </div>
   </div>
-
-  <div class="plan">
-   <b>Super Distributor ID</b>
-   <div class="price">₹299</div>
-   <button type="button" class="choose" data-plan="Super Distributor">Super Distributor चुनें</button>
-  </div>
-
  </div>
 </section>
 
-<section class="panel" id="registration">
- <h2>Registration Form</h2>
- <p class="intro">अपनी सही जानकारी भरकर रजिस्ट्रेशन पूरा करें।</p>
-
- <label>पूरा नाम</label>
- <input id="name" placeholder="अपना पूरा नाम">
-
- <label>Login ID</label>
- <input id="loginId" readonly placeholder="AS + Mobile Number">
-
- <label>Business Name</label>
- <input id="business" placeholder="Business Name">
-
- <label>Mobile Number</label>
- <input id="mobile" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
-
- <label>Gmail ID</label>
- <input id="email" type="email" placeholder="आपकी Gmail ID">
-
- <label>State</label>
- <select id="state">
-  <option value="">State चुनें</option>
-  <option>Madhya Pradesh</option>
-  <option>Rajasthan</option>
-  <option>Uttar Pradesh</option>
-  <option>Maharashtra</option>
-  <option>Gujarat</option>
-  <option>Delhi</option>
-  <option>Bihar</option>
-  <option>Other</option>
- </select>
-
- <label>पूरा पता</label>
- <input id="address" placeholder="अपना पूरा पता">
-
- <label>PIN Code</label>
- <input id="pin" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
-
- <label>Partner Plan</label>
- <select id="plan">
-  <option value="Retailer">Retailer - ₹99</option>
-  <option value="Distributor">Distributor - ₹199</option>
-  <option value="Super Distributor">Super Distributor - ₹299</option>
- </select>
-
- <label>Registration Amount</label>
- <input id="amount" readonly value="₹99">
-
- <label>
-  <input type="checkbox" id="terms">
-  मैं नियम और शर्तें स्वीकार करता/करती हूँ।
- </label>
-
- <button id="registerBtn">Register & Continue to Payment</button>
- <div id="registerMessage" class="msg hidden"></div>
-</section>
-
-<section class="panel hidden" id="payment">
- <h2>UPI QR Code Payment</h2>
-
- <p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
- <h2 id="payAmount">₹99</h2>
-
- <div class="qr-box">
-  <b id="qrTitle">Retailer ₹99 Payment QR Code</b>
-
-  <img id="qr99"
-   src="./qr-99.jpg"
-   alt="Retailer 99 QR Code"
-   class="qr-image">
-
-  <img id="qr199"
-   src="./qr-199.jpg"
-   alt="Distributor 199 QR Code"
-   class="qr-image hidden">
-
-  <img id="qr299"
-   src="./qr-299.jpg"
-   alt="Super Distributor 299 QR Code"
-   class="qr-image hidden">
-
-  <div class="pay-note">
-   <b>भुगतान करने का तरीका:</b><br>
-   1. PhonePe, Google Pay, Paytm या किसी UPI App को खोलें।<br>
-   2. ऊपर दिख रहे QR Code को स्कैन करें।<br>
-   3. भुगतान करने से पहले रकम जाँच लें: <b id="qrAmount">₹99</b><br>
-   4. भुगतान पूरा करें।<br>
-   5. नीचे UTR / Transaction ID जमा करें।
+<section class="section" id="services">
+ <div class="container">
+  <h2 class="section-title">हमारी प्रमुख सेवाएं</h2>
+  <div class="services-grid">
+   <div class="service"><div class="service-icon">▣</div><b>PAN Card<br>Apply</b></div>
+   <div class="service"><div class="service-icon">⟳</div><b>PAN Card<br>Correction</b></div>
+   <div class="service"><div class="service-icon">▤</div><b>PAN Card<br>Reprint</b></div>
+   <div class="service"><div class="service-icon">▣</div><b>e-KYC<br>Service</b></div>
+   <div class="service"><div class="service-icon">🔗</div><b>Aadhaar<br>Link</b></div>
+   <div class="service"><div class="service-icon">⬟</div><b>Other<br>Services</b></div>
   </div>
  </div>
+</section>
 
- <label>भुगतान के बाद UTR / Transaction ID डालें</label>
- <input id="utr" maxlength="30" placeholder="UPI Transaction ID">
+<section class="pricing" id="pricing">
+ <div class="container">
+  <h2 class="section-title">Choose Your Partner Plan</h2>
+  <div class="pricing-grid">
 
- <button id="submitUtr">Submit Payment Details</button>
- <div id="paymentMessage" class="msg hidden"></div>
+   <div class="plan-card">
+    <div class="best-value">Best<br>Value</div>
+    <div class="plan-head">Retailer</div>
+    <div class="plan-price">₹99</div>
+    <ul class="plan-benefits">
+     <li>Start Earning with PAN Service</li>
+     <li>Easy Registration</li>
+     <li>Lifetime Validity</li>
+    </ul>
+    <button class="choose" data-plan="Retailer">Get Started →</button>
+   </div>
+
+   <div class="plan-card featured">
+    <div class="plan-head">Distributor</div>
+    <div class="plan-price">₹199</div>
+    <ul class="plan-benefits">
+     <li>More Earning Opportunity</li>
+     <li>Priority Support</li>
+     <li>Business Growth</li>
+    </ul>
+    <button class="choose" data-plan="Distributor">Get Started →</button>
+   </div>
+
+   <div class="plan-card">
+    <div class="plan-head">Super Distributor</div>
+    <div class="plan-price">₹299</div>
+    <ul class="plan-benefits">
+     <li>High Commission</li>
+     <li>Dedicated Support</li>
+     <li>Expand Your Business</li>
+    </ul>
+    <button class="choose" data-plan="Super Distributor">Get Started →</button>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container">
+  <h2 class="section-title">Registration Process – 4 Simple Steps</h2>
+  <div class="steps">
+   <div class="step">
+    <div class="step-icon"><span class="step-num">1</span>♟</div>
+    Register<br>Your Details
+    <span class="step-arrow">➜</span>
+   </div>
+   <div class="step">
+    <div class="step-icon"><span class="step-num">2</span><b>UPI</b></div>
+    Complete<br>Payment (UPI)
+    <span class="step-arrow">➜</span>
+   </div>
+   <div class="step">
+    <div class="step-icon"><span class="step-num">3</span>✔</div>
+    Get Your ID<br>After Verification
+    <span class="step-arrow">➜</span>
+   </div>
+   <div class="step">
+    <div class="step-icon"><span class="step-num">4</span>▥</div>
+    Start Earning
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <h2 class="section-title">Why Choose ASMitra.in ?</h2>
+  <div class="why-grid">
+   <div class="why-item"><span class="why-icon">🛡</span>100% Secure<br>&amp; Reliable</div>
+   <div class="why-item"><span class="why-icon">⚡</span>Activation After<br>Verification</div>
+   <div class="why-item"><span class="why-icon">🎧</span>Dedicated<br>Support</div>
+   <div class="why-item"><span class="why-icon">🤝</span>Trusted<br>Platforms</div>
+  </div>
+ </div>
+</section>
+
+<section class="help-strip" id="contact">
+ <div class="container help-inner">
+  <span class="whatsapp-icon">◉</span>
+  <span>Need Help? Contact Us for Support</span>
+  <a href="#registration" onclick="openRegistration()">Register Now →</a>
+ </div>
 </section>
 
 </main>
 
+<footer>
+ <div class="container footer-top">
+  <div class="brand footer-brand">
+   <div class="brand-mark">✦</div>
+   <div>
+    <div class="brand-name">AS<span>Mitra.in</span></div>
+    <small>NSDL PAN SERVICE</small>
+   </div>
+  </div>
+  <nav class="footer-links">
+   <a href="#home">Home</a><a href="#services">Services</a>
+   <a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="socials">▶　f　➤　●</div>
+ </div>
+ <div class="copyright">© 2026 ASMitra.in. All Rights Reserved. | Not an Official Government Website</div>
+</footer>
+
+<!-- REGISTRATION FORM -->
+<section class="form-wrap hidden" id="registration">
+ <div class="container">
+  <section class="panel">
+   <h2>Partner Registration</h2>
+   <p class="intro">अपनी सही जानकारी भरकर रजिस्ट्रेशन पूरा करें।</p>
+
+   <label>पूरा नाम</label>
+   <input id="name" placeholder="अपना पूरा नाम">
+
+   <label>Login ID</label>
+   <input id="loginId" readonly placeholder="AS + Mobile Number">
+
+   <label>Business Name</label>
+   <input id="business" placeholder="Business Name">
+
+   <label>Mobile Number</label>
+   <input id="mobile" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
+
+   <label>Gmail ID</label>
+   <input id="email" type="email" placeholder="आपकी Gmail ID">
+
+   <label>State</label>
+   <select id="state">
+    <option value="">State चुनें</option>
+    <option>Madhya Pradesh</option><option>Rajasthan</option>
+    <option>Uttar Pradesh</option><option>Maharashtra</option>
+    <option>Gujarat</option><option>Delhi</option><option>Bihar</option><option>Other</option>
+   </select>
+
+   <label>पूरा पता</label>
+   <input id="address" placeholder="अपना पूरा पता">
+
+   <label>PIN Code</label>
+   <input id="pin" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
+
+   <label>Partner Plan</label>
+   <select id="plan">
+    <option value="Retailer">Retailer - ₹99</option>
+    <option value="Distributor">Distributor - ₹199</option>
+    <option value="Super Distributor">Super Distributor - ₹299</option>
+   </select>
+
+   <label>Registration Amount</label>
+   <input id="amount" readonly value="₹99">
+
+   <label><input type="checkbox" id="terms"> मैं नियम और शर्तें स्वीकार करता/करती हूँ।</label>
+
+   <button class="form-btn" id="registerBtn">Register &amp; Continue to Payment</button>
+   <div id="registerMessage" class="msg hidden"></div>
+  </section>
+
+  <section class="panel hidden" id="payment">
+   <h2>UPI QR Code Payment</h2>
+   <p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
+   <h2 id="payAmount">₹99</h2>
+
+   <div class="qr-box">
+    <b id="qrTitle">Retailer ₹99 Payment QR Code</b>
+    <img id="qr99" src="./qr-99.jpg" alt="Retailer 99 QR Code" class="qr-image">
+    <img id="qr199" src="./qr-199.jpg" alt="Distributor 199 QR Code" class="qr-image hidden">
+    <img id="qr299" src="./qr-299.jpg" alt="Super Distributor 299 QR Code" class="qr-image hidden">
+    <div class="pay-note">
+     <b>भुगतान करने का तरीका:</b><br>
+     1. PhonePe, Google Pay, Paytm या किसी UPI App को खोलें।<br>
+     2. ऊपर दिख रहे QR Code को स्कैन करें।<br>
+     3. भुगतान करने से पहले रकम जाँच लें: <b id="qrAmount">₹99</b><br>
+     4. भुगतान पूरा करें।<br>
+     5. नीचे UTR / Transaction ID जमा करें।
+    </div>
+   </div>
+
+   <label>भुगतान के बाद UTR / Transaction ID डालें</label>
+   <input id="utr" maxlength="30" placeholder="UPI Transaction ID">
+   <button class="form-btn" id="submitUtr">Submit Payment Details</button>
+   <div id="paymentMessage" class="msg hidden"></div>
+  </section>
+ </div>
+</section>
+
 <script>
 "use strict";
-
 (()=>{
-const SUPABASE_URL="https://ztvzgfaflahwbedgrlyn.supabase.co";
-const SUPABASE_KEY="sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
-
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);
-
-const prices={
- Retailer:99,
- Distributor:199,
- "Super Distributor":299
-};
-
-let registrationToken="";
-let selectedPlan="Retailer";
-
-function message(id,text){
- $(id).textContent=text;
- $(id).classList.remove("hidden");
-}
-
-function updatePlan(){
- selectedPlan=$("plan").value;
- const amount=prices[selectedPlan];
-
- $("amount").value="₹"+amount;
- $("payAmount").textContent="₹"+amount;
- $("qrAmount").textContent="₹"+amount;
- $("selectedPlan").textContent=selectedPlan;
-
- $("qr99").classList.toggle("hidden",selectedPlan!=="Retailer");
- $("qr199").classList.toggle("hidden",selectedPlan!=="Distributor");
- $("qr299").classList.toggle("hidden",selectedPlan!=="Super Distributor");
-
- if(selectedPlan==="Retailer"){
-  $("qrTitle").textContent="Retailer ₹99 Payment QR Code";
- }
- else if(selectedPlan==="Distributor"){
-  $("qrTitle").textContent="Distributor ₹199 Payment QR Code";
- }
- else{
-  $("qrTitle").textContent="Super Distributor ₹299 Payment QR Code";
- }
-}
-
-document.querySelectorAll(".choose").forEach(btn=>{
- btn.onclick=()=>{
-  $("plan").value=btn.dataset.plan;
-  updatePlan();
-  $("registration").scrollIntoView({behavior:"smooth"});
- };
-});
-
-$("plan").onchange=updatePlan;
-
-$("mobile").oninput=()=>{
- let m=$("mobile").value.replace(/\D/g,"").slice(0,10);
- $("mobile").value=m;
- $("loginId").value=m?"AS"+m:"";
-};
-
-$("pin").oninput=()=>{
- $("pin").value=$("pin").value.replace(/\D/g,"").slice(0,6);
-};
-
-$("registerBtn").onclick=async()=>{
- const name=$("name").value.trim();
- const mobile=$("mobile").value.trim();
- const email=$("email").value.trim();
- const business=$("business").value.trim();
- const state=$("state").value;
- const address=$("address").value.trim();
- const pin=$("pin").value.trim();
-
- if(!name||!/^[6-9]\d{9}$/.test(mobile)||
- !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||
- !business||!state||!address||!/^\d{6}$/.test(pin)){
-  message("registerMessage","कृपया सभी जानकारी सही भरें।");
-  return;
- }
-
- if(!$("terms").checked){
-  message("registerMessage","कृपया नियम और शर्तें स्वीकार करें।");
-  return;
- }
-
- $("registerBtn").disabled=true;
- $("registerBtn").textContent="Please wait...";
-
- try{
-  const {data,error}=await db.functions.invoke("register-payment",{
-   body:{
-    action:"create_registration",
-    full_name:name,
-    mobile,
-    email,
-    business_name:business,
-    state,
-    address,
-    pin_code:pin,
-    plan:selectedPlan
-   }
-  });
-
-  if(error)throw error;
-  if(!data||!data.success)throw new Error(data?.error||"Registration failed");
-
-  registrationToken=data.request_token;
-
-  $("payment").classList.remove("hidden");
-  $("registration").classList.add("hidden");
-
-  updatePlan();
-  $("payment").scrollIntoView({behavior:"smooth"});
-
- }catch(e){
-  message("registerMessage",e.message||"कुछ गलती हुई।");
- }finally{
-  $("registerBtn").disabled=false;
-  $("registerBtn").textContent="Register & Continue to Payment";
- }
-};
-
-$("submitUtr").onclick=async()=>{
- const utr=$("utr").value.trim();
-
- if(!registrationToken){
-  message("paymentMessage","Registration session नहीं मिली। कृपया फिर से Registration करें।");
-  return;
- }
-
- if(!/^[A-Za-z0-9]{6,30}$/.test(utr)){
-  message("paymentMessage","सही UTR / Transaction ID डालें।");
-  return;
- }
-
- $("submitUtr").disabled=true;
- $("submitUtr").textContent="Please wait...";
-
- try{
-  const {data,error}=await db.functions.invoke("register-payment",{
-   body:{
-    action:"submit_utr",
-    request_token:registrationToken,
-    upi_transaction_id:utr
-   }
-  });
-
-  if(error)throw error;
-  if(!data||!data.success)throw new Error(data?.error||"UTR submit नहीं हुआ");
-
-  message("paymentMessage","UTR जमा हो गया। Admin आपके वास्तविक भुगतान की जाँच करेगा। भुगतान की पुष्टि के बाद आगे की प्रक्रिया होगी।");
-
-  $("utr").value="";
-  registrationToken="";
-
- }catch(e){
-  message("paymentMessage",e.message||"UTR जमा नहीं हुआ।");
- }finally{
-  $("submitUtr").disabled=false;
-  $("submitUtr").textContent="Submit Payment Details";
- }
-};
-
-updatePlan();
-
-})();
-</script>
-
-</body>
-</html>
+cons
