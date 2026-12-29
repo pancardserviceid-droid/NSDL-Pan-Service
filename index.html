@@ -173,19 +173,32 @@ input[readonly]{background:#fff3e7;color:#a84d08;font-weight:bold}
   <h2 class="section-title">Choose Your Partner Plan</h2>
   <div class="pricing-grid">
    <div class="plan-card">
-    <div class="best-value">Best<br>Value</div><div class="plan-head">Retailer</div><div class="plan-price">₹99</div>
-    <ul class="plan-benefits"><li>Start Earning with PAN Service</li><li>Easy Registration</li><li>Lifetime Validity</li></ul>
-    <button class="choose" data-plan="Retailer">Get Started →</button>
+    <div class="best-value">Best<br>Value</div>
+    <div class="plan-head">Retailer</div>
+    <div class="plan-price">₹99</div>
+    <ul class="plan-benefits">
+     <li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li>
+     <li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li>
+    </ul>
+    <button class="choose" data-plan="Retailer">Register as Retailer</button>
    </div>
    <div class="plan-card featured">
-    <div class="plan-head">Distributor</div><div class="plan-price">₹199</div>
-    <ul class="plan-benefits"><li>More Earning Opportunity</li><li>Priority Support</li><li>Business Growth</li></ul>
-    <button class="choose" data-plan="Distributor">Get Started →</button>
+    <div class="plan-head">Distributor</div>
+    <div class="plan-price">₹199</div>
+    <ul class="plan-benefits">
+     <li>Unlimited retailers</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li>
+     <li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li>
+    </ul>
+    <button class="choose" data-plan="Distributor">Register as Distributor</button>
    </div>
    <div class="plan-card">
-    <div class="plan-head">Super Distributor</div><div class="plan-price">₹299</div>
-    <ul class="plan-benefits"><li>High Commission</li><li>Dedicated Support</li><li>Expand Your Business</li></ul>
-    <button class="choose" data-plan="Super Distributor">Get Started →</button>
+    <div class="plan-head">Super Distributor</div>
+    <div class="plan-price">₹299</div>
+    <ul class="plan-benefits">
+     <li>Create Distributor / RT</li><li>PAN Apply Service</li><li>Instant Coupon / Wallet</li><li>Fast ePAN</li>
+     <li>Failed txn auto refund</li><li>High commission</li><li>Free 24/7 support</li><li>Online load wallet</li>
+    </ul>
+    <button class="choose" data-plan="Super Distributor">Register as Super Distributor</button>
    </div>
   </div>
  </div>
@@ -214,6 +227,7 @@ input[readonly]{background:#fff3e7;color:#a84d08;font-weight:bold}
   </div>
  </div>
 </section>
+
 <section class="help-strip" id="contact">
  <div class="container help-inner"><span class="whatsapp-icon">◉</span><span>Need Help? Contact Us for Support</span><a href="#registration" onclick="openRegistration()">Register Now →</a></div>
 </section>
@@ -352,8 +366,7 @@ $("registerBtn").onclick=async()=>{
   $("registerBtn").textContent="Register & Continue to Payment";
  }
 };
-
-$("submitUtr").onclick=async()=>{
+  $("submitUtr").onclick=async()=>{
  const utr=$("utr").value.trim();
  if(!registrationToken){
   message("paymentMessage","Registration session नहीं मिली। कृपया फिर से Registration करें।");
