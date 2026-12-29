@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="hi">
 <head>
@@ -10,162 +9,289 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff8f1;color:#352317;font:16px Arial}
-header{background:white;padding:18px;border-bottom:1px solid #f0e2d5}
-.wrap{max-width:650px;margin:auto;padding:12px}
-.panel{background:white;border:1px solid #f0e2d5;border-radius:14px;padding:18px;margin:12px 0}
-h1,h2{color:#352317}
-.brand{font-size:24px;font-weight:bold;color:#352317}
-.brand span{color:#f47716}
-label{display:block;font-weight:bold;font-size:14px;margin-top:12px}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin-top:6px;font-size:16px}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#f47716;color:white;font-weight:bold;font-size:16px;margin-top:14px;cursor:pointer}
-button:disabled{opacity:.6}
-.plan{border:1px solid #f0e2d5;padding:12px;border-radius:10px;margin:9px 0}
-.price{font-size:25px;font-weight:bold;color:#f47716}
-.msg{padding:12px;background:#fff1df;border-radius:8px;margin-top:12px;white-space:pre-wrap}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#fff7ef;
+ color:#352317;
+ font:16px Arial,sans-serif;
+}
+header{
+ background:linear-gradient(120deg,#e96300,#ff922b);
+ color:white;
+ padding:22px 16px;
+ box-shadow:0 4px 16px #0002;
+}
+.header-inner{max-width:850px;margin:auto}
+.brand{
+ font-size:30px;
+ font-weight:800;
+ color:white;
+}
+.brand span{color:#ffe6c8}
+header small{color:#fff2e5}
+.wrap{
+ max-width:850px;
+ margin:22px auto;
+ padding:0 14px;
+}
+.panel{
+ background:white;
+ border:1px solid #f0dfd0;
+ border-radius:18px;
+ padding:22px;
+ margin:16px 0;
+ box-shadow:0 7px 25px #57351a0d;
+}
+h1{font-size:27px;margin:0 0 10px}
+h2{font-size:22px;margin:0 0 16px}
+.intro{color:#806f62;line-height:1.6}
+.plans-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+ margin-top:18px;
+}
+.plan{
+ background:#fffaf5;
+ border:1px solid #f0ddca;
+ border-radius:15px;
+ padding:16px 12px;
+ text-align:center;
+}
+.plan b{font-size:16px}
+.price{
+ font-size:27px;
+ font-weight:800;
+ color:#f47716;
+ margin:12px 0 5px;
+}
+.plan button{font-size:14px;padding:12px 6px}
+label{
+ display:block;
+ font-weight:700;
+ font-size:14px;
+ margin-top:15px;
+ color:#493629;
+}
+input,select{
+ width:100%;
+ padding:14px;
+ border:1px solid #dfd8d1;
+ border-radius:10px;
+ margin-top:7px;
+ font-size:16px;
+ background:white;
+ color:#352317;
+ outline:none;
+}
+input:focus,select:focus{
+ border-color:#f47716;
+ box-shadow:0 0 0 3px #f4771620;
+}
+input[readonly]{
+ background:#fff3e7;
+ color:#a84d08;
+ font-weight:bold;
+}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:11px;
+ background:linear-gradient(100deg,#ed6800,#ff8a18);
+ color:white;
+ font-weight:700;
+ font-size:16px;
+ margin-top:14px;
+ cursor:pointer;
+ box-shadow:0 4px 10px #f4771630;
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+.msg{
+ padding:13px;
+ background:#fff1df;
+ border:1px solid #f4d7b7;
+ border-radius:10px;
+ margin-top:13px;
+ line-height:1.5;
+ white-space:pre-wrap;
+}
 .hidden{display:none!important}
 small{color:#806f62}
-.qr-box{text-align:center;background:#fff;border:1px solid #eee;border-radius:12px;padding:14px;margin-top:15px}
-.qr-image{display:block;width:100%;max-width:340px;height:auto;margin:12px auto;border:1px solid #eee;border-radius:8px}
-.pay-note{background:#fff1df;padding:12px;border-radius:8px;text-align:left;line-height:1.6}
+.qr-box{
+ text-align:center;
+ background:#fffaf5;
+ border:1px solid #f0ddca;
+ border-radius:15px;
+ padding:17px;
+ margin-top:15px;
+}
+.qr-image{
+ display:block;
+ width:100%;
+ max-width:340px;
+ height:auto;
+ margin:15px auto;
+ border:1px solid #eee;
+ border-radius:12px;
+}
+.pay-note{
+ background:#fff1df;
+ padding:15px;
+ border-radius:11px;
+ text-align:left;
+ line-height:1.8;
+}
+#terms{
+ width:auto;
+ accent-color:#f47716;
+}
+@media(max-width:600px){
+ .plans-grid{grid-template-columns:1fr}
+ .plan{text-align:left;padding:16px}
+ .plan button{width:100%}
+ .brand{font-size:27px}
+ .panel{padding:17px}
+ h1{font-size:24px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="brand">ASMitra<span>.in</span></div>
-<small>NSDL PAN SERVICE · Independent Partner Portal</small>
+ <div class="header-inner">
+  <div class="brand">ASMitra<span>.in</span></div>
+  <small>NSDL PAN SERVICE · Independent Partner Portal</small>
+ </div>
 </header>
 
 <main class="wrap">
 
 <section class="panel">
-<h1>Partner Registration</h1>
-<p>अपनी पसंद का Partner Plan चुनें।</p>
+ <h1>Partner Registration</h1>
+ <p class="intro">अपनी पसंद की ID चुनें और ASMitra के साथ अपना ऑनलाइन काम शुरू करें।</p>
 
-<div class="plan">
-<b>Retailer ID</b>
-<div class="price">₹99</div>
-<button type="button" class="choose" data-plan="Retailer">Retailer चुनें</button>
-</div>
+ <div class="plans-grid">
 
-<div class="plan">
-<b>Distributor ID</b>
-<div class="price">₹199</div>
-<button type="button" class="choose" data-plan="Distributor">Distributor चुनें</button>
-</div>
+  <div class="plan">
+   <b>Retailer ID</b>
+   <div class="price">₹99</div>
+   <button type="button" class="choose" data-plan="Retailer">Retailer चुनें</button>
+  </div>
 
-<div class="plan">
-<b>Super Distributor ID</b>
-<div class="price">₹299</div>
-<button type="button" class="choose" data-plan="Super Distributor">Super Distributor चुनें</button>
-</div>
+  <div class="plan">
+   <b>Distributor ID</b>
+   <div class="price">₹199</div>
+   <button type="button" class="choose" data-plan="Distributor">Distributor चुनें</button>
+  </div>
+
+  <div class="plan">
+   <b>Super Distributor ID</b>
+   <div class="price">₹299</div>
+   <button type="button" class="choose" data-plan="Super Distributor">Super Distributor चुनें</button>
+  </div>
+
+ </div>
 </section>
 
 <section class="panel" id="registration">
-<h2>Registration Form</h2>
+ <h2>Registration Form</h2>
+ <p class="intro">अपनी सही जानकारी भरकर रजिस्ट्रेशन पूरा करें।</p>
 
-<label>पूरा नाम</label>
-<input id="name" placeholder="अपना पूरा नाम">
+ <label>पूरा नाम</label>
+ <input id="name" placeholder="अपना पूरा नाम">
 
-<label>Login ID</label>
-<input id="loginId" readonly placeholder="AS + Mobile Number">
+ <label>Login ID</label>
+ <input id="loginId" readonly placeholder="AS + Mobile Number">
 
-<label>Business Name</label>
-<input id="business" placeholder="Business Name">
+ <label>Business Name</label>
+ <input id="business" placeholder="Business Name">
 
-<label>Mobile Number</label>
-<input id="mobile" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
+ <label>Mobile Number</label>
+ <input id="mobile" maxlength="10" inputmode="numeric" placeholder="10 digit mobile">
 
-<label>Gmail ID</label>
-<input id="email" type="email" placeholder="आपकी Gmail ID">
+ <label>Gmail ID</label>
+ <input id="email" type="email" placeholder="आपकी Gmail ID">
 
-<label>State</label>
-<select id="state">
-<option value="">State चुनें</option>
-<option>Madhya Pradesh</option>
-<option>Rajasthan</option>
-<option>Uttar Pradesh</option>
-<option>Maharashtra</option>
-<option>Gujarat</option>
-<option>Delhi</option>
-<option>Bihar</option>
-<option>Other</option>
-</select>
+ <label>State</label>
+ <select id="state">
+  <option value="">State चुनें</option>
+  <option>Madhya Pradesh</option>
+  <option>Rajasthan</option>
+  <option>Uttar Pradesh</option>
+  <option>Maharashtra</option>
+  <option>Gujarat</option>
+  <option>Delhi</option>
+  <option>Bihar</option>
+  <option>Other</option>
+ </select>
 
-<label>पूरा पता</label>
-<input id="address" placeholder="अपना पता">
+ <label>पूरा पता</label>
+ <input id="address" placeholder="अपना पूरा पता">
 
-<label>PIN Code</label>
-<input id="pin" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
+ <label>PIN Code</label>
+ <input id="pin" maxlength="6" inputmode="numeric" placeholder="6 digit PIN">
 
-<label>Partner Plan</label>
-<select id="plan">
-<option value="Retailer">Retailer - ₹99</option>
-<option value="Distributor">Distributor - ₹199</option>
-<option value="Super Distributor">Super Distributor - ₹299</option>
-</select>
+ <label>Partner Plan</label>
+ <select id="plan">
+  <option value="Retailer">Retailer - ₹99</option>
+  <option value="Distributor">Distributor - ₹199</option>
+  <option value="Super Distributor">Super Distributor - ₹299</option>
+ </select>
 
-<label>Registration Amount</label>
-<input id="amount" readonly value="₹99">
+ <label>Registration Amount</label>
+ <input id="amount" readonly value="₹99">
 
+ <label>
+  <input type="checkbox" id="terms">
+  मैं नियम और शर्तें स्वीकार करता/करती हूँ।
+ </label>
 
-<label>
-<input type="checkbox" id="terms" style="width:auto">
-मैं नियम और शर्तें स्वीकार करता/करती हूँ।
-</label>
-
-<button id="registerBtn">Register & Continue to Payment</button>
-<div id="registerMessage" class="msg hidden"></div>
+ <button id="registerBtn">Register & Continue to Payment</button>
+ <div id="registerMessage" class="msg hidden"></div>
 </section>
 
 <section class="panel hidden" id="payment">
-<h2>UPI QR Code Payment</h2>
+ <h2>UPI QR Code Payment</h2>
 
-<p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
-<h2 id="payAmount">₹99</h2>
+ <p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
+ <h2 id="payAmount">₹99</h2>
 
-<div class="qr-box">
-<b id="qrTitle">Retailer ₹99 Payment QR Code</b>
+ <div class="qr-box">
+  <b id="qrTitle">Retailer ₹99 Payment QR Code</b>
 
-<img id="qr99"
-src="./qr-99.jpg"
-alt="Retailer 99 QR Code"
-class="qr-image">
+  <img id="qr99"
+   src="./qr-99.jpg"
+   alt="Retailer 99 QR Code"
+   class="qr-image">
 
-<img id="qr199"
-src="./qr-199.jpg"
-alt="Distributor 199 QR Code"
-class="qr-image hidden">
+  <img id="qr199"
+   src="./qr-199.jpg"
+   alt="Distributor 199 QR Code"
+   class="qr-image hidden">
 
-<img id="qr299"
-src="./qr-299.jpg"
-alt="Super Distributor 299 QR Code"
-class="qr-image hidden">
+  <img id="qr299"
+   src="./qr-299.jpg"
+   alt="Super Distributor 299 QR Code"
+   class="qr-image hidden">
 
-<div class="pay-note">
-<b>भुगतान करने का तरीका:</b><br>
-1. PhonePe, Google Pay, Paytm या किसी UPI App को खोलें।<br>
-2. ऊपर दिख रहे QR Code को स्कैन करें।<br>
-3. भुगतान करने से पहले रकम जाँच लें: <b id="qrAmount">₹99</b><br>
-4. भुगतान पूरा करें।<br>
-5. नीचे UTR / Transaction ID जमा करें।
-</div>
-</div>
+  <div class="pay-note">
+   <b>भुगतान करने का तरीका:</b><br>
+   1. PhonePe, Google Pay, Paytm या किसी UPI App को खोलें।<br>
+   2. ऊपर दिख रहे QR Code को स्कैन करें।<br>
+   3. भुगतान करने से पहले रकम जाँच लें: <b id="qrAmount">₹99</b><br>
+   4. भुगतान पूरा करें।<br>
+   5. नीचे UTR / Transaction ID जमा करें।
+  </div>
+ </div>
 
-<label>भुगतान के बाद UTR / Transaction ID डालें</label>
-<input id="utr" maxlength="30" placeholder="UPI Transaction ID">
+ <label>भुगतान के बाद UTR / Transaction ID डालें</label>
+ <input id="utr" maxlength="30" placeholder="UPI Transaction ID">
 
-<button id="submitUtr">Submit Payment Details</button>
-<div id="paymentMessage" class="msg hidden"></div>
-</section>
-
-<section class="panel">
-<h3>महत्वपूर्ण सूचना</h3>
-<small>
-ASMitra स्वतंत्र Partner Portal है। यह NSDL/Protean, UTIITSL या किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं है। PAN सेवाओं के लिए अधिकृत Provider की अनुमति और API आवश्यक है।
-</small>
+ <button id="submitUtr">Submit Payment Details</button>
+ <div id="paymentMessage" class="msg hidden"></div>
 </section>
 
 </main>
@@ -341,271 +467,6 @@ updatePlan();
 
 })();
 </script>
-</body>
-</html>
-<header class="site-header">
- <div class="container header-inner">
-  <a class="brand" href="#home" aria-label="ASMitra home">
-   <div class="brand-mark">A</div>
-   <div><div class="brand-name">AS<span>Mitra.in</span></div><div class="brand-sub">NSDL PAN SERVICE</div></div>
-  </a>
-  <nav class="nav" id="mainNav">
-   <a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
-  <div class="header-actions">
-   <a class="btn dark" href="#registration">Login</a>
-   <a class="btn" href="#registration">Register</a>
-   <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
-  </div>
- </div>
-</header>
 
-<main>
-<section class="hero" id="home">
- <div class="container hero-grid">
-  <div>
-   <span class="eyebrow">ASMitra.in · INDEPENDENT PARTNER PORTAL</span>
-   <h1>PAN Card Service<br><span>अब और भी आसान!</span></h1>
-   <p class="hero-lead">Become Our Partner & Start Your Business Journey</p>
-   <div class="hero-points"><span>Easy Partner Registration</span><span>Simple UPI Payment</span><span>Partner Support</span></div>
-   <a class="btn" href="#pricing">Register Now&nbsp; →</a>
-  </div>
-  <div class="hero-art" aria-label="Illustration of a generic service card">
-   <div class="orange-swoosh"></div>
-   <div class="hero-card">
-    <div class="card-top"><span>ASMitra.in</span><span class="card-chip"></span></div>
-    <div class="card-mid"><div class="card-avatar">👤</div><div class="card-lines"><i></i><i></i><i></i></div></div>
-    <div class="card-bottom">PARTNER SERVICE · DIGITAL SUPPORT</div>
-   </div>
-   <div class="hero-stamp">अपनी पहचान,<strong>डिजिटल</strong>रूप में</div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="services">
- <div class="container">
-  <h2 class="section-title">हमारी प्रमुख सेवाएँ</h2>
-  <p class="section-sub">PAN और डिजिटल सेवा से जुड़ी सहायता श्रेणियाँ। वास्तविक सेवाएँ अधिकृत प्रदाता की अनुमति और उपलब्धता के अनुसार होंगी।</p>
-  <div class="services">
-   <div class="service"><div class="service-icon">▣</div><b>PAN Card<br>Apply</b></div>
-   <div class="service"><div class="service-icon">↻</div><b>PAN Card<br>Correction</b></div>
-   <div class="service"><div class="service-icon">▤</div><b>PAN Card<br>Reprint</b></div>
-   <div class="service"><div class="service-icon">✓</div><b>e-KYC<br>Service</b></div>
-   <div class="service"><div class="service-icon">↗</div><b>Aadhaar<br>Link</b></div>
-   <div class="service"><div class="service-icon">◆</div><b>Other<br>Services</b></div>
-  </div>
- </div>
-</section>
-
-<section class="section soft" id="pricing">
- <div class="container">
-  <h2 class="section-title">Choose Your Partner Plan</h2>
-  <p class="section-sub">अपनी ज़रूरत के अनुसार Partner ID का प्रकार चुनें।</p>
-  <div class="pricing">
-   <article class="price-card">
-    <div class="price-head">Retailer</div><div class="price-body"><div class="price-amount">₹99</div>
-     <ul><li>Retailer Partner Registration</li><li>आसान रजिस्ट्रेशन प्रक्रिया</li><li>Partner Support</li></ul>
-     <button type="button" class="btn full choose" data-plan="Retailer">Get Started →</button>
-    </div>
-   </article>
-   <article class="price-card featured">
-    <div class="best">BEST<br>VALUE</div><div class="price-head">Distributor</div><div class="price-body"><div class="price-amount">₹199</div>
-     <ul><li>Distributor Partner Registration</li><li>Business Growth Opportunity</li><li>Partner Support</li></ul>
-     <button type="button" class="btn full choose" data-plan="Distributor">Get Started →</button>
-    </div>
-   </article>
-   <article class="price-card">
-    <div class="price-head">Super Distributor</div><div class="price-body"><div class="price-amount">₹299</div>
-     <ul><li>Super Distributor Registration</li><li>Business Expansion Opportunity</li><li>Partner Support</li></ul>
-     <button type="button" class="btn full choose" data-plan="Super Distributor">Get Started →</button>
-    </div>
-   </article>
-  </div>
- </div>
-</section>
-
-<section class="section" id="about">
- <div class="container">
-  <h2 class="section-title">Registration Process – 4 Simple Steps</h2>
-  <div class="steps">
-   <div class="step"><div class="step-num">1</div><div class="step-icon">👤</div><b>Register Your Details</b><small>अपनी जानकारी भरें</small></div>
-   <div class="step"><div class="step-num">2</div><div class="step-icon">₹</div><b>Complete Payment</b><small>UPI से भुगतान करें</small></div>
-   <div class="step"><div class="step-num">3</div><div class="step-icon">✓</div><b>Payment Verification</b><small>भुगतान की जाँच होगी</small></div>
-   <div class="step"><div class="step-num">4</div><div class="step-icon">▥</div><b>Partner ID Process</b><small>पुष्टि के बाद आगे की प्रक्रिया</small></div>
-  </div>
- </div>
-</section>
-
-<section class="section soft">
- <div class="container">
-  <h2 class="section-title">Why Choose ASMitra.in?</h2>
-  <div class="why-grid">
-   <div class="why"><div class="why-icon">🛡</div><b>Clear & Transparent Process</b></div>
-   <div class="why"><div class="why-icon">⚡</div><b>Simple Registration</b></div>
-   <div class="why"><div class="why-icon">🎧</div><b>Partner Support</b></div>
-   <div class="why"><div class="why-icon">🤝</div><b>Helpful Guidance</b></div>
-  </div>
- </div>
-</section>
-
-<section class="cta" id="contact">
- <div class="container cta-inner">
-  <div><h2>Need Help? Contact ASMitra.in</h2><p>रजिस्ट्रेशन से जुड़ी जानकारी के लिए संपर्क करें।</p></div>
- <a class="btn dark" href="#registration">Register / Contact →</a>
- </div>
-</section>
-
-<section class="section soft" id="registration">
- <div class="container form-wrap">
-  <div class="panel">
-   <h2>Partner Registration</h2>
-   <p class="notice">अपनी सही जानकारी भरें और पसंदीदा Partner Plan चुनें।</p>
-   <div class="form-grid">
-    <div class="field"><label for="name">पूरा नाम</label><input id="name" placeholder="अपना पूरा नाम" autocomplete="name"></div>
-    <div class="field"><label for="loginId">Login ID</label><input id="loginId" readonly placeholder="AS + Mobile Number"></div>
-    <div class="field"><label for="business">Business Name</label><input id="business" placeholder="Business Name"></div>
-    <div class="field"><label for="mobile">Mobile Number</label><input id="mobile" maxlength="10" inputmode="numeric" placeholder="10 digit mobile" autocomplete="tel"></div>
-    <div class="field full"><label for="email">Gmail ID</label><input id="email" type="email" placeholder="आपकी Gmail ID" autocomplete="email"></div>
-    <div class="field"><label for="state">State</label><select id="state"><option value="">State चुनें</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>Maharashtra</option><option>Gujarat</option><option>Delhi</option><option>Bihar</option><option>Other</option></select></div>
-    <div class="field"><label for="pin">PIN Code</label><input id="pin" maxlength="6" inputmode="numeric" placeholder="6 digit PIN"></div>
-    <div class="field full"><label for="address">पूरा पता</label><input id="address" placeholder="अपना पता" autocomplete="street-address"></div>
-    <div class="field"><label for="plan">Partner Plan</label><select id="plan"><option value="Retailer">Retailer - ₹99</option><option value="Distributor">Distributor - ₹199</option><option value="Super Distributor">Super Distributor - ₹299</option></select></div>
-    <div class="field"><label for="amount">Registration Amount</label><input id="amount" readonly value="₹99"></div>
-   </div>
-   <label class="checkbox-line"><input type="checkbox" id="terms"><span>मैं नियम और शर्तें स्वीकार करता/करती हूँ।</span></label>
-   <button class="btn full" id="registerBtn" type="button">Register & Continue to Payment</button>
-   <div id="registerMessage" class="msg hidden" role="status"></div>
-  </div>
-
-  <div class="panel hidden" id="payment">
-   <h2>UPI QR Code Payment</h2>
-   <p>आपका चुना हुआ प्लान: <b id="selectedPlan"></b></p>
-   <h2 id="payAmount">₹99</h2>
-   <div class="qr-box">
-    <b id="qrTitle">Retailer ₹99 Payment QR Code</b>
-    <img id="qr99" src="./qr-99.jpg" alt="Retailer 99 QR Code" class="qr-image">
-    <img id="qr199" src="./qr-199.jpg" alt="Distributor 199 QR Code" class="qr-image hidden">
-    <img id="qr299" src="./qr-299.jpg" alt="Super Distributor 299 QR Code" class="qr-image hidden">
-    <div class="pay-note"><b>भुगतान करने का तरीका:</b><br>
-     1. PhonePe, Google Pay, Paytm या किसी UPI App को खोलें।<br>
-     2. ऊपर दिख रहे QR Code को स्कैन करें।<br>
-     3. भुगतान करने से पहले रकम जाँच लें: <b id="qrAmount">₹99</b><br>
-     4. भुगतान पूरा करें।<br>
-     5. नीचे UTR / Transaction ID जमा करें।
-    </div>
-   </div>
-   <label for="utr">भुगतान के बाद UTR / Transaction ID डालें</label>
-   <input id="utr" maxlength="30" placeholder="UPI Transaction ID">
-   <button class="btn full" id="submitUtr" type="button">Submit Payment Details</button>
-   <div id="paymentMessage" class="msg hidden" role="status"></div>
-  </div>
-  <div class="panel"><h3>महत्वपूर्ण सूचना</h3>
-   <p class="notice">ASMitra.in एक स्वतंत्र Partner Registration Portal है। यह NSDL/Protean, UTIITSL या किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं है और उनसे संबद्ध होने का दावा नहीं करता। PAN सेवाएँ केवल संबंधित अधिकृत प्रदाता की अनुमति और आवश्यक एकीकरण के अधीन उपलब्ध होंगी। UTR जमा करना अपने-आप भुगतान की पुष्टि नहीं है; भुगतान की जाँच के बाद ही आगे की प्रक्रिया होगी।</p>
-  </div>
- </div>
-</section>
-</main>
-
-<footer class="footer">
- <div class="container">
-  <div class="footer-top">
-   <a class="brand" href="#home"><div class="brand-mark">A</div><div><div class="brand-name">AS<span>Mitra.in</span></div><div class="brand-sub">NSDL PAN SERVICE</div></div></a>
-   <nav class="footer-nav"><a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-   <div class="social" aria-label="Social media"><span>▶</span><span>f</span><span>✈</span><span>WA</span></div>
-  </div>
-  <div class="footer-note">© 2026 ASMitra.in. All Rights Reserved. | Independent Partner Portal · Not an Official Government Website</div>
- </div>
-</footer>
-
-<script>
-"use strict";
-(()=>{
- const SUPABASE_URL="https://ztvzgfaflahwbedgrlyn.supabase.co";
- const SUPABASE_KEY="sb_publishable_7nnJPLt2hJ_B12F3_xOR_A_5GdLNRnn";
- const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- const $=id=>document.getElementById(id);
- const prices={Retailer:99,Distributor:199,"Super Distributor":299};
- let registrationToken="";
- let selectedPlan="Retailer";
-
- $("menuToggle").onclick=()=>$("mainNav").classList.toggle("open");
- document.querySelectorAll("#mainNav a").forEach(a=>a.onclick=()=>$("mainNav").classList.remove("open"));
-
- function message(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
- function updatePlan(){
-  selectedPlan=$("plan").value;
-  const amount=prices[selectedPlan];
-  $("amount").value="₹"+amount;
-  $("payAmount").textContent="₹"+amount;
-  $("qrAmount").textContent="₹"+amount;
-  $("selectedPlan").textContent=selectedPlan;
-  $("qr99").classList.toggle("hidden",selectedPlan!=="Retailer");
-  $("qr199").classList.toggle("hidden",selectedPlan!=="Distributor");
-  $("qr299").classList.toggle("hidden",selectedPlan!=="Super Distributor");
-  $("qrTitle").textContent=selectedPlan+" ₹"+amount+" Payment QR Code";
- }
- document.querySelectorAll(".choose").forEach(btn=>btn.onclick=()=>{
-  $("plan").value=btn.dataset.plan;updatePlan();
-  $("registration").scrollIntoView({behavior:"smooth"});
- });
- $("plan").onchange=updatePlan;
- $("mobile").oninput=()=>{
-  const m=$("mobile").value.replace(/\D/g,"").slice(0,10);
-  $("mobile").value=m;$("loginId").value=m?"AS"+m:"";
- };
- $("pin").oninput=()=>$("pin").value=$("pin").value.replace(/\D/g,"").slice(0,6);
-
- $("registerBtn").onclick=async()=>{
-  const name=$("name").value.trim(),mobile=$("mobile").value.trim(),email=$("email").value.trim();
-  const business=$("business").value.trim(),state=$("state").value,address=$("address").value.trim(),pin=$("pin").value.trim();
-  $("registerMessage").classList.add("hidden");
-  $("paymentMessage").classList.add("hidden");
-  if(!name||!/^[6-9]\d{9}$/.test(mobile)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!business||!state||!address||!/^\d{6}$/.test(pin)){
-   message("registerMessage","कृपया सभी जानकारी सही भरें।");return;
-  }
-  if(!$("terms").checked){message("registerMessage","कृपया नियम और शर्तें स्वीकार करें।");return;}
-  $("registerBtn").disabled=true;$("registerBtn").textContent="Please wait...";
-  try{
-   const {data,error}=await db.functions.invoke("register-payment",{body:{
-    action:"create_registration",full_name:name,mobile,email,business_name:business,
-    state,address,pin_code:pin,plan:selectedPlan
-   }});
-   if(error)throw error;
-   if(!data||!data.success)throw new Error(data?.error||"Registration failed");
-   registrationToken=data.request_token;
-   $("payment").classList.remove("hidden");
-   $("registration").querySelector(".form-grid").classList.add("hidden");
-   $("registration").querySelector(".checkbox-line").classList.add("hidden");
-   $("registerBtn").classList.add("hidden");
-   $("registerMessage").classList.add("hidden");
-   updatePlan();$("payment").scrollIntoView({behavior:"smooth"});
-  }catch(e){
-   const msg=String(e?.message||"");
-   if(msg.toLowerCase().includes("duplicate")||msg.toLowerCase().includes("unique")||msg.toLowerCase().includes("pre_registration_mobile_unique")){
-    message("registerMessage","यह मोबाइल नंबर पहले से रजिस्टर है। उसी नंबर से दोबारा रजिस्ट्रेशन नहीं हो सकता। अगर यह आपकी ही पुरानी अधूरी रिक्वेस्ट है, तो सहायता लेकर उसकी स्थिति जाँचें।");
-   }else{
-    message("registerMessage",msg||"रजिस्ट्रेशन में समस्या हुई। कृपया बाद में कोशिश करें।");
-   }
-  }finally{$("registerBtn").disabled=false;$("registerBtn").textContent="Register & Continue to Payment";}
- };
- $("submitUtr").onclick=async()=>{
-  const utr=$("utr").value.trim();
-  if(!registrationToken){message("paymentMessage","Registration session नहीं मिली। कृपया सहायता से संपर्क करें।");return;}
-  if(!/^[A-Za-z0-9]{6,30}$/.test(utr)){message("paymentMessage","सही UTR / Transaction ID डालें।");return;}
-  $("submitUtr").disabled=true;$("submitUtr").textContent="Please wait...";
-  try{
-   const {data,error}=await db.functions.invoke("register-payment",{body:{
-    action:"submit_utr",request_token:registrationToken,upi_transaction_id:utr
-   }});
-   if(error)throw error;
-   if(!data||!data.success)throw new Error(data?.error||"UTR submit नहीं हुआ");
-   message("paymentMessage","UTR जमा हो गया। Admin आपके वास्तविक भुगतान की जाँच करेगा। भुगतान की पुष्टि के बाद आगे की प्रक्रिया होगी।");
-   $("utr").value="";registrationToken="";
-  }catch(e){message("paymentMessage",e.message||"UTR जमा नहीं हुआ।");}
-  finally{$("submitUtr").disabled=false;$("submitUtr").textContent="Submit Payment Details";}
- };
- updatePlan();
-})();
-</script>
 </body>
 </html>
