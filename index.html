@@ -239,7 +239,7 @@ input[readonly]{background:#fff3e7;color:#a84d08;font-weight:bold}
   <nav class="footer-links"><a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <div class="socials">▶　f　➤　●</div>
  </div>
- <div class="copyright">© 2026 ASMitra.in. All Rights Reserved. | Not an Official Government Website</div>
+ <div class="copyright">© 2026 ASMitra.in. All Rights Reserved.</div>
 </footer>
 
 <section class="form-wrap hidden" id="registration">
@@ -278,7 +278,6 @@ input[readonly]{background:#fff3e7;color:#a84d08;font-weight:bold}
   </section>
  </div>
 </section>
-
 <script>
 "use strict";
 (()=>{
@@ -366,7 +365,8 @@ $("registerBtn").onclick=async()=>{
   $("registerBtn").textContent="Register & Continue to Payment";
  }
 };
-  $("submitUtr").onclick=async()=>{
+
+$("submitUtr").onclick=async()=>{
  const utr=$("utr").value.trim();
  if(!registrationToken){
   message("paymentMessage","Registration session नहीं मिली। कृपया फिर से Registration करें।");
